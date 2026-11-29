@@ -52,6 +52,8 @@ export function buildMetadata({
       images: [image],
     },
     robots: noindex ? { index: false, follow: true } : { index: true, follow: true },
+    // Google Search Console ownership (renders <meta name="google-site-verification">).
+    verification: { google: '8BhhRdjNyh9IsF6pIWZ9tuucwuAbytRbiVRvl1kHAUI' },
   };
 }
 
@@ -92,7 +94,10 @@ export const personJsonLd = {
   ],
   url: siteConfig.url,
   email: siteConfig.authorEmail,
-  sameAs: [siteConfig.social.linkedin, siteConfig.social.github, siteConfig.social.scholar].filter(
-    Boolean,
-  ),
+  sameAs: [
+    siteConfig.social.orcid,
+    siteConfig.social.linkedin,
+    siteConfig.social.github,
+    siteConfig.social.scholar,
+  ].filter(Boolean),
 };

@@ -26,7 +26,19 @@ export function PublicationCard({ pub: p }: { pub: Publication }) {
           {p.status === 'in-press' && <Badge tone="warning">Early access</Badge>}
           {p.status === 'submitted' && <Badge tone="warning">Submitted</Badge>}
           <Badge>{p.year}</Badge>
-          {p.quartile && <Badge tone="success">{p.quartile} journal</Badge>}
+          {p.quartile && (
+            <Badge
+              tone={p.quartile === 'Q1' ? 'success' : 'neutral'}
+              title="SCImago Journal Rank quartile"
+            >
+              SJR {p.quartile}
+            </Badge>
+          )}
+          {p.core && (
+            <Badge tone="neutral" title="CORE conference ranking">
+              CORE {p.core}
+            </Badge>
+          )}
           {p.openAccess && <Badge tone="info">Open access</Badge>}
         </div>
         {(p.citations ?? 0) > 0 && (

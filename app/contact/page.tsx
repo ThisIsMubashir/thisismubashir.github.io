@@ -73,6 +73,26 @@ export default function ContactPage() {
               <GraduationCap className="h-4 w-4" /> Google Scholar profile
             </a>
           </dd>
+
+          <dt className="text-sm font-medium uppercase tracking-wider text-brand-700 dark:text-brand-300">
+            ORCID
+          </dt>
+          <dd>
+            <a
+              href={siteConfig.social.orcid}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5"
+            >
+              <span
+                aria-hidden
+                className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#A6CE39] text-[8px] font-bold leading-none text-white"
+              >
+                iD
+              </span>{' '}
+              0000-0001-8965-5174
+            </a>
+          </dd>
         </dl>
 
         <div className="surface p-5 text-sm text-ink-700 dark:text-ink-200">

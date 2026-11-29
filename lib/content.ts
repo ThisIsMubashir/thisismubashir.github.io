@@ -32,8 +32,10 @@ export interface Publication {
   keywords?: string[];
   bibtex?: string;
   featured?: boolean;
-  /** Journal quartile (SCImago) — set by hand in publications.json, no free API exists. */
+  /** SCImago (SJR) quartile of the journal or book series — set by hand, no free API. */
   quartile?: 'Q1' | 'Q2' | 'Q3' | 'Q4';
+  /** CORE conference rank — set by hand from portal.core.edu.au. */
+  core?: 'A*' | 'A' | 'B' | 'C';
   // ── merged from data/metrics.json (OpenAlex, refreshed at build) ──
   citations?: number;
   sdgs?: { id: number; name: string }[];

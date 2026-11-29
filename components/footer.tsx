@@ -46,6 +46,22 @@ export function Footer() {
           </li>
           <li>
             <a
+              href={siteConfig.social.orcid}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="ORCID"
+              className="no-underline"
+            >
+              <span
+                aria-hidden
+                className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#A6CE39] text-[9px] font-bold leading-none text-white"
+              >
+                iD
+              </span>
+            </a>
+          </li>
+          <li>
+            <a
               href={`mailto:${siteConfig.authorEmail}`}
               aria-label="Email"
               className="no-underline"

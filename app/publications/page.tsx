@@ -54,8 +54,9 @@ export default async function PublicationsPage() {
         )}
         <p className="mt-3 text-xs text-ink-500 dark:text-ink-400">
           Citations, h-index and SDG mapping from {stats.source}, updated automatically (last{' '}
-          {MONTHS[Number(m) - 1]} {y}). Counts cover the works listed here and may differ from
-          Google Scholar.
+          {MONTHS[Number(m) - 1]} {y}). Journal quartiles from SCImago (SJR 2025); conference ranks
+          from CORE (ICORE2026). Counts cover the works listed here and may differ from Google
+          Scholar.
         </p>
       </section>
 
