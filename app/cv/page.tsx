@@ -4,6 +4,7 @@ import { SectionHeading } from '@/components/section-heading';
 import { Badge } from '@/components/ui/badge';
 import { TeachingAreas } from '@/components/teaching-areas';
 import { buildMetadata } from '@/lib/seo';
+import { experienceLabel } from '@/lib/utils';
 import {
   CPD_CATEGORIES,
   getCourses,
@@ -47,8 +48,8 @@ function Row({
 }) {
   return (
     <details open className="group border-t border-ink-100 dark:border-ink-800">
-      <summary className={`flex cursor-pointer items-center gap-3 py-4 ${hideMarker}`}>
-        <h2 className="subsection-title">{title}</h2>
+      <summary className={`flex cursor-pointer items-center gap-3 py-5 ${hideMarker}`}>
+        <h2 className="section-title">{title}</h2>
         <ChevronDown
           aria-hidden
           className="ml-auto h-5 w-5 text-ink-400 transition-transform group-open:rotate-180"
@@ -136,17 +137,23 @@ export default async function CvPage() {
         <div className="grid gap-6 sm:grid-cols-3">
           <div>
             <p className="eyebrow">Current role</p>
-            <p className="mt-1 font-medium">Lecturer</p>
+            <p className="mt-1.5 font-serif text-xl font-bold text-ink-900 dark:text-ink-50">
+              Lecturer
+            </p>
             <p className={`text-sm ${muted}`}>University of Strathclyde, Bahrain</p>
           </div>
           <div>
             <p className="eyebrow">Highest degree</p>
-            <p className="mt-1 font-medium">PhD, Computer Engineering</p>
+            <p className="mt-1.5 font-serif text-xl font-bold text-ink-900 dark:text-ink-50">
+              PhD, Computer Engineering
+            </p>
             <p className={`text-sm ${muted}`}>UNSW Sydney</p>
           </div>
           <div>
             <p className="eyebrow">Experience</p>
-            <p className="mt-1 font-medium">10+ years</p>
+            <p className="mt-1.5 font-serif text-xl font-bold text-ink-900 dark:text-ink-50">
+              {experienceLabel()}
+            </p>
             <p className={`text-sm ${muted}`}>Teaching, research, academic leadership</p>
           </div>
         </div>

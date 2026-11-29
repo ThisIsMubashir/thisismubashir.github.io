@@ -2,21 +2,21 @@ import { SectionHeading } from '@/components/section-heading';
 import { Badge } from '@/components/ui/badge';
 import { ScrollReveal } from '@/components/scroll-reveal';
 import { buildMetadata } from '@/lib/seo';
+import { experienceLabel } from '@/lib/utils';
 
 export const metadata = buildMetadata({
   title: 'About',
-  description:
-    'Computer engineer and academic with a decade of teaching, research, and leadership across Australian and international institutions. Currently a Lecturer at the University of Strathclyde, Bahrain campus.',
+  description: `Computer engineer and academic with ${experienceLabel()} of teaching, research, and leadership across Australian and international institutions. Currently a Lecturer at the University of Strathclyde, Bahrain campus.`,
   path: '/about',
 });
 const arsenal: { layer: string; items: { name: string; icon?: string }[] }[] = [
   {
     layer: 'Languages',
     items: [
-      { name: 'Python',     icon: 'devicon-python-plain colored' },
-      { name: 'C',          icon: 'devicon-c-plain colored' },
-      { name: 'C++',        icon: 'devicon-cplusplus-plain colored' },
-      { name: 'Java',       icon: 'devicon-java-plain colored' },
+      { name: 'Python', icon: 'devicon-python-plain colored' },
+      { name: 'C', icon: 'devicon-c-plain colored' },
+      { name: 'C++', icon: 'devicon-cplusplus-plain colored' },
+      { name: 'Java', icon: 'devicon-java-plain colored' },
       { name: 'JavaScript', icon: 'devicon-javascript-plain colored' },
       { name: 'Verilog' },
       { name: 'VHDL' },
@@ -34,7 +34,7 @@ const arsenal: { layer: string; items: { name: string; icon?: string }[] }[] = [
   {
     layer: 'Data',
     items: [
-      { name: 'MySQL',   icon: 'devicon-mysql-plain colored' },
+      { name: 'MySQL', icon: 'devicon-mysql-plain colored' },
       { name: 'MongoDB', icon: 'devicon-mongodb-plain colored' },
       { name: 'Relational + non-relational design' },
     ],
@@ -50,11 +50,7 @@ const arsenal: { layer: string; items: { name: string; icon?: string }[] }[] = [
   },
   {
     layer: 'Currently learning',
-    items: [
-      { name: 'Agentic AI workflows' },
-      { name: 'RAG' },
-      { name: 'Model Context Protocol' },
-    ],
+    items: [{ name: 'Agentic AI workflows' }, { name: 'RAG' }, { name: 'Model Context Protocol' }],
   },
 ];
 
@@ -62,7 +58,6 @@ export default function AboutPage() {
   return (
     <>
       <SectionHeading
-       
         title="A computer engineer who fell in love with teaching."
         description="Researcher, academic leader, educator."
       />
@@ -70,7 +65,7 @@ export default function AboutPage() {
       <article className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
           I&apos;m a Lecturer in Computer and Information Sciences at the University of Strathclyde,
-          Bahrain campus, with more than a decade of teaching and academic leadership across
+          Bahrain campus, with {experienceLabel()} of teaching and academic leadership across
           Australian and international institutions. I hold a PhD in Computer Engineering from UNSW
           Sydney, where my research focused on runtime hardware-Trojan detection for Network-on-Chip
           MPSoCs, and an MS in Computer Engineering from the University of Engineering &amp;
@@ -89,8 +84,8 @@ export default function AboutPage() {
           Network-on-Chip to quantum-safe smart grids; <strong>artificial intelligence</strong>,
           including its responsible adoption; and <strong>teaching and learning</strong> —
           game-based learning, AI in higher education and assessment design. I review for
-          international journals and conferences, and I&apos;m currently exploring agentic AI —
-          RAG and the Model Context Protocol — when teaching allows.
+          international journals and conferences, and I&apos;m currently exploring agentic AI — RAG
+          and the Model Context Protocol — when teaching allows.
         </p>
         <p>
           Outside the lecture theatre I like connecting students with industry: running
@@ -101,19 +96,16 @@ export default function AboutPage() {
         </p>
       </article>
 
-
       <section className="mt-16">
         <h2 className="section-title">Technical arsenal</h2>
         <p className="mt-2 max-w-2xl text-ink-500 dark:text-ink-300">
-          What I&apos;m proficient in or actively practising. The last row is what I&apos;m investing
-          time in right now — listed honestly, not aspirationally.
+          What I&apos;m proficient in or actively practising. The last row is what I&apos;m
+          investing time in right now — listed honestly, not aspirationally.
         </p>
         <ScrollReveal className="mt-6 space-y-5">
           {arsenal.map((row) => (
             <div key={row.layer} className="grid gap-3 sm:grid-cols-[160px_1fr] sm:items-baseline">
-              <p className="eyebrow">
-                {row.layer}
-              </p>
+              <p className="eyebrow">{row.layer}</p>
               <ul className="flex flex-wrap gap-1.5">
                 {row.items.map((item) => (
                   <li key={item.name}>
@@ -130,7 +122,6 @@ export default function AboutPage() {
           ))}
         </ScrollReveal>
       </section>
-
     </>
   );
 }

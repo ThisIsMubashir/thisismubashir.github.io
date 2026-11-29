@@ -61,4 +61,10 @@ const ssrLabel = renderToString(
 ).match(/aria-label="([^"]*)"/)?.[1];
 assert.doesNotMatch(ssrLabel ?? '', /light|dark/i, `ThemeToggle SSR label is theme-specific: "${ssrLabel}"`);
 
+// 4. Years of experience roll over on the start month, not on 1 January.
+const { yearsSince } = await import('@/lib/utils');
+const since = { year: 2013, month: 12 };
+assert.equal(yearsSince(since, new Date(2026, 10, 29)), 12, 'Nov 2026 → 12 years');
+assert.equal(yearsSince(since, new Date(2026, 11, 1)), 13, 'Dec 2026 → 13 years');
+
 console.log('check-projects: all passed');
