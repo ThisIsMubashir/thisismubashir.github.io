@@ -7,6 +7,7 @@ import { buildMetadata } from '@/lib/seo';
 import { experienceLabel } from '@/lib/utils';
 import {
   CPD_CATEGORIES,
+  SKILLS,
   getCourses,
   getCpdEntries,
   getProjects,
@@ -49,7 +50,9 @@ function Row({
   return (
     <details open className="group border-t border-ink-100 dark:border-ink-800">
       <summary className={`flex cursor-pointer items-center gap-3 py-5 ${hideMarker}`}>
-        <h2 className="section-title">{title}</h2>
+        <h2 className="font-serif text-[1.75rem] font-bold leading-tight tracking-tight text-ink-900 dark:text-ink-50 sm:text-[2.125rem]">
+          {title}
+        </h2>
         <ChevronDown
           aria-hidden
           className="ml-auto h-5 w-5 text-ink-400 transition-transform group-open:rotate-180"
@@ -157,15 +160,33 @@ export default async function CvPage() {
             <p className={`text-sm ${muted}`}>Teaching, research, academic leadership</p>
           </div>
         </div>
-        <div className="mb-6 mt-6">
-          <p className="eyebrow">Research areas</p>
-          <ul className="mt-2 flex flex-wrap gap-2" aria-label="Research areas">
-            {['Security', 'Artificial intelligence', 'Teaching & learning'].map((area) => (
-              <li key={area}>
-                <Badge tone="neutral">{area}</Badge>
-              </li>
-            ))}
-          </ul>
+        <div className="mb-8 mt-6 grid gap-6 sm:grid-cols-[1fr_2fr]">
+          <div>
+            <p className="eyebrow">Research areas</p>
+            <ul className="mt-2 flex flex-wrap gap-2" aria-label="Research areas">
+              {['Security', 'Artificial intelligence', 'Teaching & learning'].map((area) => (
+                <li key={area}>
+                  <Badge tone="brand">{area}</Badge>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="eyebrow">Key skills</p>
+            <ul className="mt-2 flex flex-wrap gap-2" aria-label="Key skills">
+              {SKILLS.flatMap((g) => g.items.filter((i) => i.key)).map((skill) => (
+                <li key={skill.name}>
+                  <Badge tone="neutral">{skill.name}</Badge>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/about/#technical-arsenal"
+              className="mt-2 inline-block text-xs font-medium text-brand-700 hover:underline dark:text-brand-300"
+            >
+              {'All skills →'}
+            </Link>
+          </div>
         </div>
 
         <Row title="Teaching" href="/teaching/" linkLabel="Teaching philosophy">

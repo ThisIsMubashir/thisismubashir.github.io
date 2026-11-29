@@ -3,56 +3,13 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollReveal } from '@/components/scroll-reveal';
 import { buildMetadata } from '@/lib/seo';
 import { experienceLabel } from '@/lib/utils';
+import { SKILLS as arsenal } from '@/lib/content';
 
 export const metadata = buildMetadata({
   title: 'About',
   description: `Computer engineer and academic with ${experienceLabel()} of teaching, research, and leadership across Australian and international institutions. Currently a Lecturer at the University of Strathclyde, Bahrain campus.`,
   path: '/about',
 });
-const arsenal: { layer: string; items: { name: string; icon?: string }[] }[] = [
-  {
-    layer: 'Languages',
-    items: [
-      { name: 'Python', icon: 'devicon-python-plain colored' },
-      { name: 'C', icon: 'devicon-c-plain colored' },
-      { name: 'C++', icon: 'devicon-cplusplus-plain colored' },
-      { name: 'Java', icon: 'devicon-java-plain colored' },
-      { name: 'JavaScript', icon: 'devicon-javascript-plain colored' },
-      { name: 'Verilog' },
-      { name: 'VHDL' },
-    ],
-  },
-  {
-    layer: 'Engineering',
-    items: [
-      { name: 'Cloud (AWS)', icon: 'devicon-amazonwebservices-plain colored' },
-      { name: 'Embedded systems' },
-      { name: 'Software engineering' },
-      { name: 'System architecture' },
-    ],
-  },
-  {
-    layer: 'Data',
-    items: [
-      { name: 'MySQL', icon: 'devicon-mysql-plain colored' },
-      { name: 'MongoDB', icon: 'devicon-mongodb-plain colored' },
-      { name: 'Relational + non-relational design' },
-    ],
-  },
-  {
-    layer: 'Leadership',
-    items: [
-      { name: 'Curriculum design' },
-      { name: 'Industry-linked capstones' },
-      { name: 'TEQSA / ACS accreditation' },
-      { name: 'QA + moderation' },
-    ],
-  },
-  {
-    layer: 'Currently learning',
-    items: [{ name: 'Agentic AI workflows' }, { name: 'RAG' }, { name: 'Model Context Protocol' }],
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -96,11 +53,11 @@ export default function AboutPage() {
         </p>
       </article>
 
-      <section className="mt-16">
+      <section id="technical-arsenal" className="mt-16 scroll-mt-24">
         <h2 className="section-title">Technical arsenal</h2>
         <p className="mt-2 max-w-2xl text-ink-500 dark:text-ink-300">
-          What I&apos;m proficient in or actively practising. The last row is what I&apos;m
-          investing time in right now — listed honestly, not aspirationally.
+          Capabilities drawn from my research, teaching and industry-facing work. The last row is
+          what I&apos;m investing time in right now — listed honestly, not aspirationally.
         </p>
         <ScrollReveal className="mt-6 space-y-5">
           {arsenal.map((row) => (

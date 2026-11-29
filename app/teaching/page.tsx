@@ -64,11 +64,12 @@ export default async function TeachingPage() {
       <section className="mt-14">
         <h2 className="section-title">Courses</h2>
         <p className="mt-1 max-w-2xl text-sm text-ink-500 dark:text-ink-300">
-          Subjects taught at undergraduate (UG) and postgraduate (PG) level, grouped by area.
+          Subjects taught at undergraduate (UG) and postgraduate (PG) level, grouped by area — open
+          an area to see its subjects.
         </p>
 
         <div className="mt-8">
-          <TeachingAreas courses={courses} />
+          <TeachingAreas courses={courses} collapsible />
         </div>
       </section>
     </>

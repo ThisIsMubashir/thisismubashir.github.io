@@ -51,6 +51,96 @@ export interface PublicationStats {
   updated: string; // YYYY-MM
 }
 
+/**
+ * Skills & capabilities, grouped. One source for the About "Technical arsenal" and the CV.
+ * `key: true` marks the handful shown as key skills at the top of the CV.
+ * Grounded in publications, teaching, CPD, projects and outreach — "Currently learning" is honest WIP.
+ */
+export interface Skill {
+  name: string;
+  icon?: string; // devicon class
+  key?: boolean;
+}
+export const SKILLS: { layer: string; items: Skill[] }[] = [
+  {
+    layer: 'Security',
+    items: [
+      { name: 'Hardware security & Trojan detection', key: true },
+      { name: 'Network security', key: true },
+      { name: 'Applied cyber security' },
+      { name: 'Authentication design' },
+      { name: 'Quantum-safe (QKD + PQC) networks' },
+      { name: 'Capture-the-flag coaching' },
+    ],
+  },
+  {
+    layer: 'AI & data',
+    items: [
+      { name: 'Responsible AI', key: true },
+      { name: 'Generative AI in education', key: true },
+      { name: 'Meta-heuristic optimisation' },
+      { name: 'AI-assisted development' },
+      { name: 'MySQL', icon: 'devicon-mysql-plain colored' },
+      { name: 'MongoDB', icon: 'devicon-mongodb-plain colored' },
+      { name: 'Relational + non-relational design' },
+    ],
+  },
+  {
+    layer: 'Software',
+    items: [
+      { name: 'Python', icon: 'devicon-python-plain colored', key: true },
+      { name: 'C', icon: 'devicon-c-plain colored' },
+      { name: 'C++', icon: 'devicon-cplusplus-plain colored' },
+      { name: 'Java', icon: 'devicon-java-plain colored' },
+      { name: 'JavaScript', icon: 'devicon-javascript-plain colored' },
+      { name: 'PHP', icon: 'devicon-php-plain colored' },
+      { name: 'React / Next.js', icon: 'devicon-react-original colored' },
+      { name: 'Git & GitHub', icon: 'devicon-git-plain colored' },
+      { name: 'CI/CD' },
+      { name: 'Software testing & QA' },
+      { name: 'Cloud (AWS)', icon: 'devicon-amazonwebservices-plain colored' },
+    ],
+  },
+  {
+    layer: 'Hardware & systems',
+    items: [
+      { name: 'Network-on-Chip / MPSoC', key: true },
+      { name: 'Computer architecture' },
+      { name: 'Verilog' },
+      { name: 'VHDL' },
+      { name: 'Embedded systems (PIC)' },
+      { name: 'PCB design (Altium)' },
+      { name: 'Wireless sensor networks' },
+    ],
+  },
+  {
+    layer: 'Teaching & learning',
+    items: [
+      { name: 'Curriculum design', key: true },
+      { name: 'Assessment design in the AI era', key: true },
+      { name: 'Game-based learning' },
+      { name: 'Moodle / MyPlace' },
+      { name: 'Automated marking (CodeRunner)' },
+      { name: 'No-code app development' },
+      { name: 'Industry-linked capstones' },
+    ],
+  },
+  {
+    layer: 'Leadership',
+    items: [
+      { name: 'Program leadership (Head of Program)', key: true },
+      { name: 'TEQSA / ACS accreditation' },
+      { name: 'QA & moderation' },
+      { name: 'Academic integrity' },
+      { name: 'Peer review' },
+    ],
+  },
+  {
+    layer: 'Currently learning',
+    items: [{ name: 'Agentic AI workflows' }, { name: 'RAG' }, { name: 'Model Context Protocol' }],
+  },
+];
+
 /** Teaching areas in display order (courses.json `area`). */
 export const TEACHING_AREAS = [
   'Data & Systems',
