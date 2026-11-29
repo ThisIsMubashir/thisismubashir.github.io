@@ -10,7 +10,7 @@ import { CPD_CATEGORIES, getCpdEntries, type CpdEntry, type CpdKind } from '@/li
 export const metadata = buildMetadata({
   title: 'Professional development & service',
   description:
-    'Talks and workshops delivered, peer review for journals and conferences, certifications in AI, cybersecurity and teaching, and continuing professional development.',
+    'Talks and workshops delivered, student outreach, peer review, and certifications in AI, cybersecurity and teaching — a full CPD record.',
   path: '/cpd',
 });
 

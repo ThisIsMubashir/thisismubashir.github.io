@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import type { Publication } from '@/lib/content';
@@ -82,6 +83,14 @@ export function PublicationCard({ pub: p }: { pub: Publication }) {
       <div className="mt-5 border-t border-ink-100 pt-4 dark:border-ink-800">
         <CiteButton
           pub={p}
+          details={
+            <Link
+              href={`/publications/${p.slug}/`}
+              className="text-sm font-medium text-ink-600 hover:text-brand-700 dark:text-ink-300 dark:hover:text-brand-300"
+            >
+              Details
+            </Link>
+          }
           action={
             href && (
               <a

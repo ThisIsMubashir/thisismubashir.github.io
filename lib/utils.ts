@@ -25,11 +25,10 @@ export const siteConfig = {
   name: 'Dr. Mubashir Hussain',
   shortName: 'Mubashir Hussain',
   tagline: 'Computer Engineer · Academic · Educator',
-  title: 'Dr. Mubashir Hussain — Computer Engineering & Academic Portfolio',
+  title: 'Dr Mubashir Hussain — Lecturer in Security, AI & Teaching',
   description:
-    `${experienceLabel()} of teaching, supervision, and research in computer engineering — security, ` +
-    'artificial intelligence, and teaching & learning. Currently a Lecturer at the University of ' +
-    'Strathclyde (Bahrain).',
+    `Lecturer at the University of Strathclyde (Bahrain) with ${experienceLabel()} of teaching and ` +
+    'research in security, artificial intelligence, and teaching & learning.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://thisismubashir.github.io',
   authorEmail: 'mubashir.hussain@live.com',
   // TODO(mubashir): create a Cal.com or Calendly link for 15-min intro chats, paste it here.

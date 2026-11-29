@@ -3,9 +3,14 @@ import { siteConfig } from './utils';
 
 interface SeoOptions {
   title?: string;
+  /** Use `title` as-is, without the " — Dr Mubashir Hussain" suffix (long titles, e.g. papers). */
+  absoluteTitle?: boolean;
   description?: string;
   path?: string;
+  /** Defaults to the site-wide card. Detail pages pass their own `<path>/og.png`. */
   image?: string;
+  /** Keep internal pages (e.g. the design system) out of search results. */
+  noindex?: boolean;
 }
 
 /**
@@ -14,11 +19,17 @@ interface SeoOptions {
  */
 export function buildMetadata({
   title,
+  absoluteTitle = false,
   description = siteConfig.description,
   path = '/',
-  image = '/og-default.png',
+  image = '/og.png', // written by scripts/og-images.mjs from app/opengraph-image.tsx
+  noindex = false,
 }: SeoOptions = {}): Metadata {
-  const pageTitle = title ? `${title} — ${siteConfig.shortName}` : siteConfig.title;
+  const pageTitle = !title
+    ? siteConfig.title
+    : absoluteTitle
+      ? title
+      : `${title} — ${siteConfig.name.replace('Dr. ', 'Dr ')}`;
   const url = new URL(path, siteConfig.url).toString();
 
   return {
@@ -40,7 +51,7 @@ export function buildMetadata({
       description,
       images: [image],
     },
-    robots: { index: true, follow: true },
+    robots: noindex ? { index: false, follow: true } : { index: true, follow: true },
   };
 }
 
@@ -56,15 +67,32 @@ export const personJsonLd = {
   familyName: 'Hussain',
   honorificPrefix: 'Dr.',
   jobTitle: 'Lecturer',
-  affiliation: {
+  worksFor: {
     '@type': 'CollegeOrUniversity',
-    name: 'University of Strathclyde (Bahrain campus)',
+    name: 'University of Strathclyde',
+    location: 'Bahrain',
   },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'UNSW Sydney' },
+    { '@type': 'CollegeOrUniversity', name: 'University of Engineering and Technology, Taxila' },
+  ],
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    name: 'PhD in Computer Engineering',
+  },
+  knowsAbout: [
+    'Hardware security',
+    'Network security',
+    'Network-on-Chip',
+    'Artificial intelligence',
+    'Responsible AI',
+    'Generative AI in education',
+    'Teaching and learning',
+    'Curriculum design',
+  ],
   url: siteConfig.url,
   email: siteConfig.authorEmail,
-  sameAs: [
-    siteConfig.social.linkedin,
-    siteConfig.social.github,
-    siteConfig.social.scholar,
-  ].filter(Boolean),
+  sameAs: [siteConfig.social.linkedin, siteConfig.social.github, siteConfig.social.scholar].filter(
+    Boolean,
+  ),
 };
