@@ -1,16 +1,37 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/utils';
+import { getProjectSlugs, getPublicationSlugs } from '@/lib/content';
 
 export const dynamic = 'force-static';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.url;
-  const routes = ['', '/about', '/publications', '/projects', '/teaching', '/cpd', '/cv', '/contact', '/privacy'];
+  const pages = [
+    '',
+    '/about',
+    '/publications',
+    '/projects',
+    '/teaching',
+    '/cpd',
+    '/cv',
+    '/contact',
+    '/privacy',
+  ];
+  const [pubs, projects] = await Promise.all([getPublicationSlugs(), getProjectSlugs()]);
 
-  return routes.map((path) => ({
-    url: `${base}${path}`,
+  // trailingSlash is on, so list the canonical (slash-terminated) URLs.
+  const entry = (path: string, priority: number, changeFrequency: 'weekly' | 'monthly') => ({
+    url: `${base}${path}/`,
     lastModified: new Date(),
-    changeFrequency: path === '' ? 'weekly' : 'monthly',
-    priority: path === '' ? 1 : 0.7,
-  }));
+    changeFrequency,
+    priority,
+  });
+
+  return [
+    ...pages.map((p) =>
+      entry(p, p === '' ? 1 : 0.8, p === '' || p === '/publications' ? 'weekly' : 'monthly'),
+    ),
+    ...pubs.map((s) => entry(`/publications/${s}`, 0.6, 'monthly')),
+    ...projects.map((s) => entry(`/projects/${s}`, 0.5, 'monthly')),
+  ];
 }

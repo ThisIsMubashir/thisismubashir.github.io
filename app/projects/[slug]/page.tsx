@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: project.title,
     description: project.summary?.slice(0, 160),
     path: `/projects/${slug}`,
+    image: `/projects/${slug}/og.png`,
   });
 }
 

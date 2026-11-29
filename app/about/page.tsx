@@ -7,7 +7,7 @@ import { SKILLS as arsenal } from '@/lib/content';
 
 export const metadata = buildMetadata({
   title: 'About',
-  description: `Computer engineer and academic with ${experienceLabel()} of teaching, research, and leadership across Australian and international institutions. Currently a Lecturer at the University of Strathclyde, Bahrain campus.`,
+  description: `Computer engineer and academic with ${experienceLabel()} of teaching, research and leadership in Australia and internationally; Lecturer at Strathclyde Bahrain.`,
   path: '/about',
 });
 

@@ -37,7 +37,16 @@ export function formatCitation(p: Publication, style: Style): string {
 }
 
 /** "Cite" toggle — reveals APA / Harvard / BibTeX with a copy button. `action` sits on the same row. */
-export function CiteButton({ pub, action }: { pub: Publication; action?: React.ReactNode }) {
+export function CiteButton({
+  pub,
+  action,
+  details,
+}: {
+  pub: Publication;
+  action?: React.ReactNode;
+  /** Secondary link shown next to the Cite toggle. */
+  details?: React.ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const [style, setStyle] = useState<Style>('APA');
   const [copied, setCopied] = useState(false);
@@ -55,7 +64,7 @@ export function CiteButton({ pub, action }: { pub: Publication; action?: React.R
 
   return (
     <div className="w-full">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
@@ -64,7 +73,8 @@ export function CiteButton({ pub, action }: { pub: Publication; action?: React.R
         >
           <Quote className="h-3.5 w-3.5" /> Cite
         </button>
-        {action}
+        {details}
+        {action && <div className="ml-auto">{action}</div>}
       </div>
 
       {open && (

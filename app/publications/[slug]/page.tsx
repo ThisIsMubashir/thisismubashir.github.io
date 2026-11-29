@@ -21,8 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!pub) return buildMetadata({ title: 'Publication not found', path: `/publications/${slug}` });
   return buildMetadata({
     title: pub.title,
-    description: (pub.abstract ?? pub.summary)?.slice(0, 160) ?? `${pub.venue ?? ''} · ${pub.year}`,
+    absoluteTitle: true,
+    description:
+      (pub.abstract ?? pub.summary)?.slice(0, 157).replace(/\s+\S*$/, '…') ??
+      `${pub.venue ?? ''} · ${pub.year}`,
     path: `/publications/${slug}`,
+    image: `/publications/${slug}/og.png`,
   });
 }
 
@@ -33,11 +37,7 @@ const typeLabels: Record<string, string> = {
   preprint: 'Preprint',
 };
 
-export default async function PublicationDetail({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function PublicationDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const pub = await getPublication(slug);
   if (!pub) notFound();
@@ -77,14 +77,16 @@ export default async function PublicationDetail({
             {pub.year && <Badge tone="neutral">{pub.year}</Badge>}
           </div>
 
-          <h1 className="mt-4 text-balance text-3xl tracking-tightish sm:text-4xl">
-            {pub.title}
-          </h1>
+          <h1 className="mt-4 text-balance text-3xl tracking-tightish sm:text-4xl">{pub.title}</h1>
 
           <p className="mt-3 text-ink-500 dark:text-ink-300">
             {pub.authors.map((a, i) => (
               <span key={`${a}-${i}`}>
-                <span className={a === 'Mubashir Hussain' ? 'font-medium text-ink-900 dark:text-ink-50' : ''}>
+                <span
+                  className={
+                    a === 'Mubashir Hussain' ? 'font-medium text-ink-900 dark:text-ink-50' : ''
+                  }
+                >
                   {a}
                 </span>
                 {i < pub.authors.length - 1 && ', '}
@@ -92,9 +94,7 @@ export default async function PublicationDetail({
             ))}
           </p>
 
-          {pub.venue && (
-            <p className="mt-1 italic text-ink-500 dark:text-ink-300">{pub.venue}</p>
-          )}
+          {pub.venue && <p className="mt-1 italic text-ink-500 dark:text-ink-300">{pub.venue}</p>}
 
           <div className="mt-5 flex flex-wrap gap-2">
             {pub.doi && (

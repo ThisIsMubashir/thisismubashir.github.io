@@ -10,7 +10,6 @@ import { PublicationCards } from '@/components/publication-cards';
 import { ScrollReveal } from '@/components/scroll-reveal';
 
 export const metadata = buildMetadata({
-  title: 'Home',
   description: siteConfig.description,
   path: '/',
 });
