@@ -25,7 +25,17 @@ export function PublicationCard({ pub: p }: { pub: Publication }) {
           {p.status === 'in-press' && <Badge tone="warning">Early access</Badge>}
           {p.status === 'submitted' && <Badge tone="warning">Submitted</Badge>}
           <Badge>{p.year}</Badge>
+          {p.quartile && <Badge tone="success">{p.quartile} journal</Badge>}
+          {p.openAccess && <Badge tone="info">Open access</Badge>}
         </div>
+        {(p.citations ?? 0) > 0 && (
+          <p className="shrink-0 text-right text-xs text-ink-500 dark:text-ink-400">
+            <span className="block font-serif text-xl font-bold leading-none text-ink-900 dark:text-ink-50">
+              {p.citations}
+            </span>
+            citations
+          </p>
+        )}
       </div>
 
       <h3 className="card-title mt-4">
@@ -49,9 +59,19 @@ export function PublicationCard({ pub: p }: { pub: Publication }) {
         </p>
       )}
 
-      {p.keywords && p.keywords.length > 0 && (
-        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Keywords">
-          {p.keywords.slice(0, 4).map((k) => (
+      {((p.keywords?.length ?? 0) > 0 || (p.sdgs?.length ?? 0) > 0) && (
+        <ul
+          className="mt-5 flex flex-wrap gap-1.5"
+          aria-label="Keywords and sustainable development goals"
+        >
+          {p.sdgs?.map((g) => (
+            <li key={`sdg-${g.id}`}>
+              <Badge tone="success" title={`UN Sustainable Development Goal ${g.id}: ${g.name}`}>
+                SDG {g.id} · {g.name}
+              </Badge>
+            </li>
+          ))}
+          {p.keywords?.slice(0, 4).map((k) => (
             <li key={k}>
               <Badge>{k}</Badge>
             </li>

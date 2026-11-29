@@ -1,5 +1,6 @@
 import { SectionHeading } from '@/components/section-heading';
 import { buildMetadata } from '@/lib/seo';
+import { experienceLabel } from '@/lib/utils';
 import { getCourses } from '@/lib/content';
 import { TeachingAreas } from '@/components/teaching-areas';
 
@@ -17,7 +18,7 @@ export default async function TeachingPage() {
     <>
       <SectionHeading
         title="Teaching"
-        description="A decade of UG and PG teaching across UNSW, Victorian Institute of Technology, King's Own Institute, Federation University, USC, and now the University of Strathclyde (Bahrain)."
+        description={`${experienceLabel()} of UG and PG teaching across UNSW, Victorian Institute of Technology, King's Own Institute, Federation University, USC, and now the University of Strathclyde (Bahrain).`}
       />
 
       <section className="mt-2">

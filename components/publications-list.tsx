@@ -10,42 +10,47 @@ interface Props {
   publications: Publication[];
 }
 
+type SortOrder = 'Newest' | 'Most cited';
+const SORTS: readonly SortOrder[] = ['Newest', 'Most cited'];
+
 const typeOrder: readonly PublicationType[] = ['journal', 'conference', 'chapter', 'preprint'];
 
 export function PublicationsList({ publications }: Props) {
   const [year, setYear] = useState<string | null>(null);
   const [type, setType] = useState<PublicationType | null>(null);
   const [q, setQ] = useState('');
+  const [sort, setSort] = useState<SortOrder>('Newest');
 
   const years = useMemo(
-    () => Array.from(new Set(publications.map((p) => String(p.year)))).sort((a, b) => b.localeCompare(a)),
+    () =>
+      Array.from(new Set(publications.map((p) => String(p.year)))).sort((a, b) =>
+        b.localeCompare(a),
+      ),
     [publications],
   );
   const types = useMemo(
-    () =>
-      typeOrder.filter((t) => publications.some((p) => p.type === t)),
+    () => typeOrder.filter((t) => publications.some((p) => p.type === t)),
     [publications],
   );
 
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return publications.filter((p) => {
+    const list = publications.filter((p) => {
       if (year && String(p.year) !== year) return false;
       if (type && p.type !== type) return false;
       if (needle) {
-        const hay = [
-          p.title,
-          p.venue ?? '',
-          p.authors.join(' '),
-          (p.keywords ?? []).join(' '),
-        ]
+        const hay = [p.title, p.venue ?? '', p.authors.join(' '), (p.keywords ?? []).join(' ')]
           .join(' ')
           .toLowerCase();
         if (!hay.includes(needle)) return false;
       }
       return true;
     });
-  }, [publications, year, type, q]);
+    // Newest keeps the incoming order (year desc); Most cited re-sorts, newest first on ties.
+    return sort === 'Most cited'
+      ? [...list].sort((a, b) => (b.citations ?? 0) - (a.citations ?? 0) || b.year - a.year)
+      : list;
+  }, [publications, year, type, q, sort]);
 
   const anyActive = year !== null || type !== null || q.length > 0;
   const clear = () => {
@@ -56,16 +61,23 @@ export function PublicationsList({ publications }: Props) {
 
   return (
     <>
-      <div className="mb-6 space-y-4 surface p-4">
+      <div className="surface mb-6 space-y-4 p-4">
         <Input
           aria-label="Search publications"
           placeholder="Search title, author, venue, keyword…"
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-[2fr_1.5fr_1fr]">
           <FilterChips label="Year" options={years} selected={year} onChange={setYear} />
           <FilterChips label="Type" options={types} selected={type} onChange={setType} />
+          <FilterChips
+            label="Sort"
+            options={SORTS}
+            selected={sort}
+            onChange={(v) => setSort(v ?? 'Newest')}
+            hideAll
+          />
         </div>
         <div className="flex items-center justify-between">
           <p className="text-xs text-ink-500 dark:text-ink-300">
