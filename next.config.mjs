@@ -37,9 +37,8 @@ const nextConfig = {
 
   trailingSlash: true,
 
-  // `tsc --noEmit` and `next lint` run as separate CI steps, so the production
-  // build doesn't re-run (or block on) them — this roughly halves cold builds.
-  eslint: { ignoreDuringBuilds: true },
+  // `tsc --noEmit` runs as its own CI step, so the production build doesn't re-run it.
+  // (Next 16 no longer lints during `next build`, so there is no `eslint` key.)
   typescript: { ignoreBuildErrors: true },
 
   images: {
