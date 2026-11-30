@@ -15,6 +15,7 @@ import {
   Github,
   Linkedin,
   Award,
+  Newspaper,
 } from 'lucide-react';
 import { useState } from 'react';
 import { cn, siteConfig } from '@/lib/utils';
@@ -27,6 +28,7 @@ const links = [
   { href: '/projects', label: 'Projects', icon: Cpu },
   { href: '/teaching', label: 'Teaching', icon: GraduationCap },
   { href: '/cpd', label: 'CPD', icon: Award },
+  { href: '/news', label: 'News', icon: Newspaper },
   { href: '/cv', label: 'CV', icon: FileText },
   { href: '/contact', label: 'Contact', icon: Mail },
 ];

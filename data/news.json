@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "responsible-ai-adoption",
+    "date": "2026-11",
+    "kind": "Insight",
+    "title": "Responsible AI adoption starts with readiness, not tools",
+    "summary": "Reflections on Australia's National AI Centre guidance: six practices — accountability, impact assessment, risk management, transparency, testing and monitoring, and human control — and what they mean for universities balancing AI's promise with academic integrity, privacy and fairness.",
+    "tags": ["Responsible AI", "AI governance", "Higher education"]
+  },
+  {
+    "slug": "cyber-collective-bahrain",
+    "date": "2026-11",
+    "kind": "Event",
+    "title": "1st Cyber Collective Bahrain Gathering",
+    "summary": "Joined colleagues from Strathclyde Bahrain at the first Cyber Collective Bahrain gathering, organised with the National Cyber Security Center and DEF CON Group 973 — a step towards closer links between academia, industry and Bahrain's cybersecurity community.",
+    "tags": ["Cybersecurity", "Industry engagement"]
+  },
+  {
+    "slug": "discover-your-major",
+    "date": "2026-07",
+    "kind": "Outreach",
+    "title": "Discover Your Major: computing for school students",
+    "summary": "Led a presentation and hands-on activity for groups of 16–18-year-olds, showing what computing and IT degrees involve, the skills they build and the careers they lead to.",
+    "tags": ["Outreach", "Computing education"]
+  },
+  {
+    "slug": "cis-consolidation-week",
+    "date": "2026-01",
+    "kind": "Teaching",
+    "title": "CIS consolidation week: no-code apps and capture the flag",
+    "summary": "Introduced all Year 2 students to no-code app development with Thunkable and mentored teams through their prototypes, then co-facilitated a HackTheBox capture-the-flag challenge on real-world security problems.",
+    "tags": ["Active learning", "Cybersecurity", "App development"]
+  },
+  {
+    "slug": "leveraging-ai-safely",
+    "date": "2026-01",
+    "kind": "Industry",
+    "title": "Industry talk: leveraging AI safely in the cyber era",
+    "summary": "Co-organised a guest session with the CTO of Beyon Cyber on the security risks of generative AI, how AI strengthens cyber defence, and the skills students need for cybersecurity careers.",
+    "tags": ["Generative AI", "Cybersecurity", "Industry engagement"]
+  },
+  {
+    "slug": "lets-discover-year-2",
+    "date": "2025-09",
+    "kind": "Teaching",
+    "title": "Let's Discover: kicking off Year 2",
+    "summary": "Year 2 Computer Science and Software Engineering students explored future skills and job roles in AI, cybersecurity, data science and networking, then presented their findings; the session closed with a live Git and GitHub demo on professional collaboration.",
+    "tags": ["Student engagement", "Git & GitHub"]
+  },
+  {
+    "slug": "edutech-australia-2025",
+    "date": "2025-08",
+    "kind": "Event",
+    "title": "EduTECH Australia 2025",
+    "summary": "Explored how technology can make learning more practical and learner-centred — from LMS enhancements to immersive VR — and attended a seminar on bias and student perception in generative AI.",
+    "tags": ["EdTech", "Generative AI", "Student engagement"]
+  }
+]

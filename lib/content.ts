@@ -8,6 +8,7 @@
 import publicationsData from '@/data/publications.json';
 import cpdData from '@/data/cpd.json';
 import coursesData from '@/data/courses.json';
+import newsData from '@/data/news.json';
 import projectsData from '@/data/projects.json';
 import metricsData from '@/data/metrics.json';
 
@@ -40,6 +41,7 @@ export interface Publication {
   citations?: number;
   sdgs?: { id: number; name: string }[];
   openAccess?: boolean;
+  oaUrl?: string; // free full-text link from OpenAlex, when different from the DOI
 }
 
 export interface PublicationStats {
@@ -231,7 +233,7 @@ export interface Project {
 const metrics = metricsData as unknown as {
   source: string;
   updated: string;
-  works: Record<string, Pick<Publication, 'citations' | 'sdgs' | 'openAccess'>>;
+  works: Record<string, Pick<Publication, 'citations' | 'sdgs' | 'openAccess' | 'oaUrl'>>;
 };
 const publications = (publicationsData as unknown as Publication[]).map((p) => ({
   ...p,
@@ -303,4 +305,41 @@ export async function getCpdEntries(): Promise<CpdEntry[]> {
 
 export async function getCourses(): Promise<Course[]> {
   return courses;
+}
+
+// ---------------------------------------------------------------------------
+// News & insights (summaries of LinkedIn posts; month precision only)
+// ---------------------------------------------------------------------------
+
+export interface NewsItem {
+  slug: string;
+  date: string; // YYYY-MM
+  kind: 'Insight' | 'Event' | 'Teaching' | 'Industry' | 'Outreach';
+  title: string;
+  summary: string;
+  tags?: string[];
+}
+
+export async function getNews(): Promise<NewsItem[]> {
+  return [...(newsData as unknown as NewsItem[])].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** "2026-11" → "Nov 2026" */
+export function formatMonth(ym: string): string {
+  const [y, m] = ym.split('-');
+  const months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+  return `${months[Number(m) - 1]} ${y}`;
 }

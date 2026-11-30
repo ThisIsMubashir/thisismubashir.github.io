@@ -92,7 +92,10 @@ export function PublicationsList({ publications }: Props) {
           No publications match those filters.
         </p>
       ) : (
-        <PublicationCards pubs={filtered} />
+        <>
+          <h2 className="sr-only">Publication list</h2>
+          <PublicationCards pubs={filtered} />
+        </>
       )}
     </>
   );

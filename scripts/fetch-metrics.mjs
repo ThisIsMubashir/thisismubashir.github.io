@@ -36,6 +36,10 @@ for (const p of pubs) {
         .filter((g) => g.score >= SDG_MIN_SCORE)
         .map((g) => ({ id: Number(g.id.split('/').pop()), name: g.display_name })),
       openAccess: Boolean(w.open_access?.is_oa),
+      // Legal free copy (publisher PDF or repository); skipped when it is just the DOI link.
+      ...(w.open_access?.oa_url && !/doi\.org\//i.test(w.open_access.oa_url)
+        ? { oaUrl: w.open_access.oa_url }
+        : {}),
     };
     fetched++;
   } catch (err) {

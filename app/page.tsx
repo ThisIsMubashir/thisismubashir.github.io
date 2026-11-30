@@ -5,7 +5,7 @@ import { buildMetadata } from '@/lib/seo';
 import { siteConfig } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ProjectCard } from '@/components/project-card';
-import { getCpdEntries, getProjects, getPublications } from '@/lib/content';
+import { formatMonth, getCpdEntries, getNews, getProjects, getPublications } from '@/lib/content';
 import { PublicationCards } from '@/components/publication-cards';
 import { ScrollReveal } from '@/components/scroll-reveal';
 
@@ -28,10 +28,11 @@ const academicLogos = [
 ];
 
 export default async function HomePage() {
-  const [publications, projects, cpd] = await Promise.all([
+  const [publications, projects, cpd, news] = await Promise.all([
     getPublications(),
     getProjects(),
     getCpdEntries(),
+    getNews(),
   ]);
   // Talks, outreach and certifications that have a logo — shown as a scrolling strip.
   const highlights = cpd.filter(
@@ -166,6 +167,40 @@ export default async function HomePage() {
           />
         </ScrollReveal>
       </section>
+
+      {news.length > 0 && (
+        <section className="border-t border-ink-100 py-12 dark:border-ink-800">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 className="section-title">Latest news</h2>
+            <Link
+              href="/news/"
+              className="inline-flex items-center gap-1 text-sm font-medium text-brand-700 dark:text-brand-300"
+            >
+              All news <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-3">
+            {news.slice(0, 3).map((n) => (
+              <li key={n.slug}>
+                <Link
+                  href={`/news/#${n.slug}`}
+                  className="surface surface-hover block h-full p-5 no-underline"
+                >
+                  <p className="text-xs text-ink-500 dark:text-ink-400">
+                    {n.kind} · {formatMonth(n.date)}
+                  </p>
+                  <p className="mt-2 font-serif text-lg font-bold leading-snug text-ink-900 dark:text-ink-50">
+                    {n.title}
+                  </p>
+                  <p className="mt-2 line-clamp-3 text-sm text-ink-600 dark:text-ink-300">
+                    {n.summary}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {featuredProjects.length > 0 && (
         <section className="border-t border-ink-100 py-12 dark:border-ink-800">

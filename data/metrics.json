@@ -58,7 +58,8 @@
           "name": "Industry, innovation and infrastructure"
         }
       ],
-      "openAccess": true
+      "openAccess": true,
+      "oaUrl": "https://ieeexplore.ieee.org/ielx7/6287639/10005208/10132481.pdf"
     },
     "arsh-fati-cluster-head-2020": {
       "citations": 123,
@@ -88,7 +89,8 @@
     "customized-authentication-noc-2017": {
       "citations": 6,
       "sdgs": [],
-      "openAccess": true
+      "openAccess": true,
+      "oaUrl": "https://www.scirp.org/journal/PaperDownload.aspx?paperID=81433"
     },
     "packet-leak-detection-noc-2017": {
       "citations": 22,

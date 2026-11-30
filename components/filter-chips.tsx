@@ -27,16 +27,13 @@ export function FilterChips<T extends string>({
 
   return (
     <div>
-      <p className="eyebrow mb-2">
-        {label}
-      </p>
-      <ul className="flex flex-wrap gap-1.5" role="listbox" aria-label={label}>
+      <p className="eyebrow mb-2">{label}</p>
+      <ul className="flex flex-wrap gap-1.5" aria-label={label}>
         {!hideAll && (
           <li>
             <button
               type="button"
-              role="option"
-              aria-selected={selected === null}
+              aria-pressed={selected === null}
               onClick={() => onChange(null)}
               className={cn(chipBase, selected === null ? chipActive : chipIdle)}
             >
@@ -48,8 +45,7 @@ export function FilterChips<T extends string>({
           <li key={opt}>
             <button
               type="button"
-              role="option"
-              aria-selected={selected === opt}
+              aria-pressed={selected === opt}
               onClick={() => onChange(selected === opt ? null : opt)}
               className={cn(chipBase, selected === opt ? chipActive : chipIdle)}
             >
@@ -85,4 +81,4 @@ const chipBase =
 const chipIdle =
   'border-ink-200 bg-white text-ink-700 hover:bg-ink-50 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:hover:bg-ink-800';
 const chipActive =
-  'border-brand-600 bg-brand-600 text-white hover:bg-brand-700 dark:border-brand-400 dark:bg-brand-500 dark:text-ink-950';
+  'border-brand-600 bg-brand-600 text-white hover:bg-brand-700 dark:border-brand-400 dark:bg-brand-500 dark:text-white';

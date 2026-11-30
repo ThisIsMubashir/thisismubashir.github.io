@@ -96,12 +96,24 @@ export function PublicationCard({ pub: p }: { pub: Publication }) {
         <CiteButton
           pub={p}
           details={
-            <Link
-              href={`/publications/${p.slug}/`}
-              className="text-sm font-medium text-ink-600 hover:text-brand-700 dark:text-ink-300 dark:hover:text-brand-300"
-            >
-              Details
-            </Link>
+            <>
+              {p.oaUrl && (
+                <a
+                  href={p.oaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-success-900 hover:underline dark:text-success-50"
+                >
+                  Free PDF
+                </a>
+              )}
+              <Link
+                href={`/publications/${p.slug}/`}
+                className="text-sm font-medium text-ink-600 hover:text-brand-700 dark:text-ink-300 dark:hover:text-brand-300"
+              >
+                Details
+              </Link>
+            </>
           }
           action={
             href && (

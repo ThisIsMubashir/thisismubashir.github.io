@@ -49,12 +49,12 @@ export function Footer() {
               href={siteConfig.social.orcid}
               target="_blank"
               rel="noreferrer"
-              aria-label="ORCID"
+              aria-label="ORCID iD"
               className="no-underline"
             >
               <span
                 aria-hidden
-                className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#A6CE39] text-[9px] font-bold leading-none text-white"
+                className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#A6CE39] text-[9px] font-bold leading-none text-[#1F2A0A]"
               >
                 iD
               </span>
