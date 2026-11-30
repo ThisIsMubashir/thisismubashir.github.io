@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { siteConfig } from './utils';
+import { siteConfig } from '@/lib/utils';
 
 interface SeoOptions {
   title?: string;
@@ -101,3 +101,11 @@ export const personJsonLd = {
     siteConfig.social.scholar,
   ].filter(Boolean),
 };
+
+/**
+ * JSON for a <script type="application/ld+json"> block, with `<` escaped as < so no
+ * value can ever close the script tag early (defence in depth — the data is our own).
+ */
+export function jsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}

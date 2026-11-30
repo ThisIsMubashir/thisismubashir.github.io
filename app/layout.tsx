@@ -4,7 +4,7 @@ import { Nav } from '@/components/nav';
 import { Footer } from '@/components/footer';
 import { Analytics } from '@/components/analytics';
 import { DotField } from '@/components/dot-field';
-import { buildMetadata, personJsonLd } from '@/lib/seo';
+import { buildMetadata, jsonLd, personJsonLd } from '@/lib/seo';
 import './globals.css';
 
 export const metadata: Metadata = buildMetadata();
@@ -18,10 +18,17 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const CSP =
+  "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' plausible.io; style-src 'self' 'unsafe-inline' fonts.googleapis.com cdn.jsdelivr.net; font-src 'self' fonts.gstatic.com cdn.jsdelivr.net; img-src 'self' data: ghchart.rshah.org; connect-src 'self' plausible.io; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* GitHub Pages can't send security headers, so the policy is delivered here.
+            ('unsafe-inline' is required by Next's inline bootstrap scripts; 'wasm-unsafe-eval' by Pagefind search.) */}
+        <meta httpEquiv="Content-Security-Policy" content={CSP} />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -30,7 +37,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <link
           rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+          href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/devicon.min.css"
+          integrity="sha384-IFjxIKlvgyAc/5tXXd/XhJ3PLi4dLuAR1AfVgwcTAQzexIouhxg2ebx3Nh1Zi/59"
+          crossOrigin="anonymous"
         />
       </head>
       <body>
@@ -41,18 +50,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </a>
           <Nav />
           <div aria-hidden className="scroll-progress bg-brand-600 dark:bg-brand-400" />
-          <main
-            id="main"
-            data-pagefind-body
-            className="container-wide py-10 sm:py-16"
-          >
+          <main id="main" data-pagefind-body className="container-wide py-10 sm:py-16">
             {children}
           </main>
           <Footer />
         </ThemeProvider>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(personJsonLd) }}
         />
         <Analytics />
       </body>

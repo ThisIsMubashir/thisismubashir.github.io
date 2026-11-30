@@ -67,4 +67,8 @@ const since = { year: 2013, month: 12 };
 assert.equal(yearsSince(since, new Date(2026, 10, 29)), 12, 'Nov 2026 → 12 years');
 assert.equal(yearsSince(since, new Date(2026, 11, 1)), 13, 'Dec 2026 → 13 years');
 
+// 5. JSON-LD output can never close its <script> tag.
+const { jsonLd } = await import('@/lib/seo');
+assert.ok(!jsonLd({ x: '</script><script>alert(1)</script>' }).includes('<'), 'jsonLd must escape <');
+
 console.log('check-projects: all passed');

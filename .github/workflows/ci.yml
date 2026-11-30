@@ -6,6 +6,10 @@ on:
   push:
     branches: [main]
 
+# Least privilege: this job only reads the code.
+permissions:
+  contents: read
+
 jobs:
   quality:
     runs-on: ubuntu-latest
