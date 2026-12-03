@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen, Cpu, GraduationCap, Users } from 'lucide-react';
 import { buildMetadata } from '@/lib/seo';
 import { siteConfig } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
+import { buttonClass } from '@/components/ui/button';
 import { ProjectCard } from '@/components/project-card';
 import { formatMonth, getCpdEntries, getNews, getProjects, getPublications } from '@/lib/content';
 import { PublicationCards } from '@/components/publication-cards';
@@ -67,20 +67,23 @@ export default async function HomePage() {
           the University of Strathclyde, Bahrain.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link href="/publications/">
-            <Button variant="primary" className="rounded-full" size="lg">
-              <BookOpen className="h-4 w-4" /> Publications
-            </Button>
+          <Link
+            href="/publications/"
+            className={buttonClass({ variant: 'primary', size: 'lg', className: 'rounded-full' })}
+          >
+            <BookOpen className="h-4 w-4" /> Publications
           </Link>
-          <Link href="/projects/">
-            <Button variant="secondary" className="rounded-full" size="lg">
-              <Cpu className="h-4 w-4" /> Projects
-            </Button>
+          <Link
+            href="/projects/"
+            className={buttonClass({ variant: 'secondary', size: 'lg', className: 'rounded-full' })}
+          >
+            <Cpu className="h-4 w-4" /> Projects
           </Link>
-          <Link href="/contact/">
-            <Button variant="ghost" className="rounded-full" size="lg">
-              Get in touch <ArrowRight className="h-4 w-4" />
-            </Button>
+          <Link
+            href="/contact/"
+            className={buttonClass({ variant: 'ghost', size: 'lg', className: 'rounded-full' })}
+          >
+            Get in touch <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 

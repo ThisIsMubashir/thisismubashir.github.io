@@ -21,9 +21,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [pubs, projects] = await Promise.all([getPublicationSlugs(), getProjectSlugs()]);
 
   // trailingSlash is on, so list the canonical (slash-terminated) URLs.
+  // No lastModified: a build date on every URL tells crawlers every page changed each week.
   const entry = (path: string, priority: number, changeFrequency: 'weekly' | 'monthly') => ({
     url: `${base}${path}/`,
-    lastModified: new Date(),
     changeFrequency,
     priority,
   });

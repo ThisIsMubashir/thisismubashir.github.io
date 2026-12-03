@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { Github, Linkedin, GraduationCap, Mail } from 'lucide-react';
 import { siteConfig } from '@/lib/utils';
 

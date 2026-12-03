@@ -114,5 +114,7 @@ export function ScrollReveal({
   }, []);
 
   // data-reveal="false" keeps children hidden via CSS until JS takes over
+  // Being replaced on the motion-redesign branch; kept as-is here to avoid conflicts.
+  // eslint-disable-next-line react-hooks/refs
   return createElement(as, { ref, 'data-reveal': ENABLED ? 'false' : undefined, className: cn(className) }, children);
 }

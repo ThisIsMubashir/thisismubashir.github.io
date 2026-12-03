@@ -26,10 +26,8 @@ const variants: Record<ButtonVariant, string> = {
   ghost:
     'text-ink-900 hover:bg-ink-100 active:bg-ink-200 ' +
     'dark:text-ink-50 dark:hover:bg-ink-800 dark:active:bg-ink-700',
-  link:
-    'text-brand-700 underline-offset-4 hover:underline px-0 py-0 dark:text-brand-300',
-  danger:
-    'bg-danger-600 text-white hover:bg-danger-500 active:bg-danger-900',
+  link: 'text-brand-700 underline-offset-4 hover:underline px-0 py-0 dark:text-brand-300',
+  danger: 'bg-danger-600 text-white hover:bg-danger-500 active:bg-danger-900',
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -38,18 +36,22 @@ const sizes: Record<ButtonSize, string> = {
   lg: 'h-11 px-5 text-base',
 };
 
+/** Button styling for links (`<a>` / `<Link>`), so a link never has to wrap a `<button>`. */
+export function buttonClass({
+  variant = 'primary',
+  size = 'md',
+  className,
+}: { variant?: ButtonVariant; size?: ButtonSize; className?: string } = {}) {
+  return cn(base, variants[variant], variant !== 'link' && sizes[size], 'no-underline', className);
+}
+
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', loading, disabled, children, ...props }, ref) => (
     <button
       ref={ref}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={cn(
-        base,
-        variants[variant],
-        variant !== 'link' && sizes[size],
-        className,
-      )}
+      className={cn(base, variants[variant], variant !== 'link' && sizes[size], className)}
       {...props}
     >
       {loading && (

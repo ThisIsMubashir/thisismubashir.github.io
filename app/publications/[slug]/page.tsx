@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, FileText } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { buttonClass } from '@/components/ui/button';
 import { BibTexBlock } from '@/components/bibtex-block';
 import { getProjects, getPublication, getPublicationSlugs } from '@/lib/content';
 import { buildMetadata, jsonLd } from '@/lib/seo';
@@ -102,19 +102,22 @@ export default async function PublicationDetail({ params }: { params: Promise<{ 
                 href={`https://doi.org/${pub.doi}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="no-underline"
+                className={buttonClass({ variant: 'primary', size: 'sm' })}
               >
-                <Button variant="primary" size="sm">
-                  <ExternalLink className="h-3.5 w-3.5" />
-                  DOI: {pub.doi}
-                </Button>
+                {' '}
+                <ExternalLink className="h-3.5 w-3.5" />
+                DOI: {pub.doi}
               </a>
             )}
             {pub.url && !pub.doi && (
-              <a href={pub.url} target="_blank" rel="noopener noreferrer" className="no-underline">
-                <Button variant="secondary" size="sm">
-                  <ExternalLink className="h-3.5 w-3.5" /> Read online
-                </Button>
+              <a
+                href={pub.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClass({ variant: 'secondary', size: 'sm' })}
+              >
+                {' '}
+                <ExternalLink className="h-3.5 w-3.5" /> Read online
               </a>
             )}
             {/* PDF link: add a `pdf` field to the publication when available */}

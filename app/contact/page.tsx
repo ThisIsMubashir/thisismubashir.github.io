@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { GraduationCap, Linkedin, Mail } from 'lucide-react';
 import { SectionHeading } from '@/components/section-heading';
-import { Button } from '@/components/ui/button';
+import { buttonClass } from '@/components/ui/button';
 import { buildMetadata } from '@/lib/seo';
 import { siteConfig } from '@/lib/utils';
 
@@ -23,16 +23,28 @@ export default function ContactPage() {
       <div className="mt-2 space-y-10">
         <p className="text-pretty text-lg text-ink-700 dark:text-ink-200">
           Best for collaborations, talks, supervision queries, industry partnerships, or saying
-          hello. If you&apos;d like a short intro chat, book a slot directly — otherwise email is
-          perfect.
+          hello.{' '}
+          {siteConfig.calendarUrl ? (
+            <>
+              For a short intro chat,{' '}
+              <a href={siteConfig.calendarUrl} target="_blank" rel="noopener noreferrer">
+                book a slot
+              </a>
+              ; otherwise email is perfect.
+            </>
+          ) : (
+            'Email is the best way to reach me.'
+          )}
         </p>
 
         <div className="flex flex-wrap gap-3">
-          <a href={`mailto:${siteConfig.authorEmail}`} className="no-underline">
-            <Button variant="primary" size="lg">
-              <Mail className="h-4 w-4" />
-              Email me
-            </Button>
+          <a
+            href={`mailto:${siteConfig.authorEmail}`}
+            className={buttonClass({ variant: 'primary', size: 'lg' })}
+          >
+            {' '}
+            <Mail className="h-4 w-4" />
+            Email me
           </a>
         </div>
 
