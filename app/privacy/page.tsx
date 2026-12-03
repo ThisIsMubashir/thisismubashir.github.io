@@ -3,7 +3,8 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
   title: 'Privacy',
-  description: 'What is and isn’t tracked on this site.',
+  description:
+    'Privacy on this site: no tracking cookies, no personal data collected, and only cookieless, aggregate analytics when enabled.',
   path: '/privacy',
 });
 

@@ -13,7 +13,7 @@
  *   pnpm tsx scripts/preflight.ts --strict       # treat warnings as errors
  */
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
-import { join, relative, dirname } from 'node:path';
+import { join, relative } from 'node:path';
 import publications from '../data/publications.json' with { type: 'json' };
 import projects from '../data/projects.json' with { type: 'json' };
 import cpd from '../data/cpd.json' with { type: 'json' };
@@ -29,10 +29,7 @@ function warn(msg: string) { warnings.push(msg); }
 // ---- 1. Env vars --------------------------------------------------------
 
 const REQUIRED = ['NEXT_PUBLIC_SITE_URL'];
-const RECOMMENDED = [
-  'NEXT_PUBLIC_FORMSPREE_ID',
-  'NEXT_PUBLIC_PLAUSIBLE_DOMAIN',
-];
+const RECOMMENDED = ['NEXT_PUBLIC_PLAUSIBLE_DOMAIN'];
 
 for (const k of REQUIRED) {
   if (!process.env[k]) err(`Required env var missing: ${k}`);

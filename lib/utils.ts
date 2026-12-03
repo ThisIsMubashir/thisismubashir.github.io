@@ -31,8 +31,8 @@ export const siteConfig = {
     'research in security, artificial intelligence, and teaching & learning.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://thisismubashir.github.io',
   authorEmail: 'mubashir.hussain@live.com',
-  // TODO(mubashir): create a Cal.com or Calendly link for 15-min intro chats, paste it here.
-  calendarUrl: '',
+  // Cal.com / Calendly link for 15-min intro chats. When set, the contact page offers it.
+  calendarUrl: '' as string,
   social: {
     github: 'https://github.com/ThisIsMubashir',
     linkedin: 'https://www.linkedin.com/in/thisismubashir',

@@ -2,14 +2,18 @@
 
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
+
+const noop = () => () => {};
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  // Avoid hydration mismatch — render an inert button until mounted.
-  useEffect(() => setMounted(true), []);
+  // Avoid hydration mismatch: false during SSR/hydration, true on the client afterwards.
+  const mounted = useSyncExternalStore(
+    noop,
+    () => true,
+    () => false,
+  );
 
   const isDark = resolvedTheme === 'dark';
 

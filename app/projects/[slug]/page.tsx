@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, Github } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { buttonClass } from '@/components/ui/button';
 import { getProject, getProjectSlugs, resolvePublications } from '@/lib/content';
 import { PublicationCards } from '@/components/publication-cards';
 import { buildMetadata } from '@/lib/seo';
@@ -66,11 +66,10 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="no-underline"
+                className={buttonClass({ variant: 'primary', size: 'sm' })}
               >
-                <Button variant="primary" size="sm">
-                  <Github className="h-3.5 w-3.5" /> Repository
-                </Button>
+                {' '}
+                <Github className="h-3.5 w-3.5" /> Repository
               </a>
             )}
             {project.demoUrl && (
@@ -78,11 +77,10 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="no-underline"
+                className={buttonClass({ variant: 'secondary', size: 'sm' })}
               >
-                <Button variant="secondary" size="sm">
-                  <ExternalLink className="h-3.5 w-3.5" /> Live demo
-                </Button>
+                {' '}
+                <ExternalLink className="h-3.5 w-3.5" /> Live demo
               </a>
             )}
           </div>
