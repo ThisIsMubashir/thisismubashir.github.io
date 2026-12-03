@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Cpu, GraduationCap, Users } from 'lucide-react';
@@ -5,7 +6,17 @@ import { buildMetadata } from '@/lib/seo';
 import { siteConfig } from '@/lib/utils';
 import { buttonClass } from '@/components/ui/button';
 import { ProjectCard } from '@/components/project-card';
-import { formatMonth, getCpdEntries, getNews, getProjects, getPublications } from '@/lib/content';
+import {
+  formatMonth,
+  getCpdEntries,
+  getNews,
+  getProjects,
+  getPublicationStats,
+  getPublications,
+} from '@/lib/content';
+import { CountUp } from '@/components/count-up';
+import { Marquee } from '@/components/marquee';
+import { SplitHeading } from '@/components/split-heading';
 import { PublicationCards } from '@/components/publication-cards';
 import { ScrollReveal } from '@/components/scroll-reveal';
 
@@ -27,12 +38,18 @@ const academicLogos = [
   { src: '/logos/journey/bahria.jpeg', name: 'Bahria University' },
 ];
 
+const HERO_WORDS = ['Hi,', 'I\u2019m', 'Dr.\u00a0Mubashir', 'Hussain.'];
+
+/** Staggers the CSS hero entrance (see .hero-fade in globals.css). */
+const delay = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
+
 export default async function HomePage() {
-  const [publications, projects, cpd, news] = await Promise.all([
+  const [publications, projects, cpd, news, stats] = await Promise.all([
     getPublications(),
     getProjects(),
     getCpdEntries(),
     getNews(),
+    getPublicationStats(),
   ]);
   // Talks, outreach and certifications that have a logo — shown as a scrolling strip.
   const highlights = cpd.filter(
@@ -52,21 +69,38 @@ export default async function HomePage() {
   return (
     <>
       <section className="flex min-h-[80vh] flex-col items-center justify-center pb-4 pt-12 text-center sm:pt-16">
-        <p className="inline-flex items-center rounded-full border border-ink-200/80 bg-white/80 px-4 py-1.5 text-xs font-medium tracking-wide text-ink-600 backdrop-blur dark:border-ink-700/80 dark:bg-ink-900/80 dark:text-ink-300">
+        <p
+          style={delay(0)}
+          className="hero-fade inline-flex items-center rounded-full border border-ink-200/80 bg-white/80 px-4 py-1.5 text-xs font-medium tracking-wide text-ink-600 backdrop-blur dark:border-ink-700/80 dark:bg-ink-900/80 dark:text-ink-300">
           {siteConfig.tagline}
         </p>
         <h1 className="mt-6 text-balance text-3xl font-bold tracking-tight text-ink-900 dark:text-ink-50 sm:text-5xl lg:text-7xl">
-          Hi, I&apos;m Dr.&nbsp;Mubashir Hussain.
+          <span className="sr-only">Hi, I&apos;m Dr.&nbsp;Mubashir Hussain.</span>
+          <span aria-hidden>
+            {HERO_WORDS.map((w, i) => (
+              <Fragment key={i}>
+                {i > 0 && ' '}
+                <span className="hero-mask">
+                  <span className="hero-word" style={{ '--i': i } as React.CSSProperties}>
+                    {w}
+                  </span>
+                </span>
+              </Fragment>
+            ))}
+          </span>
         </h1>
-        <p className="mt-4 text-base font-medium text-ink-500 dark:text-ink-300 sm:text-lg">
+        <p style={delay(450)} className="hero-fade mt-4 text-base font-medium text-ink-500 dark:text-ink-300 sm:text-lg">
           Computer Engineer · Lecturer · Researcher
         </p>
-        <p className="mt-6 max-w-prose text-pretty text-sm text-ink-600 dark:text-ink-300 sm:text-base">
+        <p style={delay(550)} className="hero-fade mt-6 max-w-prose text-pretty text-sm text-ink-600 dark:text-ink-300 sm:text-base">
           I teach, supervise, and research at the intersection of computer engineering and education
           — security, artificial intelligence, and teaching &amp; learning. Currently a Lecturer at
           the University of Strathclyde, Bahrain.
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div
+          style={delay(650)}
+          className="hero-fade mt-8 flex flex-wrap items-center justify-center gap-3"
+        >
           <Link
             href="/publications/"
             className={buttonClass({ variant: 'primary', size: 'lg', className: 'rounded-full' })}
@@ -89,10 +123,15 @@ export default async function HomePage() {
 
         {/* Academic journey — static logo cards at the bottom of the hero */}
         <div className="mt-12 w-full">
-          <p className="eyebrow mb-5">Academic journey</p>
+          <p style={delay(800)} className="hero-fade eyebrow mb-5">
+            Academic journey
+          </p>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {academicLogos.map((logo) => (
-              <li key={logo.name} className="surface flex items-center gap-2.5 p-2.5">
+            {academicLogos.map((logo, i) => (
+              <li
+                key={logo.name}
+                style={delay(850 + i * 45)}
+                className="hero-fade surface flex items-center gap-2.5 p-2.5">
                 <Image
                   src={logo.src}
                   alt=""
@@ -120,31 +159,22 @@ export default async function HomePage() {
               View all <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
-            <ul
-              className="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]"
-              style={{ animationDuration: `${highlights.length * 5}s` }}
-            >
-              {[...highlights, ...highlights].map((h, i) => (
-                <li
-                  key={i}
-                  aria-hidden={i >= highlights.length || undefined}
-                  className="surface flex w-72 shrink-0 items-center gap-3 p-3"
-                >
-                  <Image
-                    src={h.logo!}
-                    alt=""
-                    width={40}
-                    height={40}
-                    className="h-10 w-10 shrink-0 rounded-md bg-white object-contain p-0.5"
-                  />
-                  <p className="line-clamp-2 text-left text-sm font-medium leading-snug text-ink-800 dark:text-ink-100">
-                    {h.title.replace(/^(Seminar|Workshop|Training|Industry talk): /, '')}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Marquee label="Talks, outreach and certifications" seconds={highlights.length * 5}>
+            {highlights.map((h, i) => (
+              <li key={i} className="surface flex w-72 shrink-0 items-center gap-3 p-3">
+                <Image
+                  src={h.logo!}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 shrink-0 rounded-md bg-white object-contain p-0.5"
+                />
+                <p className="line-clamp-2 text-left text-sm font-medium leading-snug text-ink-800 dark:text-ink-100">
+                  {h.title.replace(/^(Seminar|Workshop|Training|Industry talk): /, '')}
+                </p>
+              </li>
+            ))}
+          </Marquee>
         </section>
       )}
 
@@ -174,7 +204,7 @@ export default async function HomePage() {
       {news.length > 0 && (
         <section className="border-t border-ink-100 py-12 dark:border-ink-800">
           <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 className="section-title">Latest news</h2>
+            <SplitHeading className="section-title">Latest news</SplitHeading>
             <Link
               href="/news/"
               className="inline-flex items-center gap-1 text-sm font-medium text-brand-700 dark:text-brand-300"
@@ -208,7 +238,7 @@ export default async function HomePage() {
       {featuredProjects.length > 0 && (
         <section className="border-t border-ink-100 py-12 dark:border-ink-800">
           <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 className="section-title">Selected projects</h2>
+            <SplitHeading className="section-title">Selected projects</SplitHeading>
             <Link
               href="/projects/"
               className="inline-flex items-center gap-1 text-sm font-medium text-brand-700 dark:text-brand-300"
@@ -234,10 +264,39 @@ export default async function HomePage() {
         </section>
       )}
 
+      {stats.count > 0 && (
+        <section
+          aria-labelledby="impact-heading"
+          className="border-t border-ink-100 py-12 dark:border-ink-800"
+        >
+          <SplitHeading id="impact-heading" className="section-title">
+            Research at a glance
+          </SplitHeading>
+          <ScrollReveal as="dl" className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {[
+              ['Publications', stats.count],
+              ['Citations', stats.citations],
+              ['h-index', stats.hIndex],
+              ['Q1 journal papers', stats.q1],
+            ].map(([label, value]) => (
+              <div key={label} className="surface flex flex-col-reverse p-5">
+                <dt className="mt-1 text-sm text-ink-500 dark:text-ink-400">{label}</dt>
+                <dd className="font-serif text-4xl font-bold leading-none text-ink-900 dark:text-ink-50 sm:text-5xl">
+                  <CountUp value={value as number} />
+                </dd>
+              </div>
+            ))}
+          </ScrollReveal>
+          <p className="mt-3 text-xs text-ink-500 dark:text-ink-400">
+            Listed works only. Source: {stats.source}, updated {formatMonth(stats.updated)}.
+          </p>
+        </section>
+      )}
+
       {featuredPubs.length > 0 && (
         <section className="border-t border-ink-100 py-12 dark:border-ink-800">
           <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 className="section-title">Selected publications</h2>
+            <SplitHeading className="section-title">Selected publications</SplitHeading>
             <Link
               href="/publications/"
               className="inline-flex items-center gap-1 text-sm font-medium text-brand-700 dark:text-brand-300"
