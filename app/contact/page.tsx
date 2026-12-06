@@ -16,6 +16,7 @@ export default function ContactPage() {
   return (
     <>
       <SectionHeading
+        fact="Detailed CV on request"
         title="Get in touch"
         description="I read everything. Reply times vary — fastest by email."
       />

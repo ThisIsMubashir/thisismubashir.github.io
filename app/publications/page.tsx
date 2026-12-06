@@ -27,7 +27,10 @@ export default async function PublicationsPage() {
 
   return (
     <>
-      <SectionHeading title="Publications" />
+      <SectionHeading
+        title="Publications"
+        fact={`${stats.citations} citations, h-index ${stats.hIndex}`}
+      />
 
       <section aria-label="Research metrics" className="mb-8">
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

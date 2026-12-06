@@ -25,7 +25,6 @@ import { ChapterRail } from '@/components/story/chapter-rail';
 import { ClosingScene } from '@/components/story/closing-scene';
 import { HeroExit } from '@/components/story/hero-exit';
 import { JourneyTrack, type Era } from '@/components/story/journey-track';
-import { RoleMorph } from '@/components/story/role-morph';
 import { ScrubText } from '@/components/story/scrub-text';
 
 export const metadata = buildMetadata({
@@ -111,13 +110,11 @@ export default async function HomePage() {
 
   return (
     <>
-      <RoleMorph />
-
       {/* Prologue. CSS entrance (LCP-safe); the role morph forms beside it, then it recedes on scroll. */}
       <HeroExit className="-mt-10 sm:-mt-16">
         <section className="flex min-h-[calc(100svh-4.5rem)] flex-col justify-center pb-10 pt-16">
           <p style={delay(0)} className="hero-fade eyebrow">
-            Lecturer · University of Strathclyde, Bahrain
+            Lecturer at the University of Strathclyde, Bahrain
           </p>
           <h1 className="mt-5 max-w-2xl text-balance font-serif font-bold tracking-tight text-ink-900 dark:text-ink-50">
             <span style={delay(80)} className="hero-fade block text-2xl font-semibold sm:text-3xl">
@@ -197,7 +194,7 @@ export default async function HomePage() {
           <a
             href="#about"
             style={delay(1000)}
-            className="hero-fade mt-12 flex w-max items-center gap-3 text-xs font-medium uppercase tracking-widest text-ink-500 no-underline hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100"
+            className="hero-fade mt-12 flex w-max items-center gap-3 text-sm font-medium text-ink-500 no-underline hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100"
           >
             <span aria-hidden className="scroll-cue !mx-0" />
             Scroll the story
@@ -206,7 +203,12 @@ export default async function HomePage() {
       </HeroExit>
 
       {/* 01 — The path */}
-      <section id="about" aria-labelledby="about-heading" className="chapter">
+      <section
+        id="about"
+        aria-labelledby="about-heading"
+        data-fact="PhD, UNSW Sydney"
+        className="chapter"
+      >
         <ChapterHead n={1} id="about-heading" title="The path">
           From engineering student to programme leader, across Pakistan, Australia and Bahrain.
         </ChapterHead>
@@ -220,7 +222,12 @@ export default async function HomePage() {
       </section>
 
       {/* 02 — Teaching */}
-      <section id="teaching" aria-labelledby="teaching-heading" className="chapter">
+      <section
+        id="teaching"
+        aria-labelledby="teaching-heading"
+        data-fact={`${experienceLabel()} teaching`}
+        className="chapter"
+      >
         <ChapterHead n={2} id="teaching-heading" title="Teaching" />
         <ScrubText
           className="mt-8 max-w-2xl text-balance font-serif text-2xl font-medium leading-snug text-ink-900 dark:text-ink-50 sm:text-4xl"
@@ -253,7 +260,12 @@ export default async function HomePage() {
       </section>
 
       {/* 03 — Research */}
-      <section id="research" aria-labelledby="research-heading" className="chapter">
+      <section
+        id="research"
+        aria-labelledby="research-heading"
+        data-fact={stats.count > 0 ? `${stats.count} publications` : undefined}
+        className="chapter"
+      >
         <ChapterHead n={3} id="research-heading" title="Research">
           Research papers and the software and teaching tools built alongside them.
         </ChapterHead>
@@ -291,7 +303,12 @@ export default async function HomePage() {
 
       {/* 04 — Impact */}
       {stats.count > 0 && (
-        <section id="impact" aria-labelledby="impact-heading" className="chapter">
+        <section
+          id="impact"
+          aria-labelledby="impact-heading"
+          data-fact={`${stats.citations} citations, h-index ${stats.hIndex}`}
+          className="chapter"
+        >
           <ChapterHead n={4} id="impact-heading" title="The impact">
             What the published record adds up to so far.
           </ChapterHead>
@@ -317,7 +334,12 @@ export default async function HomePage() {
       )}
 
       {/* 05 — In the world */}
-      <section id="world" aria-labelledby="world-heading" className="chapter">
+      <section
+        id="world"
+        aria-labelledby="world-heading"
+        data-fact={`${cpd.length} talks, outreach and CPD records`}
+        className="chapter"
+      >
         <ChapterHead n={stats.count > 0 ? 5 : 4} id="world-heading" title="In the world">
           Talks, outreach, certifications and recent news.
         </ChapterHead>
@@ -357,7 +379,7 @@ export default async function HomePage() {
                     className="surface surface-hover block h-full p-5 no-underline"
                   >
                     <p className="text-xs text-ink-500 dark:text-ink-400">
-                      {n.kind} · {formatMonth(n.date)}
+                      {n.kind}, {formatMonth(n.date)}
                     </p>
                     <p className="mt-2 font-serif text-lg font-bold leading-snug text-ink-900 dark:text-ink-50">
                       {n.title}
@@ -376,7 +398,7 @@ export default async function HomePage() {
       {/* Epilogue */}
       <ClosingScene id="contact">
         <div className="container-wide">
-          <p data-rise className="text-xs font-semibold uppercase tracking-widest text-brand-300">
+          <p data-rise className="text-sm font-medium text-brand-300">
             What&apos;s next
           </p>
           <h2
