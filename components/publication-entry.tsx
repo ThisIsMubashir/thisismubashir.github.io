@@ -66,9 +66,7 @@ export function PublicationEntry({
         <p className="mt-1 text-sm text-ink-500 dark:text-ink-300">
           {authors.map((a, i) => (
             <span key={`${a}-${i}`}>
-              <span
-                className={cn(a === highlightAuthor && 'font-medium text-ink-900 dark:text-ink-50')}
-              >
+              <span className={cn(a === highlightAuthor && 'font-medium text-ink-900 dark:text-ink-50')}>
                 {a}
               </span>
               {i < authors.length - 1 && ', '}

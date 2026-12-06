@@ -1,13 +1,5 @@
 import Image from 'next/image';
-import {
-  Award,
-  BookOpenCheck,
-  Briefcase,
-  GraduationCap,
-  HeartHandshake,
-  Mic,
-  Users,
-} from 'lucide-react';
+import { Award, BookOpenCheck, Briefcase, GraduationCap, HeartHandshake, Mic, Users } from 'lucide-react';
 import { SectionHeading } from '@/components/section-heading';
 import { ScrollReveal } from '@/components/scroll-reveal';
 import { Badge } from '@/components/ui/badge';
@@ -46,10 +38,7 @@ function splitType(title: string): [string | undefined, string] {
 
 function Timeline({ rows }: { rows: CpdEntry[] }) {
   return (
-    <ScrollReveal
-      as="ol"
-      className="relative space-y-6 border-l border-ink-200 pl-6 dark:border-ink-700"
-    >
+    <ScrollReveal as="ol" className="relative space-y-6 border-l border-ink-200 pl-6 dark:border-ink-700">
       {rows.map((t) => {
         const [type, title] = splitType(t.title);
         return (
@@ -121,9 +110,7 @@ function Certificates({ rows }: { rows: CpdEntry[] }) {
               />
             )}
             <div className="min-w-0">
-              <p className="text-sm font-medium leading-snug text-ink-900 dark:text-ink-50">
-                {c.title}
-              </p>
+              <p className="text-sm font-medium leading-snug text-ink-900 dark:text-ink-50">{c.title}</p>
               <p className="mt-1 text-xs text-ink-600 dark:text-ink-300">
                 {micro ? c.provider!.slice(MICRO.length) : c.provider} · {c.year}
               </p>
@@ -145,9 +132,7 @@ function YearList({ rows }: { rows: CpdEntry[] }) {
     <div className="space-y-8">
       {byYear(rows).map(([year, items]) => (
         <div key={year} className="grid gap-2 sm:grid-cols-[5rem_1fr]">
-          <h3 className="font-serif text-lg font-bold text-brand-700 dark:text-brand-300">
-            {year}
-          </h3>
+          <h3 className="font-serif text-lg font-bold text-brand-700 dark:text-brand-300">{year}</h3>
           <ul className="divide-y divide-ink-100 dark:divide-ink-800">
             {items.map((t) => {
               const [type, title] = splitType(t.title);
@@ -160,9 +145,7 @@ function YearList({ rows }: { rows: CpdEntry[] }) {
                     {type && <Badge className="mr-2">{type}</Badge>}
                     {title}
                   </span>
-                  <span className="shrink-0 text-xs text-ink-500 dark:text-ink-400 sm:text-right">
-                    {t.provider}
-                  </span>
+                  <span className="shrink-0 text-xs text-ink-500 dark:text-ink-400 sm:text-right">{t.provider}</span>
                 </li>
               );
             })}
@@ -185,10 +168,9 @@ const RENDER: Record<CpdKind, (p: { rows: CpdEntry[] }) => React.ReactNode> = {
 
 export default async function CpdPage() {
   const all = await getCpdEntries();
-  const sections = CPD_CATEGORIES.map((c) => ({
-    ...c,
-    rows: all.filter((e) => e.kind === c.kind),
-  })).filter((s) => s.rows.length > 0);
+  const sections = CPD_CATEGORIES.map((c) => ({ ...c, rows: all.filter((e) => e.kind === c.kind) })).filter(
+    (s) => s.rows.length > 0,
+  );
 
   return (
     <>
@@ -201,11 +183,13 @@ export default async function CpdPage() {
         {sections.map(({ kind, label, rows }) => {
           const Icon = ICONS[kind];
           return (
-            <a key={kind} href={`#${kind}`} className="surface surface-hover group p-4">
+            <a
+              key={kind}
+              href={`#${kind}`}
+              className="group surface surface-hover p-4"
+            >
               <Icon className="h-5 w-5 text-brand-700 dark:text-brand-300" aria-hidden />
-              <p className="mt-3 font-serif text-3xl font-bold text-ink-900 dark:text-ink-50">
-                {rows.length}
-              </p>
+              <p className="mt-3 font-serif text-3xl font-bold text-ink-900 dark:text-ink-50">{rows.length}</p>
               <p className="mt-1 text-xs text-ink-600 group-hover:text-ink-900 dark:text-ink-300 dark:group-hover:text-ink-50">
                 {label}
               </p>
