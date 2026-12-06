@@ -7,12 +7,14 @@ import { buttonClass } from '@/components/ui/button';
 import { ProjectCard } from '@/components/project-card';
 import {
   formatMonth,
+  getCourses,
   getCpdEntries,
   getNews,
   getProjects,
   getPublicationStats,
   getPublications,
 } from '@/lib/content';
+import { TeachingAreas } from '@/components/teaching-areas';
 import { CvActions } from '@/components/cv-actions';
 import { CountUp } from '@/components/count-up';
 import { Marquee } from '@/components/marquee';
@@ -70,12 +72,12 @@ const ERAS: Era[] = [
 ];
 
 const CHAPTERS = [
-  { id: 'path', label: 'The path' },
-  { id: 'today', label: 'Today' },
-  { id: 'work', label: 'The work' },
+  { id: 'about', label: 'The path' },
+  { id: 'teaching', label: 'Teaching' },
+  { id: 'research', label: 'Research' },
   { id: 'impact', label: 'The impact' },
   { id: 'world', label: 'In the world' },
-  { id: 'next', label: 'What’s next' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 const HERO_WORDS = ['Engineer.', 'Educator.', 'Researcher.'];
@@ -84,12 +86,13 @@ const HERO_WORDS = ['Engineer.', 'Educator.', 'Researcher.'];
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
 
 export default async function HomePage() {
-  const [publications, projects, cpd, news, stats] = await Promise.all([
+  const [publications, projects, cpd, news, stats, courses] = await Promise.all([
     getPublications(),
     getProjects(),
     getCpdEntries(),
     getNews(),
     getPublicationStats(),
+    getCourses(),
   ]);
   // Talks, outreach and certifications that have a logo — shown as a scrolling strip.
   const highlights = cpd.filter(
@@ -192,7 +195,7 @@ export default async function HomePage() {
           </dl>
 
           <a
-            href="#path"
+            href="#about"
             style={delay(1000)}
             className="hero-fade mt-12 flex w-max items-center gap-3 text-xs font-medium uppercase tracking-widest text-ink-500 no-underline hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100"
           >
@@ -203,19 +206,25 @@ export default async function HomePage() {
       </HeroExit>
 
       {/* 01 — The path */}
-      <section id="path" aria-labelledby="path-heading" className="chapter">
-        <ChapterHead n={1} id="path-heading" title="The path">
+      <section id="about" aria-labelledby="about-heading" className="chapter">
+        <ChapterHead n={1} id="about-heading" title="The path">
           From engineering student to programme leader, across Pakistan, Australia and Bahrain.
         </ChapterHead>
         <JourneyTrack eras={ERAS} />
+        <Link
+          href="/about/"
+          className="mt-10 inline-flex items-center gap-1 text-sm font-medium text-brand-700 dark:text-brand-300"
+        >
+          Full bio and technical skills <ArrowRight className="h-4 w-4" />
+        </Link>
       </section>
 
-      {/* 02 — Today */}
-      <section id="today" aria-labelledby="today-heading" className="chapter">
-        <ChapterHead n={2} id="today-heading" title="Today" />
+      {/* 02 — Teaching */}
+      <section id="teaching" aria-labelledby="teaching-heading" className="chapter">
+        <ChapterHead n={2} id="teaching-heading" title="Teaching" />
         <ScrubText
           className="mt-8 max-w-2xl text-balance font-serif text-2xl font-medium leading-snug text-ink-900 dark:text-ink-50 sm:text-4xl"
-          text="I lecture at the University of Strathclyde’s Bahrain campus, supervise industry-linked capstones, and research where security, artificial intelligence and education meet."
+          text="“I see teaching as a shared process of thinking, exploring, and making sense of ideas together.”"
         />
         <ScrollReveal className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Currently
@@ -237,11 +246,15 @@ export default async function HomePage() {
             detail="Hardware & smart-grid security, AI in HE, game-based learning"
           />
         </ScrollReveal>
+        <SubHead href="/teaching/" link="Philosophy & all courses">
+          What I teach
+        </SubHead>
+        <TeachingAreas courses={courses} collapsible />
       </section>
 
-      {/* 03 — The work */}
-      <section id="work" aria-labelledby="work-heading" className="chapter">
-        <ChapterHead n={3} id="work-heading" title="The work">
+      {/* 03 — Research */}
+      <section id="research" aria-labelledby="research-heading" className="chapter">
+        <ChapterHead n={3} id="research-heading" title="Research">
           Research papers and the software and teaching tools built alongside them.
         </ChapterHead>
         {featuredPubs.length > 0 && (
@@ -361,14 +374,14 @@ export default async function HomePage() {
       </section>
 
       {/* Epilogue */}
-      <ClosingScene id="next">
+      <ClosingScene id="contact">
         <div className="container-wide">
           <p data-rise className="text-xs font-semibold uppercase tracking-widest text-brand-300">
             What&apos;s next
           </p>
           <h2
             data-rise
-            id="next-heading"
+            id="contact-heading"
             className="mt-4 max-w-2xl text-balance font-serif text-4xl font-bold tracking-tight sm:text-6xl"
           >
             Let&apos;s write the next chapter together.

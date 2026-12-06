@@ -8,14 +8,14 @@ import { cn, siteConfig } from '@/lib/utils';
 import { ThemeToggle } from './theme-toggle';
 
 /**
- * Four destinations and one action. Everything else (About, CPD, News, socials)
- * lives in the home-page story and the footer, so the bar stays quiet.
+ * Three story sections on the home page, Projects, then CV and Contact. CPD, News and
+ * socials live in the home story and the footer, so the bar stays quiet.
  */
 const links = [
-  { href: '/about/', label: 'About' },
-  { href: '/publications/', label: 'Research' },
+  { href: '/#about', label: 'About' },
+  { href: '/#teaching', label: 'Teaching' },
+  { href: '/#research', label: 'Research' },
   { href: '/projects/', label: 'Projects' },
-  { href: '/teaching/', label: 'Teaching' },
 ];
 
 export function Nav() {
@@ -30,7 +30,9 @@ export function Nav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const isActive = (href: string) => pathname.startsWith(href.replace(/\/$/, ''));
+  // Story links (/#about) are sections of the home page, so only page links get a current marker.
+  const isActive = (href: string) =>
+    !href.includes('#') && pathname.startsWith(href.replace(/\/$/, ''));
 
   return (
     <header className="sticky top-0 z-40 w-full px-3 pt-3">

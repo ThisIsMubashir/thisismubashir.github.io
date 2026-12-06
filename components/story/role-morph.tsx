@@ -18,9 +18,9 @@ import { book, chip, network, ring } from './role-shapes';
  */
 const STAGES = [
   { label: 'Engineer', at: null },
-  { label: 'Educator', at: 'today' },
-  { label: 'Researcher', at: 'work' },
-  { label: 'Let’s connect', at: 'next' },
+  { label: 'Educator', at: 'teaching' },
+  { label: 'Researcher', at: 'research' },
+  { label: 'Let’s connect', at: 'contact' },
 ] as const;
 
 const VERT = /* glsl */ `
@@ -157,7 +157,9 @@ export function RoleMorph() {
       // Quieter while long reading sections are on screen, full strength in the hero and the close.
       // Phones have no side margin, so there the cloud steps out of reading sections entirely.
       const quiet = (
-        small ? ['path', 'today', 'work', 'impact', 'world'] : ['path', 'work', 'impact', 'world']
+        small
+          ? ['about', 'teaching', 'research', 'impact', 'world']
+          : ['about', 'research', 'impact', 'world']
       )
         .map((id) => document.getElementById(id))
         .filter(Boolean)
@@ -171,7 +173,7 @@ export function RoleMorph() {
           }),
         );
       // The closing scene is a dark panel: bring the ring in front of it, in a light tint.
-      const closing = document.getElementById('next');
+      const closing = document.getElementById('contact');
       const front = closing
         ? ScrollTrigger.create({
             trigger: closing,
