@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CvActions } from '@/components/cv-actions';
 import { ChevronDown } from 'lucide-react';
 import { SectionHeading } from '@/components/section-heading';
 import { Badge } from '@/components/ui/badge';
@@ -134,6 +135,10 @@ export default async function CvPage() {
           </>
         }
       />
+
+      <div className="mb-8 print:hidden">
+        <CvActions />
+      </div>
 
       <article className="surface p-6 sm:p-8">
         {/* Headline facts — always visible */}

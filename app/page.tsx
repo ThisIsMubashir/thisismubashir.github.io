@@ -14,6 +14,7 @@ import {
   getPublicationStats,
   getPublications,
 } from '@/lib/content';
+import { CvActions } from '@/components/cv-actions';
 import { CountUp } from '@/components/count-up';
 import { Marquee } from '@/components/marquee';
 import { SplitHeading } from '@/components/split-heading';
@@ -346,17 +347,15 @@ export default async function HomePage() {
             >
               Get in touch <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              href="/cv/"
-              className={buttonClass({
-                variant: 'ghost',
-                size: 'lg',
-                className: 'rounded-full !text-white hover:!bg-white/10',
-              })}
-            >
-              Read the CV
-            </Link>
+            <CvActions download={false} dark />
           </div>
+          <p data-rise className="mt-6 text-sm text-ink-400">
+            Or{' '}
+            <Link href="/cv/" className="font-medium text-white underline">
+              read the one-page CV
+            </Link>{' '}
+            and save it as a PDF.
+          </p>
         </div>
       </ClosingScene>
 
