@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Github, Linkedin, GraduationCap, Mail } from 'lucide-react';
 import { siteConfig } from '@/lib/utils';
 
@@ -5,6 +6,30 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="mt-24 border-t border-ink-100 py-10 text-sm dark:border-ink-900">
+      <nav aria-label="All pages" className="container-wide mb-8">
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {[
+            ['/about/', 'About'],
+            ['/publications/', 'Research'],
+            ['/projects/', 'Projects'],
+            ['/teaching/', 'Teaching'],
+            ['/cpd/', 'CPD'],
+            ['/news/', 'News'],
+            ['/cv/', 'CV'],
+            ['/contact/', 'Contact'],
+            ['/privacy/', 'Privacy'],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="text-ink-600 no-underline hover:text-ink-900 dark:text-ink-300 dark:hover:text-white"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <div className="container-wide flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <p className="text-ink-900/70 dark:text-ink-50/70">
           © {year} {siteConfig.name}

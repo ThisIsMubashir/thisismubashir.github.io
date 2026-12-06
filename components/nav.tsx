@@ -2,185 +2,131 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  Menu,
-  X,
-  Home,
-  User,
-  BookOpen,
-  Cpu,
-  GraduationCap,
-  FileText,
-  Mail,
-  Github,
-  Linkedin,
-  Award,
-  Newspaper,
-} from 'lucide-react';
-import { useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { cn, siteConfig } from '@/lib/utils';
 import { ThemeToggle } from './theme-toggle';
 
+/**
+ * Four destinations and one action. Everything else (About, CPD, News, socials)
+ * lives in the home-page story and the footer, so the bar stays quiet.
+ */
 const links = [
-  { href: '/', label: 'Home', icon: Home },
-  { href: '/about', label: 'About', icon: User },
-  { href: '/publications', label: 'Publications', icon: BookOpen },
-  { href: '/projects', label: 'Projects', icon: Cpu },
-  { href: '/teaching', label: 'Teaching', icon: GraduationCap },
-  { href: '/cpd', label: 'CPD', icon: Award },
-  { href: '/news', label: 'News', icon: Newspaper },
-  { href: '/cv', label: 'CV', icon: FileText },
-  { href: '/contact', label: 'Contact', icon: Mail },
+  { href: '/about/', label: 'About' },
+  { href: '/publications/', label: 'Research' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/teaching/', label: 'Teaching' },
 ];
 
 export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const isActive = (href: string) => pathname.startsWith(href.replace(/\/$/, ''));
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-ink-100/80 bg-white/90 backdrop-blur-md dark:border-ink-900/80 dark:bg-ink-950/90">
-      <div className="container-wide flex h-16 items-center justify-between gap-6">
-        {/* Name / logo */}
+    <header className="sticky top-0 z-40 w-full px-3 pt-3">
+      <div
+        className={cn(
+          'mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 rounded-full border px-3 pl-5 transition-[background-color,border-color,box-shadow] duration-300',
+          scrolled || open
+            ? 'border-ink-200/70 bg-white/80 shadow-[0_8px_30px_-12px_rgb(15_23_42/0.25)] backdrop-blur-md dark:border-ink-800/80 dark:bg-ink-950/80'
+            : 'border-transparent',
+        )}
+      >
         <Link
           href="/"
-          className="shrink-0 bg-gradient-to-r from-brand-700 via-brand-500 to-brand-400 bg-clip-text text-[15px] font-semibold tracking-tight text-transparent no-underline"
+          className="shrink-0 font-serif text-lg font-bold tracking-tight text-ink-900 no-underline dark:text-ink-50"
         >
           {siteConfig.shortName}
+          <span className="text-brand-600 dark:text-brand-400">.</span>
         </Link>
 
-        {/* Desktop nav — lg+ */}
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
-          {links.map((l) => {
-            const active = isActive(l.href);
-            return (
-              <Link
-                key={l.href}
-                href={l.href}
-                aria-current={active ? 'page' : undefined}
-                className={cn(
-                  'group relative py-2 text-[13px] tracking-wide no-underline transition-colors duration-200',
-                  active
-                    ? 'font-semibold text-ink-900 dark:text-white'
-                    : 'font-medium text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-ink-100',
-                )}
-              >
-                {l.label}
-                {/* Editorial sliding underline: persistent when active, slides in
-                    from the left on hover. Honors prefers-reduced-motion. */}
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    'absolute -bottom-px left-0 h-px w-full origin-left bg-brand-500 transition-transform duration-300 ease-out motion-reduce:transition-none',
-                    active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
-                  )}
-                />
-              </Link>
-            );
-          })}
+        <nav className="hidden md:block" aria-label="Main">
+          <ul className="flex items-center gap-1">
+            {links.map((l) => {
+              const active = isActive(l.href);
+              return (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      'rounded-full px-3.5 py-2 text-sm no-underline transition-colors',
+                      active
+                        ? 'bg-ink-100 font-semibold text-ink-900 dark:bg-ink-800 dark:text-white'
+                        : 'font-medium text-ink-600 hover:text-ink-900 dark:text-ink-300 dark:hover:text-white',
+                    )}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
 
-        {/* Right side: social + theme */}
-        <div className="hidden items-center gap-1 lg:flex">
-          <div className="mr-2 h-4 w-px bg-ink-200 dark:bg-ink-800" aria-hidden="true" />
-          <a
-            href={`mailto:${siteConfig.authorEmail}`}
-            className="rounded-full p-2 text-ink-400 transition-colors hover:bg-ink-100 hover:text-ink-900 dark:text-ink-500 dark:hover:bg-ink-800 dark:hover:text-ink-50"
-            aria-label="Email"
-          >
-            <Mail className="h-4 w-4" />
-          </a>
-          <a
-            href={siteConfig.social.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full p-2 text-ink-400 transition-colors hover:bg-ink-100 hover:text-ink-900 dark:text-ink-500 dark:hover:bg-ink-800 dark:hover:text-ink-50"
-            aria-label="GitHub"
-          >
-            <Github className="h-4 w-4" />
-          </a>
-          <a
-            href={siteConfig.social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full p-2 text-ink-400 transition-colors hover:bg-ink-100 hover:text-ink-900 dark:text-ink-500 dark:hover:bg-ink-800 dark:hover:text-ink-50"
-            aria-label="LinkedIn"
-          >
-            <Linkedin className="h-4 w-4" />
-          </a>
+        <div className="flex items-center gap-1.5">
           <ThemeToggle />
+          <Link
+            href="/cv/"
+            className="hidden rounded-full px-3.5 py-2 text-sm font-medium text-ink-600 no-underline hover:text-ink-900 dark:text-ink-300 dark:hover:text-white sm:inline-flex"
+          >
+            CV
+          </Link>
+          <Link
+            href="/contact/"
+            className="hidden items-center gap-1 rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white no-underline transition-colors hover:bg-brand-600 dark:bg-white dark:text-ink-900 dark:hover:bg-brand-300 sm:inline-flex"
+          >
+            Contact <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+          <button
+            type="button"
+            className="rounded-full p-2 text-ink-700 hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-ink-800 md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          className="rounded-full p-2 text-ink-600 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-ink-800 lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </div>
 
       {open && (
         <nav
           id="mobile-nav"
           aria-label="Main (mobile)"
-          className="border-t border-ink-100 bg-white/95 backdrop-blur dark:border-ink-800 dark:bg-ink-950/95 lg:hidden"
+          className="surface mx-auto mt-2 max-w-5xl p-2 md:hidden"
         >
-          <ul className="container-wide flex flex-col py-3">
-            {links.map((l) => {
-              const Icon = l.icon;
-              return (
+          <ul className="flex flex-col">
+            {[...links, { href: '/cv/', label: 'CV' }, { href: '/contact/', label: 'Contact' }].map(
+              (l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
                     aria-current={isActive(l.href) ? 'page' : undefined}
-                    className={cn(
-                      'flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm no-underline transition-colors',
-                      isActive(l.href)
-                        ? 'bg-ink-100 font-medium text-ink-900 dark:bg-ink-800 dark:text-white'
-                        : 'text-ink-600 hover:bg-ink-50 dark:text-ink-300 dark:hover:bg-ink-800/60',
-                    )}
                     onClick={() => setOpen(false)}
+                    className={cn(
+                      'block rounded-xl px-4 py-3 font-serif text-lg no-underline',
+                      isActive(l.href)
+                        ? 'bg-ink-100 font-semibold text-ink-900 dark:bg-ink-800 dark:text-white'
+                        : 'text-ink-700 hover:bg-ink-50 dark:text-ink-200 dark:hover:bg-ink-800/60',
+                    )}
                   >
-                    <Icon className="h-4 w-4 shrink-0" />
                     {l.label}
                   </Link>
                 </li>
-              );
-            })}
-            <li className="mt-1 flex items-center gap-2 border-t border-ink-100 px-3 py-2 dark:border-ink-800">
-              <a
-                href={`mailto:${siteConfig.authorEmail}`}
-                className="p-1.5 text-ink-500 hover:text-ink-900 dark:text-ink-400"
-                aria-label="Email"
-              >
-                <Mail className="h-4 w-4" />
-              </a>
-              <a
-                href={siteConfig.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-1.5 text-ink-500 hover:text-ink-900 dark:text-ink-400"
-                aria-label="GitHub"
-              >
-                <Github className="h-4 w-4" />
-              </a>
-              <a
-                href={siteConfig.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-1.5 text-ink-500 hover:text-ink-900 dark:text-ink-400"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
-              <ThemeToggle />
-            </li>
+              ),
+            )}
           </ul>
         </nav>
       )}
