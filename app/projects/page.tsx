@@ -15,7 +15,7 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <SectionHeading title="Projects" fact={`${projects.length} projects`} />
+      <SectionHeading title="Projects" />
 
       {/* Live GitHub contribution graph — fetched fresh by the browser on every load */}
       <div className="surface mb-10 overflow-hidden p-5">

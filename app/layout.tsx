@@ -3,7 +3,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Nav } from '@/components/nav';
 import { Footer } from '@/components/footer';
 import { Analytics } from '@/components/analytics';
-import { NeuralCanvas } from '@/components/neural-canvas';
+import { DotField } from '@/components/dot-field';
 import { PointerSpotlight } from '@/components/pointer-spotlight';
 import { buildMetadata, jsonLd, personJsonLd } from '@/lib/seo';
 import './globals.css';
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <NeuralCanvas />
+        <DotField />
         <PointerSpotlight />
         <ThemeProvider>
           <a href="#main" className="skip-link">

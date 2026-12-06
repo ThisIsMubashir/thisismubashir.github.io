@@ -15,7 +15,6 @@ export default function AboutPage() {
   return (
     <>
       <SectionHeading
-        fact="PhD, UNSW Sydney"
         title="A computer engineer who fell in love with teaching."
         description="Researcher, academic leader, educator."
       />

@@ -121,7 +121,6 @@ export default async function CvPage() {
   return (
     <>
       <SectionHeading
-        fact="Detailed CV on request"
         title="Curriculum vitae"
         description={
           <>

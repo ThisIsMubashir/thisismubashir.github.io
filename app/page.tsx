@@ -25,6 +25,7 @@ import { ChapterRail } from '@/components/story/chapter-rail';
 import { ClosingScene } from '@/components/story/closing-scene';
 import { HeroExit } from '@/components/story/hero-exit';
 import { JourneyTrack, type Era } from '@/components/story/journey-track';
+import { RoleMorph } from '@/components/story/role-morph';
 import { ScrubText } from '@/components/story/scrub-text';
 
 export const metadata = buildMetadata({
@@ -110,6 +111,8 @@ export default async function HomePage() {
 
   return (
     <>
+      <RoleMorph />
+
       {/* Prologue. CSS entrance (LCP-safe); the role morph forms beside it, then it recedes on scroll. */}
       <HeroExit className="-mt-10 sm:-mt-16">
         <section className="flex min-h-[calc(100svh-4.5rem)] flex-col justify-center pb-10 pt-16">
@@ -206,7 +209,6 @@ export default async function HomePage() {
       <section
         id="about"
         aria-labelledby="about-heading"
-        data-fact="PhD, UNSW Sydney"
         className="chapter"
       >
         <ChapterHead n={1} id="about-heading" title="The path">
@@ -225,7 +227,6 @@ export default async function HomePage() {
       <section
         id="teaching"
         aria-labelledby="teaching-heading"
-        data-fact={`${experienceLabel()} teaching`}
         className="chapter"
       >
         <ChapterHead n={2} id="teaching-heading" title="Teaching" />
@@ -263,7 +264,6 @@ export default async function HomePage() {
       <section
         id="research"
         aria-labelledby="research-heading"
-        data-fact={stats.count > 0 ? `${stats.count} publications` : undefined}
         className="chapter"
       >
         <ChapterHead n={3} id="research-heading" title="Research">
@@ -306,7 +306,6 @@ export default async function HomePage() {
         <section
           id="impact"
           aria-labelledby="impact-heading"
-          data-fact={`${stats.citations} citations, h-index ${stats.hIndex}`}
           className="chapter"
         >
           <ChapterHead n={4} id="impact-heading" title="The impact">
@@ -337,7 +336,6 @@ export default async function HomePage() {
       <section
         id="world"
         aria-labelledby="world-heading"
-        data-fact={`${cpd.length} talks, outreach and CPD records`}
         className="chapter"
       >
         <ChapterHead n={stats.count > 0 ? 5 : 4} id="world-heading" title="In the world">
