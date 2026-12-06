@@ -11,8 +11,10 @@ export function Swatch({ name, value, textOn = 'light' }: SwatchProps) {
   return (
     <div className="overflow-hidden rounded-md border border-ink-100 dark:border-ink-800">
       <div
-        className={cn('flex h-16 items-end justify-between px-2.5 pb-1.5 text-xs font-mono',
-          textOn === 'light' ? 'text-ink-900' : 'text-white')}
+        className={cn(
+          'flex h-16 items-end justify-between px-2.5 pb-1.5 font-mono text-xs',
+          textOn === 'light' ? 'text-ink-900' : 'text-white',
+        )}
         style={{ backgroundColor: value }}
       >
         <span>{name}</span>
@@ -31,8 +33,11 @@ interface SectionProps {
 
 export function DsSection({ id, title, description, children }: SectionProps) {
   return (
-    <section id={id} className="scroll-mt-24 border-t border-ink-100 py-12 dark:border-ink-800 first:border-t-0 first:pt-0">
-      <h2 className="font-medium text-2xl">
+    <section
+      id={id}
+      className="scroll-mt-24 border-t border-ink-100 py-12 first:border-t-0 first:pt-0 dark:border-ink-800"
+    >
+      <h2 className="text-2xl font-medium">
         <a href={`#${id}`} className="no-underline hover:underline">
           {title}
         </a>
@@ -56,7 +61,7 @@ export function Example({ label, source, children }: ExampleProps) {
   return (
     <div className="mb-8 last:mb-0">
       {label && (
-        <p className="mb-2 text-xs font-mono uppercase tracking-wider text-ink-500 dark:text-ink-300">
+        <p className="mb-2 font-mono text-xs uppercase tracking-wider text-ink-500 dark:text-ink-300">
           {label}
         </p>
       )}
@@ -64,7 +69,7 @@ export function Example({ label, source, children }: ExampleProps) {
         {children}
       </div>
       {source && (
-        <pre className="mt-2 overflow-x-auto rounded-md border border-ink-100 bg-white p-3 text-xs font-mono text-ink-700 dark:border-ink-800 dark:bg-ink-950 dark:text-ink-200">
+        <pre className="mt-2 overflow-x-auto rounded-md border border-ink-100 bg-white p-3 font-mono text-xs text-ink-700 dark:border-ink-800 dark:bg-ink-950 dark:text-ink-200">
           <code>{source}</code>
         </pre>
       )}

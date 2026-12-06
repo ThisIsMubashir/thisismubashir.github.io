@@ -34,18 +34,36 @@ const semantic = [
 ] as const;
 
 const brandValues: Record<number, string> = {
-  50: '#eef1ff', 100: '#dde3ff', 200: '#bdc8ff', 300: '#94a4ff', 400: '#677dff',
-  500: '#4259f5', 600: '#2e3fe1', 700: '#2532b6', 800: '#212d92', 900: '#1f2a75', 950: '#161a44',
+  50: '#eef1ff',
+  100: '#dde3ff',
+  200: '#bdc8ff',
+  300: '#94a4ff',
+  400: '#677dff',
+  500: '#4259f5',
+  600: '#2e3fe1',
+  700: '#2532b6',
+  800: '#212d92',
+  900: '#1f2a75',
+  950: '#161a44',
 };
 const inkValues: Record<number, string> = {
-  50: '#f8f8f7', 100: '#ececea', 200: '#d6d6d2', 300: '#b3b3ad', 400: '#83837c',
-  500: '#5a5a55', 600: '#3f3f3c', 700: '#2a2a28', 800: '#1a1a1a', 900: '#111111', 950: '#0a0a0a',
+  50: '#f8f8f7',
+  100: '#ececea',
+  200: '#d6d6d2',
+  300: '#b3b3ad',
+  400: '#83837c',
+  500: '#5a5a55',
+  600: '#3f3f3c',
+  700: '#2a2a28',
+  800: '#1a1a1a',
+  900: '#111111',
+  950: '#0a0a0a',
 };
 const semValues: Record<string, Record<number, string>> = {
   success: { 50: '#ecfdf5', 500: '#10b981', 600: '#059669', 900: '#064e3b' },
   warning: { 50: '#fffbeb', 500: '#f59e0b', 600: '#d97706', 900: '#78350f' },
-  danger:  { 50: '#fef2f2', 500: '#ef4444', 600: '#dc2626', 900: '#7f1d1d' },
-  info:    { 50: '#eff6ff', 500: '#3b82f6', 600: '#2563eb', 900: '#1e3a8a' },
+  danger: { 50: '#fef2f2', 500: '#ef4444', 600: '#dc2626', 900: '#7f1d1d' },
+  info: { 50: '#eff6ff', 500: '#3b82f6', 600: '#2563eb', 900: '#1e3a8a' },
 };
 
 const sections = [
@@ -66,12 +84,14 @@ export default function DesignSystemPage() {
   return (
     <>
       <SectionHeading
-       
         title="Design system"
         description="The tokens, primitives, and patterns this site is built from. Updated alongside the codebase — see DESIGN_SYSTEM.md for the full reference."
       />
 
-      <nav aria-label="Sections" className="mb-12 flex flex-wrap gap-2 border-b border-ink-100 pb-6 dark:border-ink-800">
+      <nav
+        aria-label="Sections"
+        className="mb-12 flex flex-wrap gap-2 border-b border-ink-100 pb-6 dark:border-ink-800"
+      >
         {sections.map((s) => (
           <a
             key={s.id}
@@ -89,11 +109,26 @@ export default function DesignSystemPage() {
         description="Why this system exists, and how to extend it without drift."
       >
         <ol className="ml-5 list-decimal space-y-2 text-ink-700 dark:text-ink-200">
-          <li><strong className="font-medium">Editorial first.</strong> Type, rhythm, and contrast carry the page — not effects.</li>
-          <li><strong className="font-medium">Tokens, never magic numbers.</strong> If a value would be reused, it becomes a token.</li>
-          <li><strong className="font-medium">Accessible by default.</strong> AA contrast, visible focus, keyboard support before launch.</li>
-          <li><strong className="font-medium">One way to do common things.</strong> Buttons, links, and form fields have a canonical primitive.</li>
-          <li><strong className="font-medium">Dark-mode parity.</strong> Every component renders correctly in both themes.</li>
+          <li>
+            <strong className="font-medium">Editorial first.</strong> Type, rhythm, and contrast
+            carry the page — not effects.
+          </li>
+          <li>
+            <strong className="font-medium">Tokens, never magic numbers.</strong> If a value would
+            be reused, it becomes a token.
+          </li>
+          <li>
+            <strong className="font-medium">Accessible by default.</strong> AA contrast, visible
+            focus, keyboard support before launch.
+          </li>
+          <li>
+            <strong className="font-medium">One way to do common things.</strong> Buttons, links,
+            and form fields have a canonical primitive.
+          </li>
+          <li>
+            <strong className="font-medium">Dark-mode parity.</strong> Every component renders
+            correctly in both themes.
+          </li>
         </ol>
       </DsSection>
 
@@ -102,7 +137,9 @@ export default function DesignSystemPage() {
         title="Color"
         description="Brand: academic indigo. Neutrals: warm-ish ink. Semantic palette for state — never decorative."
       >
-        <h3 className="mb-3 text-sm font-medium uppercase tracking-wider text-ink-500">Brand · indigo</h3>
+        <h3 className="mb-3 text-sm font-medium uppercase tracking-wider text-ink-500">
+          Brand · indigo
+        </h3>
         <div className="mb-8 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-11">
           {brandShades.map((s) => (
             <Swatch
@@ -114,7 +151,9 @@ export default function DesignSystemPage() {
           ))}
         </div>
 
-        <h3 className="mb-3 text-sm font-medium uppercase tracking-wider text-ink-500">Ink · neutrals</h3>
+        <h3 className="mb-3 text-sm font-medium uppercase tracking-wider text-ink-500">
+          Ink · neutrals
+        </h3>
         <div className="mb-8 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-11">
           {inkShades.map((s) => (
             <Swatch
@@ -158,7 +197,10 @@ export default function DesignSystemPage() {
           <p className="text-2xl">Heading 2xl — 24 / 34</p>
           <p className="text-xl">Heading xl — 20 / 31</p>
           <p className="text-lg">Lead lg — 18 / 30</p>
-          <p className="text-base">Body base — 16 / 27. The portfolio&apos;s everyday reading size. The sun sets behind the mountain.</p>
+          <p className="text-base">
+            Body base — 16 / 27. The portfolio&apos;s everyday reading size. The sun sets behind the
+            mountain.
+          </p>
           <p className="text-sm">Small sm — 14 / 22. Metadata, captions, and footers.</p>
           <p className="text-xs">Xtra small xs — 12 / 18. Labels, eyebrows, dense tables.</p>
           <p className="font-mono text-sm">font-mono — DOI, code, BibTeX</p>
@@ -178,7 +220,7 @@ export default function DesignSystemPage() {
               {['rounded-sm', 'rounded', 'rounded-md', 'rounded-lg', 'rounded-xl'].map((r) => (
                 <div key={r} className="text-center">
                   <div className={`h-12 w-12 bg-brand-100 dark:bg-brand-900 ${r}`} />
-                  <p className="mt-1 text-xs font-mono">{r}</p>
+                  <p className="mt-1 font-mono text-xs">{r}</p>
                 </div>
               ))}
             </div>
@@ -189,7 +231,7 @@ export default function DesignSystemPage() {
               {['shadow-xs', 'shadow-sm', 'shadow-md', 'shadow-lg'].map((s) => (
                 <div key={s} className="text-center">
                   <div className={`h-12 w-12 rounded-md bg-white dark:bg-ink-800 ${s}`} />
-                  <p className="mt-1 text-xs font-mono">{s}</p>
+                  <p className="mt-1 font-mono text-xs">{s}</p>
                 </div>
               ))}
             </div>
@@ -233,14 +275,18 @@ export default function DesignSystemPage() {
         title="Forms"
         description="Field wraps Label + control + description + error and wires aria-describedby automatically."
       >
-        <Example source={`<Field id="email" label="Email" required>\n  <Input type="email" />\n</Field>`}>
+        <Example
+          source={`<Field id="email" label="Email" required>\n  <Input type="email" />\n</Field>`}
+        >
           <div className="grid gap-4 sm:grid-cols-2">
             <Field id="ds-email" label="Email" required description="Used only to reply to you.">
               <Input type="email" placeholder="you@example.com" />
             </Field>
             <Field id="ds-topic" label="Topic">
               <Select defaultValue="">
-                <option value="" disabled>Choose one</option>
+                <option value="" disabled>
+                  Choose one
+                </option>
                 <option>Research collaboration</option>
                 <option>Teaching / supervision</option>
                 <option>Industry project</option>
@@ -249,11 +295,7 @@ export default function DesignSystemPage() {
             <Field id="ds-msg" label="Message" required>
               <Textarea placeholder="Hi Mubashir, …" />
             </Field>
-            <Field
-              id="ds-err"
-              label="Field with error"
-              error="Please provide a valid value."
-            >
+            <Field id="ds-err" label="Field with error" error="Please provide a valid value.">
               <Input defaultValue="abc" />
             </Field>
           </div>

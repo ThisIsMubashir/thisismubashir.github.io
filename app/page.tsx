@@ -1,9 +1,8 @@
-import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Cpu, GraduationCap, Users } from 'lucide-react';
+import { ArrowRight, BookOpen, Cpu, FileText, GraduationCap, Users } from 'lucide-react';
 import { buildMetadata } from '@/lib/seo';
-import { siteConfig } from '@/lib/utils';
+import { cn, experienceLabel, siteConfig } from '@/lib/utils';
 import { buttonClass } from '@/components/ui/button';
 import { ProjectCard } from '@/components/project-card';
 import {
@@ -23,7 +22,8 @@ import { ScrollReveal } from '@/components/scroll-reveal';
 import { ChapterRail } from '@/components/story/chapter-rail';
 import { ClosingScene } from '@/components/story/closing-scene';
 import { HeroExit } from '@/components/story/hero-exit';
-import { JourneyTrack } from '@/components/story/journey-track';
+import { JourneyTrack, type Era } from '@/components/story/journey-track';
+import { RoleMorph } from '@/components/story/role-morph';
 import { ScrubText } from '@/components/story/scrub-text';
 
 export const metadata = buildMetadata({
@@ -31,21 +31,43 @@ export const metadata = buildMetadata({
   path: '/',
 });
 
-// Listed newest first; the story walks it oldest first and ends at Today.
-const academicLogos = [
-  { src: '/logos/journey/strath.jpeg', name: 'University of Strathclyde Bahrain' },
-  { src: '/logos/journey/koi.jpeg', name: "King's Own Institute" },
-  { src: '/logos/journey/vit.jpeg', name: 'Victorian Institute of Technology' },
-  { src: '/logos/journey/feduni.jpeg', name: 'Federation University Australia' },
-  { src: '/logos/journey/usc.jpeg', name: 'University of the Sunshine Coast' },
-  { src: '/logos/CQU.png', name: 'CQUniversity' },
-  { src: '/logos/SISTC.png', name: 'Sydney International School of Technology & Commerce' },
-  { src: '/logos/journey/unsw.jpeg', name: 'UNSW Sydney' },
-  { src: '/logos/journey/uet.jpeg', name: 'UET Taxila' },
-  { src: '/logos/journey/bahria.jpeg', name: 'Bahria University' },
-];
+const L = {
+  bahria: { src: '/logos/journey/bahria.jpeg', name: 'Bahria University' },
+  uet: { src: '/logos/journey/uet.jpeg', name: 'UET Taxila' },
+  unsw: { src: '/logos/journey/unsw.jpeg', name: 'UNSW Sydney' },
+  sistc: { src: '/logos/SISTC.png', name: 'SISTC' },
+  cqu: { src: '/logos/CQU.png', name: 'CQUniversity' },
+  usc: { src: '/logos/journey/usc.jpeg', name: 'University of the Sunshine Coast' },
+  fed: { src: '/logos/journey/feduni.jpeg', name: 'Federation University' },
+  vit: { src: '/logos/journey/vit.jpeg', name: 'Victorian Institute of Technology' },
+  koi: { src: '/logos/journey/koi.jpeg', name: "King's Own Institute" },
+  strath: { src: '/logos/journey/strath.jpeg', name: 'University of Strathclyde Bahrain' },
+};
 
-const journey = [...academicLogos].reverse();
+// Facts from the About page. Bahria's place in the "studied" era is an assumption to confirm.
+const ERAS: Era[] = [
+  {
+    label: 'Studied',
+    title: 'Computer engineering, all the way to a PhD',
+    detail:
+      'An MS at UET Taxila, then a PhD at UNSW Sydney on runtime hardware-Trojan detection for Network-on-Chip multiprocessors.',
+    stops: [L.bahria, L.uet, L.unsw],
+  },
+  {
+    label: 'Taught',
+    title: 'Teaching across Australia',
+    detail:
+      'From casual tutor at UNSW to Senior Lecturer and Head of Program (Postgraduate IT) at King’s Own Institute, leading curriculum, accreditation and capstones.',
+    stops: [L.sistc, L.cqu, L.usc, L.fed, L.vit, L.koi],
+  },
+  {
+    label: 'Today',
+    title: 'Lecturer at Strathclyde, Bahrain campus',
+    detail:
+      'Teaching computer and information sciences, supervising capstones and building research.',
+    stops: [L.strath],
+  },
+];
 
 const CHAPTERS = [
   { id: 'path', label: 'The path' },
@@ -56,7 +78,7 @@ const CHAPTERS = [
   { id: 'next', label: 'What’s next' },
 ];
 
-const HERO_WORDS = ['Hi,', 'I\u2019m', 'Dr.\u00a0Mubashir', 'Hussain.'];
+const HERO_WORDS = ['Engineer.', 'Educator.', 'Researcher.'];
 
 /** Staggers the CSS hero entrance (see .hero-fade in globals.css). */
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
@@ -86,62 +108,58 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Prologue. CSS entrance (LCP-safe); recedes on scroll into chapter one. */}
+      <RoleMorph />
+
+      {/* Prologue. CSS entrance (LCP-safe); the role morph forms beside it, then it recedes on scroll. */}
       <HeroExit className="-mt-10 sm:-mt-16">
-        <section className="flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center pb-10 pt-12 text-center">
-          <p
-            style={delay(0)}
-            className="hero-fade inline-flex items-center rounded-full border border-ink-200/80 bg-white/80 px-4 py-1.5 text-xs font-medium tracking-wide text-ink-600 backdrop-blur dark:border-ink-700/80 dark:bg-ink-900/80 dark:text-ink-300"
-          >
-            {siteConfig.tagline}
+        <section className="flex min-h-[calc(100svh-4.5rem)] flex-col justify-center pb-10 pt-16">
+          <p style={delay(0)} className="hero-fade eyebrow">
+            Lecturer · University of Strathclyde, Bahrain
           </p>
-          <h1 className="mt-6 text-balance text-4xl font-bold tracking-tight text-ink-900 dark:text-ink-50 sm:text-6xl lg:text-8xl">
-            <span className="sr-only">Hi, I&apos;m Dr.&nbsp;Mubashir Hussain.</span>
-            <span aria-hidden>
+          <h1 className="mt-5 max-w-2xl text-balance font-serif font-bold tracking-tight text-ink-900 dark:text-ink-50">
+            <span style={delay(80)} className="hero-fade block text-2xl font-semibold sm:text-3xl">
+              Dr. Mubashir Hussain
+            </span>
+            <span className="sr-only">Engineer, educator, researcher.</span>
+            <span
+              aria-hidden
+              className="mt-2 block text-5xl leading-[1.02] sm:text-7xl lg:text-[5.5rem]"
+            >
               {HERO_WORDS.map((w, i) => (
-                <Fragment key={i}>
-                  {i > 0 && ' '}
-                  <span className="hero-mask">
-                    <span className="hero-word" style={{ '--i': i } as React.CSSProperties}>
-                      {w}
-                    </span>
+                <span key={w} className="hero-mask mr-[0.22em]">
+                  <span
+                    className={cn('hero-word', i === 0 && 'text-brand-600 dark:text-brand-400')}
+                    style={{ '--i': i + 1 } as React.CSSProperties}
+                  >
+                    {w}
                   </span>
-                </Fragment>
+                </span>
               ))}
             </span>
           </h1>
           <p
-            style={delay(450)}
-            className="hero-fade mt-5 text-base font-medium text-ink-500 dark:text-ink-300 sm:text-lg"
+            style={delay(500)}
+            className="hero-fade mt-7 max-w-xl text-pretty text-base text-ink-600 dark:text-ink-300 sm:text-lg"
           >
-            Computer Engineer · Lecturer · Researcher
+            I build secure, intelligent systems, teach the engineers who will build the next ones,
+            and research where security, artificial intelligence and education meet.
           </p>
-          <p
-            style={delay(550)}
-            className="hero-fade mt-6 max-w-prose text-pretty text-sm text-ink-600 dark:text-ink-300 sm:text-base"
-          >
-            I teach, supervise, and research at the intersection of computer engineering and
-            education — security, artificial intelligence, and teaching &amp; learning.
-          </p>
-          <div
-            style={delay(650)}
-            className="hero-fade mt-8 flex flex-wrap items-center justify-center gap-3"
-          >
+          <div style={delay(620)} className="hero-fade mt-9 flex flex-wrap items-center gap-3">
             <Link
               href="/publications/"
               className={buttonClass({ variant: 'primary', size: 'lg', className: 'rounded-full' })}
             >
-              <BookOpen className="h-4 w-4" /> Publications
+              <BookOpen className="h-4 w-4" /> Explore the research
             </Link>
             <Link
-              href="/projects/"
+              href="/cv/"
               className={buttonClass({
                 variant: 'secondary',
                 size: 'lg',
                 className: 'rounded-full',
               })}
             >
-              <Cpu className="h-4 w-4" /> Projects
+              <FileText className="h-4 w-4" /> Short CV
             </Link>
             <Link
               href="/contact/"
@@ -150,34 +168,53 @@ export default async function HomePage() {
               Get in touch <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
+
+          {/* The facts a committee looks for first, readable in five seconds. */}
+          <dl
+            style={delay(760)}
+            className="hero-fade mt-14 grid max-w-2xl grid-cols-2 gap-x-8 gap-y-5 border-t border-ink-200/70 pt-6 dark:border-ink-800 sm:grid-cols-4"
+          >
+            {[
+              [experienceLabel().replace(' years', ''), 'years teaching'],
+              ['PhD', 'UNSW Sydney'],
+              ...(stats.count > 0
+                ? [
+                    [String(stats.count), 'publications'],
+                    [String(stats.hIndex), 'h-index'],
+                  ]
+                : []),
+            ].map(([v, l]) => (
+              <div key={l} className="flex flex-col-reverse">
+                <dt className="text-xs text-ink-500 dark:text-ink-400">{l}</dt>
+                <dd className="font-serif text-3xl font-bold text-ink-900 dark:text-ink-50">{v}</dd>
+              </div>
+            ))}
+          </dl>
+
           <a
             href="#path"
             style={delay(1000)}
-            className="hero-fade mt-14 flex flex-col items-center gap-3 text-xs font-medium uppercase tracking-widest text-ink-500 no-underline hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100"
+            className="hero-fade mt-12 flex w-max items-center gap-3 text-xs font-medium uppercase tracking-widest text-ink-500 no-underline hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100"
           >
-            The story so far
-            <span aria-hidden className="scroll-cue" />
+            <span aria-hidden className="scroll-cue !mx-0" />
+            Scroll the story
           </a>
         </section>
       </HeroExit>
 
       {/* 01 — The path */}
-      <section id="path" aria-labelledby="path-heading" className="chapter !pb-16 !pt-0 sm:!pb-24">
-        <JourneyTrack stops={journey}>
-          <div className="pt-16 sm:pt-24">
-            <ChapterHead n={1} id="path-heading" title="The path">
-              Ten institutions across Pakistan, Australia and Bahrain: studying engineering, then
-              teaching it.
-            </ChapterHead>
-          </div>
-        </JourneyTrack>
+      <section id="path" aria-labelledby="path-heading" className="chapter">
+        <ChapterHead n={1} id="path-heading" title="The path">
+          From engineering student to programme leader, across Pakistan, Australia and Bahrain.
+        </ChapterHead>
+        <JourneyTrack eras={ERAS} />
       </section>
 
       {/* 02 — Today */}
       <section id="today" aria-labelledby="today-heading" className="chapter">
         <ChapterHead n={2} id="today-heading" title="Today" />
         <ScrubText
-          className="mt-8 max-w-4xl text-balance font-serif text-2xl font-medium leading-snug text-ink-900 dark:text-ink-50 sm:text-4xl"
+          className="mt-8 max-w-2xl text-balance font-serif text-2xl font-medium leading-snug text-ink-900 dark:text-ink-50 sm:text-4xl"
           text="I lecture at the University of Strathclyde’s Bahrain campus, supervise industry-linked capstones, and research where security, artificial intelligence and education meet."
         />
         <ScrollReveal className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -332,15 +369,15 @@ export default async function HomePage() {
           <h2
             data-rise
             id="next-heading"
-            className="mx-auto mt-4 max-w-3xl text-balance font-serif text-4xl font-bold tracking-tight sm:text-6xl"
+            className="mt-4 max-w-2xl text-balance font-serif text-4xl font-bold tracking-tight sm:text-6xl"
           >
             Let&apos;s write the next chapter together.
           </h2>
-          <p data-rise className="mx-auto mt-6 max-w-prose text-pretty text-ink-300 sm:text-lg">
+          <p data-rise className="mt-6 max-w-xl text-pretty text-ink-300 sm:text-lg">
             Research collaborations, supervision, guest talks or industry projects: I&apos;m happy
             to hear about them.
           </p>
-          <div data-rise className="mt-10 flex flex-wrap justify-center gap-3">
+          <div data-rise className="mt-10 flex flex-wrap gap-3">
             <Link
               href="/contact/"
               className={buttonClass({ variant: 'primary', size: 'lg', className: 'rounded-full' })}

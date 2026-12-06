@@ -46,10 +46,7 @@ export function BibTexBlock({ bibtex }: Props) {
         </Button>
       </div>
       {open && (
-        <pre
-          id="bibtex-content"
-          className="overflow-x-auto p-3 text-xs font-mono leading-relaxed"
-        >
+        <pre id="bibtex-content" className="overflow-x-auto p-3 font-mono text-xs leading-relaxed">
           <code>{bibtex}</code>
         </pre>
       )}

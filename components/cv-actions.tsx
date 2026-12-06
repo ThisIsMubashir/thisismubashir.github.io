@@ -30,7 +30,7 @@ export function CvActions({
           onClick={() => window.print()}
           className={buttonClass({ variant: 'primary', size: 'lg', className: 'rounded-full' })}
         >
-          <Download className="h-4 w-4" /> Download as PDF
+          <Download className="h-4 w-4" /> Download short CV (PDF)
         </button>
       )}
       <a
