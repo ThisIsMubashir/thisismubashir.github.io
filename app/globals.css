@@ -346,7 +346,7 @@ body {
   );
 }
 .rain-copy {
-  @apply relative mx-auto flex max-w-4xl flex-col items-center;
+  @apply relative mx-auto flex max-w-xl flex-col items-center;
 }
 .rain-pause {
   @apply fixed bottom-4 left-4 z-40 grid h-9 w-9 place-items-center rounded-full border border-ink-200 bg-white/80 text-ink-600 backdrop-blur hover:text-ink-900 dark:border-ink-700 dark:bg-ink-900/80 dark:text-ink-300 dark:hover:text-ink-50;
