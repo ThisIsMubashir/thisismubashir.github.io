@@ -331,7 +331,7 @@ body {
   --rain: 165 180 255;
 }
 .rain {
-  @apply relative -mt-10 flex min-h-[calc(100svh-4.5rem)] items-center sm:-mt-16;
+  @apply relative -mt-10 flex min-h-[calc(100svh-4.5rem)] items-center justify-center text-center sm:-mt-16;
 }
 .bg-rain {
   @apply pointer-events-none fixed inset-0 -z-10 h-full w-full;
@@ -346,7 +346,7 @@ body {
   );
 }
 .rain-copy {
-  @apply relative max-w-xl;
+  @apply relative mx-auto flex max-w-4xl flex-col items-center;
 }
 .rain-pause {
   @apply fixed bottom-4 left-4 z-40 grid h-9 w-9 place-items-center rounded-full border border-ink-200 bg-white/80 text-ink-600 backdrop-blur hover:text-ink-900 dark:border-ink-700 dark:bg-ink-900/80 dark:text-ink-300 dark:hover:text-ink-50;

@@ -14,13 +14,13 @@ export function CodeRain({ words, children }: { words: RainWord[]; children: Rea
     <section aria-labelledby="home-title" className="rain">
       <div className="rain-copy">
         {children}
-        <nav aria-label="Explore" className="mt-10">
-          <ul className="flex max-w-lg flex-wrap gap-x-5 gap-y-2 text-base">
+        <nav aria-label="Explore" className="mt-12">
+          <ul className="flex max-w-2xl flex-wrap justify-center gap-3 text-base">
             {words.map((w) => (
               <li key={w.href}>
                 <Link
                   href={w.href}
-                  className="font-medium text-ink-700 underline decoration-ink-300 underline-offset-4 hover:text-brand-700 hover:decoration-brand-500 dark:text-ink-200 dark:decoration-ink-600 dark:hover:text-brand-300"
+                  className="inline-block rounded-full border border-ink-200 bg-white/80 px-4 py-2 font-medium text-ink-800 backdrop-blur transition-colors hover:border-brand-500 hover:text-brand-700 dark:border-ink-700 dark:bg-ink-900/70 dark:text-ink-100 dark:hover:border-brand-400 dark:hover:text-brand-300"
                 >
                   {w.word}
                 </Link>

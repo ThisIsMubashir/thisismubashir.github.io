@@ -129,20 +129,20 @@ export default async function HomePage() {
       >
         <p
           style={delay(0)}
-          className="hero-fade text-sm font-medium text-brand-700 dark:text-brand-300"
+          className="hero-fade text-base font-medium text-brand-700 dark:text-brand-300"
         >
           Lecturer at the University of Strathclyde, Bahrain
         </p>
         <h1
           id="home-title"
           style={delay(80)}
-          className="hero-fade mt-3 text-balance font-serif text-5xl font-bold leading-[1.02] tracking-tight text-ink-900 dark:text-ink-50 sm:text-7xl"
+          className="hero-fade mt-4 text-balance font-serif text-6xl font-bold leading-[0.98] tracking-tight text-ink-900 dark:text-ink-50 sm:text-8xl lg:text-9xl"
         >
           Dr. Mubashir Hussain
         </h1>
         <p
           style={delay(220)}
-          className="hero-fade mt-6 max-w-lg text-pretty text-base text-ink-600 dark:text-ink-300 sm:text-lg"
+          className="hero-fade mt-8 max-w-2xl text-pretty text-lg text-ink-700 dark:text-ink-200 sm:text-xl"
         >
           Educator, researcher and engineer, working where security, artificial intelligence and
           education meet.
