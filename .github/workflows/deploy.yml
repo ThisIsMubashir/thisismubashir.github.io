@@ -4,9 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Weekly rebuild: refreshes citation metrics and the computed years of experience.
+  # Rebuild every 2 days: pulls news from the Google Sheet, refreshes citation metrics
+  # and the computed years of experience.
   schedule:
-    - cron: '0 3 * * 1'
+    - cron: '0 3 */2 * *'
 
 # Avoid overlapping deploys.
 concurrency:
@@ -44,6 +45,11 @@ jobs:
 
       - name: Refresh publication metrics (OpenAlex; keeps last values on failure)
         run: pnpm metrics
+
+      - name: Pull news from the Google Sheet (keeps committed news on failure)
+        run: pnpm news
+        env:
+          NEWS_SHEET_CSV_URL: ${{ secrets.NEWS_SHEET_CSV_URL }}
 
       - name: Build static site
         run: pnpm build
