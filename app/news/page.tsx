@@ -16,6 +16,7 @@ export default async function NewsPage() {
   return (
     <>
       <SectionHeading
+        figure="cards"
         title="News & insights"
         description={
           <>

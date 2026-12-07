@@ -10,18 +10,12 @@ export interface Scene {
   name: string;
   title: string;
   sentence: string;
-  /** Real values only. The value starts scrambled and decodes on hover, focus or arrival. */
   facts: { value: string; label: string }[];
   actions: React.ReactNode;
 }
 
-const CHARS = '01';
 const PINNED = `${MOTION_OK} and (min-width: 1024px)`;
 const STACKED = `${MOTION_OK} and (max-width: 1023px)`;
-
-/** A random string the length of `text`, spaces kept so the shape of the value shows. */
-const noise = (text: string) =>
-  text.replace(/\S/g, () => CHARS[Math.floor(Math.random() * CHARS.length)]);
 
 /**
  * Below the code rain: one stage that stays in place while scrolling turns it
@@ -29,12 +23,8 @@ const noise = (text: string) =>
  *
  * - ≥1024px with motion: the stage pins and scroll scrubs scene to scene, snapping
  *   to each. Tabbing into a scene, or picking it in the switcher, scrolls to it.
- * - Smaller screens: the scenes stack; the cloud changes as each one arrives.
- * - Reduced motion or no JS: the scenes stack as plain sections, nothing scrambled.
- *
- * Facts start as binary noise. On a mouse they decode on hover; on touch they decode
- * when their scene arrives; keyboard focus decodes the whole scene. Screen readers
- * always get the real text (the noise is aria-hidden).
+ * - Smaller screens: the scenes stack; the object changes as each one arrives.
+ * - Reduced motion or no JS: the scenes stack as plain sections.
  */
 export function Stage({ scenes }: { scenes: Scene[] }) {
   const root = useRef<HTMLElement>(null);
@@ -44,36 +34,14 @@ export function Stage({ scenes }: { scenes: Scene[] }) {
       const el = root.current!;
       const sceneEls = gsap.utils.toArray<HTMLElement>('.stage-scene', el);
       const links = gsap.utils.toArray<HTMLAnchorElement>('.stage-switch a', el);
-      const hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-      const ciphers = (scene: Element) =>
-        Array.from(scene.querySelectorAll<HTMLElement>('[data-cipher]'));
-      const decode = (c: HTMLElement) => {
-        if (c.dataset.open) return;
-        c.dataset.open = '1';
-        gsap.to(c, {
-          duration: 0.9,
-          scrambleText: { text: c.dataset.cipher!, chars: CHARS, speed: 0.5 },
-        });
-      };
-      const setAll = (scene: Element, plain: boolean) =>
-        ciphers(scene).forEach((c) => {
-          gsap.killTweensOf(c);
-          delete c.dataset.open;
-          c.textContent = plain ? c.dataset.cipher! : noise(c.dataset.cipher!);
-        });
-
       let active = -1;
       const setActive = (i: number) => {
         if (i === active) return;
-        if (active >= 0) setAll(sceneEls[active], false);
         active = i;
         sceneEls.forEach((s, j) => s.toggleAttribute('data-active', j === i));
         links.forEach((a, j) =>
           j === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'),
         );
-        if (!hover)
-          gsap.delayedCall(0.5, () => active === i && ciphers(sceneEls[i]).forEach(decode));
       };
 
       // The object belongs to the stage: it fades in as the stage arrives and away after it.
@@ -87,29 +55,6 @@ export function Stage({ scenes }: { scenes: Scene[] }) {
         });
 
       const mm = gsap.matchMedia();
-
-      // Both motion layouts: scrambled facts, decoded by hover or keyboard focus.
-      mm.add(MOTION_OK, () => {
-        sceneEls.forEach((s) => setAll(s, false));
-        const off: (() => void)[] = [];
-        const on = (t: HTMLElement, type: string, fn: () => void) => {
-          t.addEventListener(type, fn);
-          off.push(() => t.removeEventListener(type, fn));
-        };
-        sceneEls.forEach((scene) => {
-          on(scene, 'focusin', () => ciphers(scene).forEach(decode));
-          if (hover)
-            scene
-              .querySelectorAll<HTMLElement>('[data-fact]')
-              .forEach((f) =>
-                on(f, 'pointerenter', () => decode(f.querySelector<HTMLElement>('[data-cipher]')!)),
-              );
-        });
-        return () => {
-          off.forEach((f) => f());
-          sceneEls.forEach((s) => setAll(s, true)); // reduced motion switched on: real values
-        };
-      });
 
       mm.add(PINNED, () => {
         el.classList.add('is-pinned');
@@ -224,15 +169,12 @@ export function Stage({ scenes }: { scenes: Scene[] }) {
               {s.facts.length > 0 && (
                 <dl className="mt-8 grid max-w-lg grid-cols-3 gap-6 border-t border-ink-200/70 pt-5 dark:border-ink-800">
                   {s.facts.map((f) => (
-                    <div key={f.label} data-fact className="flex flex-col">
+                    <div key={f.label} className="flex flex-col">
                       <dt className="order-last mt-1 text-sm text-ink-500 dark:text-ink-400">
                         {f.label}
                       </dt>
                       <dd className="font-serif text-3xl font-bold tabular-nums text-ink-900 dark:text-ink-50">
-                        <span className="sr-only">{f.value}</span>
-                        <span aria-hidden data-cipher={f.value}>
-                          {f.value}
-                        </span>
+                        {f.value}
                       </dd>
                     </div>
                   ))}

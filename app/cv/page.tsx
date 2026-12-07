@@ -121,6 +121,7 @@ export default async function CvPage() {
   return (
     <>
       <SectionHeading
+        figure="pages"
         title="Curriculum vitae"
         description={
           <>

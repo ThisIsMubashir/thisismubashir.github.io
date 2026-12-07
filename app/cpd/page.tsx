@@ -174,7 +174,7 @@ export default async function CpdPage() {
 
   return (
     <>
-      <SectionHeading
+      <SectionHeading figure="podium"
         title="Professional development & service"
         description="Sharing practice with colleagues, reviewing for the research community, and keeping my own skills current."
       />

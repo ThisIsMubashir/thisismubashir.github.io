@@ -305,18 +305,30 @@ body {
     filter: none;
   }
 }
-.line-object path {
+.line-figure {
+  @apply relative hidden shrink-0 text-ink-800 dark:text-ink-200 sm:block;
+  width: clamp(11rem, 26vw, 19rem);
+  margin-block: -1.5rem -0.5rem;
+}
+.line-figure svg {
+  width: 100%;
+  overflow: visible;
+}
+.line-object path,
+.line-figure path {
   @apply fill-white dark:fill-ink-950;
   stroke: currentColor;
   stroke-width: 1.25;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
-.line-object path.lit {
+.line-object path.lit,
+.line-figure path.lit {
   @apply stroke-brand-600 dark:stroke-brand-300;
   stroke-width: 1.75;
 }
-.line-object path.guide {
+.line-object path.guide,
+.line-figure path.guide {
   fill: none;
   stroke-dasharray: 3 5;
   opacity: 0.5;
