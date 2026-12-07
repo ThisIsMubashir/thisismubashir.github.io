@@ -12,7 +12,7 @@ export function SectionHeading({ title, description }: Props) {
   return (
     <header className="relative isolate mb-10">
       <RainBand />
-      <Decrypt replay={false}>
+      <Decrypt>
         <h1 className="font-serif text-2xl font-bold tracking-tight text-ink-900 dark:text-ink-50 sm:text-4xl lg:text-5xl">
           {title}
         </h1>

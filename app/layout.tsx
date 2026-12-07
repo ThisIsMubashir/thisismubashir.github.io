@@ -4,6 +4,7 @@ import { Nav } from '@/components/nav';
 import { Footer } from '@/components/footer';
 import { Analytics } from '@/components/analytics';
 import { DotField } from '@/components/dot-field';
+import { TextCipher } from '@/components/text-cipher';
 import { PointerSpotlight } from '@/components/pointer-spotlight';
 import { buildMetadata, jsonLd, personJsonLd } from '@/lib/seo';
 import './globals.css';
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main" className="container-wide py-10 sm:py-16">
             {children}
           </main>
+          <TextCipher />
           <Footer />
         </ThemeProvider>
         <script

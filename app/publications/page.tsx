@@ -1,6 +1,5 @@
 import { SectionHeading } from '@/components/section-heading';
 import { PublicationsList } from '@/components/publications-list';
-import { Decrypt } from '@/components/decrypt';
 import { buildMetadata } from '@/lib/seo';
 import { getPublications, getPublicationStats } from '@/lib/content';
 
@@ -31,18 +30,16 @@ export default async function PublicationsPage() {
       <SectionHeading title="Publications" />
 
       <section aria-label="Research metrics" className="mb-8">
-        <Decrypt>
-          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {tiles.map((t) => (
-              <div key={t.label} className="surface p-4">
-                <dt className="text-xs text-ink-600 dark:text-ink-300">{t.label}</dt>
-                <dd className="mt-1 font-serif text-3xl font-bold text-ink-900 dark:text-ink-50">
-                  {t.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Decrypt>
+        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {tiles.map((t) => (
+            <div key={t.label} className="surface p-4">
+              <dt className="text-xs text-ink-600 dark:text-ink-300">{t.label}</dt>
+              <dd className="mt-1 font-serif text-3xl font-bold text-ink-900 dark:text-ink-50">
+                {t.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
         {stats.sdgs.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Sustainable Development Goals">
             {stats.sdgs.map((g) => (
