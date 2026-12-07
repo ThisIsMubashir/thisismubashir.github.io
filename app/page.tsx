@@ -94,9 +94,9 @@ export default async function HomePage() {
             href="/cv/"
             className={buttonClass({ variant: 'secondary', size: 'lg', className: 'rounded-full' })}
           >
-            Short CV
+            CV
           </Link>
-          <CvActions download={false} />
+          <CvActions />
         </>
       ),
     },
@@ -109,7 +109,7 @@ export default async function HomePage() {
     ['/projects/', 'Projects', 'Research prototypes, teaching tools and apps.'],
     ['/cpd/', 'Professional development', 'Talks, outreach, peer review and certifications.'],
     ['/news/', 'News', 'Events, talks and short notes on teaching and AI.'],
-    ['/cv/', 'CV', 'The one-page CV, ready to save as a PDF.'],
+    ['/cv/', 'CV', 'The one-page CV.'],
     ['/contact/', 'Contact', 'Email and profiles, and what I am available for.'],
   ] as const;
 
