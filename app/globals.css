@@ -288,11 +288,84 @@ body {
   @apply pointer-events-none fixed inset-0 -z-[5];
 }
 
+/* Code rain (components/story/code-rain.tsx): the home page's first screen. */
+.rain {
+  --rain: 46 63 225;
+  @apply relative -mt-10 flex min-h-[calc(100svh-4.5rem)] items-center sm:-mt-16;
+}
+.dark .rain {
+  --rain: 165 180 255;
+}
+.rain-canvas {
+  @apply pointer-events-none absolute inset-y-0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: 100%;
+  /* quiet behind the text, full strength where the words fall */
+  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.18) 0%, rgb(0 0 0 / 0.3) 40%, #000 70%);
+  transition: opacity 400ms ease;
+}
+.rain-words {
+  @apply pointer-events-none absolute inset-0 hidden overflow-hidden md:block;
+}
+.rain-word {
+  @apply pointer-events-auto absolute top-0 px-2 py-3 font-mono text-lg font-semibold text-brand-700 no-underline dark:text-brand-300;
+  left: var(--x);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.08em;
+  transform: translateY(-110%);
+  transition:
+    color 200ms ease,
+    text-shadow 200ms ease,
+    opacity 400ms ease;
+}
+.dark .rain-word {
+  text-shadow: 0 0 12px rgb(165 180 255 / 0.55);
+}
+.rain-word:hover,
+.rain-word[data-chosen] {
+  @apply text-brand-600 dark:text-white;
+  text-shadow: 0 0 18px rgb(var(--rain) / 0.6);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rain-word {
+    animation: rain-fall var(--dur) linear var(--del) infinite;
+  }
+  .rain-word:hover,
+  .rain[data-paused] .rain-word,
+  .rain-word[data-chosen] {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rain-word {
+    transform: translateY(calc(8svh + var(--i) * 7svh));
+  }
+}
+@keyframes rain-fall {
+  from {
+    transform: translateY(-45svh);
+  }
+  to {
+    transform: translateY(140svh);
+  }
+}
+.rain[data-leaving] .rain-canvas,
+.rain[data-leaving] .rain-word:not([data-chosen]),
+.rain[data-leaving] .rain-copy {
+  opacity: 0;
+}
+.rain-copy {
+  @apply relative max-w-xl;
+  transition: opacity 400ms ease;
+}
+.rain-pause {
+  @apply absolute bottom-6 right-0 grid h-9 w-9 place-items-center rounded-full border border-ink-200 bg-white/80 text-ink-600 backdrop-blur hover:text-ink-900 dark:border-ink-700 dark:bg-ink-900/80 dark:text-ink-300 dark:hover:text-ink-50;
+}
+
 /* Home stage (components/story/stage.tsx). The base is the stacked layout that
    phones, reduced motion and no-JS get; .is-pinned is set by JS at ≥1024px. */
-.stage {
-  @apply -mt-10 sm:-mt-16;
-}
 .stage-frame {
   @apply flex flex-col pb-16 pt-12;
 }

@@ -2,7 +2,6 @@
 
 import { useRef } from 'react';
 import { MOTION_OK, ScrollTrigger, gsap, useGSAP } from '@/components/motion/gsap';
-import { cn } from '@/lib/utils';
 import { morph } from './role-morph';
 
 export interface Scene {
@@ -24,11 +23,8 @@ const STACKED = `${MOTION_OK} and (max-width: 1023px)`;
 const noise = (text: string) =>
   text.replace(/\S/g, () => CHARS[Math.floor(Math.random() * CHARS.length)]);
 
-/** Staggers the CSS entrance of the first scene (see .hero-fade in globals.css). */
-const delay = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
-
 /**
- * The home page hero: one stage that stays in place while scrolling turns it
+ * Below the code rain: one stage that stays in place while scrolling turns it
  * through four scenes, and the particle cloud (role-morph.tsx) changes shape with it.
  *
  * - ≥1024px with motion: the stage pins and scroll scrubs scene to scene, snapping
@@ -40,7 +36,7 @@ const delay = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
  * when their scene arrives; keyboard focus decodes the whole scene. Screen readers
  * always get the real text (the noise is aria-hidden).
  */
-export function Stage({ intro, scenes }: { intro: React.ReactNode; scenes: Scene[] }) {
+export function Stage({ scenes }: { scenes: Scene[] }) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -80,14 +76,15 @@ export function Stage({ intro, scenes }: { intro: React.ReactNode; scenes: Scene
           gsap.delayedCall(0.5, () => active === i && ciphers(sceneEls[i]).forEach(decode));
       };
 
-      // After the stage the page is for reading: the cloud steps away and stops drawing.
+      // The cloud belongs to the stage: it fades in as the stage arrives and away after it.
       const after = document.getElementById('explore'); // outside the scope, so not a selector string
-      const fadeOut = (start: string) =>
+      const showCloud = (start: string) =>
         ScrollTrigger.create({
-          trigger: after,
+          trigger: el,
           start,
-          onEnter: () => gsap.to(morph, { fade: 0, duration: 0.6 }),
-          onLeaveBack: () => gsap.to(morph, { fade: 1, duration: 0.6 }),
+          endTrigger: after,
+          end: start,
+          onToggle: (self) => gsap.to(morph, { fade: self.isActive ? 1 : 0, duration: 0.6 }),
         });
 
       const mm = gsap.matchMedia();
@@ -167,7 +164,7 @@ export function Stage({ intro, scenes }: { intro: React.ReactNode; scenes: Scene
             window.scrollTo({ top: at(i), behavior: 'smooth' });
           };
         });
-        const fade = fadeOut('top 70%');
+        const fade = showCloud('top 70%');
         return () => {
           off.forEach((f) => f());
           links.forEach((a) => (a.onclick = null));
@@ -191,7 +188,7 @@ export function Stage({ intro, scenes }: { intro: React.ReactNode; scenes: Scene
             },
           }),
         );
-        const fade = fadeOut('top 60%');
+        const fade = showCloud('top 60%');
         return () => {
           triggers.forEach((t) => t.kill());
           fade.kill();
@@ -205,18 +202,17 @@ export function Stage({ intro, scenes }: { intro: React.ReactNode; scenes: Scene
   );
 
   return (
-    <section ref={root} aria-labelledby="stage-title" className="stage">
+    <section ref={root} aria-label="Four roles" className="stage">
       <div className="stage-frame">
-        {intro}
         <div className="stage-scenes">
-          {scenes.map((s, i) => (
+          {scenes.map((s) => (
             <article
               key={s.id}
               id={`scene-${s.id}`}
               aria-labelledby={`scene-${s.id}-title`}
               className="stage-scene"
             >
-              <div style={delay(160)} className={cn(i === 0 && 'hero-fade')}>
+              <div>
                 <h2 id={`scene-${s.id}-title`} className="stage-title">
                   {s.title}
                 </h2>
@@ -225,13 +221,7 @@ export function Stage({ intro, scenes }: { intro: React.ReactNode; scenes: Scene
                 </p>
               </div>
               {s.facts.length > 0 && (
-                <dl
-                  style={delay(320)}
-                  className={cn(
-                    'mt-8 grid max-w-lg grid-cols-3 gap-6 border-t border-ink-200/70 pt-5 dark:border-ink-800',
-                    i === 0 && 'hero-fade',
-                  )}
-                >
+                <dl className="mt-8 grid max-w-lg grid-cols-3 gap-6 border-t border-ink-200/70 pt-5 dark:border-ink-800">
                   {s.facts.map((f) => (
                     <div key={f.label} data-fact className="flex flex-col">
                       <dt className="order-last mt-1 text-sm text-ink-500 dark:text-ink-400">
@@ -247,12 +237,7 @@ export function Stage({ intro, scenes }: { intro: React.ReactNode; scenes: Scene
                   ))}
                 </dl>
               )}
-              <div
-                style={delay(440)}
-                className={cn('mt-8 flex flex-wrap items-center gap-3', i === 0 && 'hero-fade')}
-              >
-                {s.actions}
-              </div>
+              <div className="mt-8 flex flex-wrap items-center gap-3">{s.actions}</div>
             </article>
           ))}
         </div>

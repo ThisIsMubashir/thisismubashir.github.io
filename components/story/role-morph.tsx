@@ -15,7 +15,7 @@ import { book, chip, network, ring } from './role-shapes';
  * WebGL2 exists and Save-Data is off; otherwise nothing renders and the page is
  * unchanged. The canvas is decorative (aria-hidden).
  */
-export const morph = { stage: 0, fade: 1 };
+export const morph = { stage: 0, fade: 0 }; // the stage fades it in while it is on screen
 
 const VERT = /* glsl */ `
   attribute vec3 aS0; attribute vec3 aS1; attribute vec3 aS2; attribute vec3 aS3;
