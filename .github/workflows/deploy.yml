@@ -4,9 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Weekly rebuild: refreshes citation metrics and the computed years of experience.
+  # Rebuild every 2 days: pulls news from the Google Sheet, refreshes citation metrics
+  # and the computed years of experience.
   schedule:
-    - cron: '0 3 * * 1'
+    - cron: '0 3 */2 * *'
 
 # Avoid overlapping deploys.
 concurrency:
@@ -37,7 +38,6 @@ jobs:
         run: pnpm preflight
         env:
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL || 'https://thisismubashir.github.io' }}
-          NEXT_PUBLIC_FORMSPREE_ID: ${{ secrets.NEXT_PUBLIC_FORMSPREE_ID }}
           NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${{ secrets.NEXT_PUBLIC_PLAUSIBLE_DOMAIN }}
 
       - name: Type check
@@ -46,12 +46,15 @@ jobs:
       - name: Refresh publication metrics (OpenAlex; keeps last values on failure)
         run: pnpm metrics
 
+      - name: Pull news from the Google Sheet (keeps committed news on failure)
+        run: pnpm news
+        env:
+          NEWS_SHEET_CSV_URL: ${{ secrets.NEWS_SHEET_CSV_URL }}
+
       - name: Build static site
         run: pnpm build
         env:
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL || 'https://thisismubashir.github.io' }}
-          NEXT_PUBLIC_FORMSPREE_ID: ${{ secrets.NEXT_PUBLIC_FORMSPREE_ID }}
-          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
           NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${{ secrets.NEXT_PUBLIC_PLAUSIBLE_DOMAIN }}
 
       - name: Post-build link check

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CvActions } from '@/components/cv-actions';
 import { ChevronDown } from 'lucide-react';
 import { SectionHeading } from '@/components/section-heading';
 import { Badge } from '@/components/ui/badge';
@@ -127,13 +128,17 @@ export default async function CvPage() {
             and institutions; feel free to{' '}
             <Link
               href="/contact/"
-              className="font-medium text-brand-700 hover:underline dark:text-brand-300"
+              className="whitespace-nowrap font-medium text-brand-700 hover:underline dark:text-brand-300"
             >
-              get in touch &rarr;
+              get in touch&nbsp;&rarr;
             </Link>
           </>
         }
       />
+
+      <div className="mb-8 print:hidden">
+        <CvActions />
+      </div>
 
       <article className="surface p-6 sm:p-8">
         {/* Headline facts — always visible */}
