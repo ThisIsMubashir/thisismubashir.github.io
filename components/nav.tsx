@@ -12,9 +12,9 @@ import { ThemeToggle } from './theme-toggle';
  * socials live in the home story and the footer, so the bar stays quiet.
  */
 const links = [
-  { href: '/#about', label: 'About' },
-  { href: '/#teaching', label: 'Teaching' },
-  { href: '/#research', label: 'Research' },
+  { href: '/about/', label: 'About' },
+  { href: '/teaching/', label: 'Teaching' },
+  { href: '/publications/', label: 'Research' },
   { href: '/projects/', label: 'Projects' },
 ];
 
@@ -30,9 +30,7 @@ export function Nav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Story links (/#about) are sections of the home page, so only page links get a current marker.
-  const isActive = (href: string) =>
-    !href.includes('#') && pathname.startsWith(href.replace(/\/$/, ''));
+  const isActive = (href: string) => pathname.startsWith(href.replace(/\/$/, ''));
 
   return (
     <header className="sticky top-0 z-40 w-full px-3 pt-3">

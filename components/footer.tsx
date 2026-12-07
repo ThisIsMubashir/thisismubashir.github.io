@@ -17,7 +17,6 @@ export function Footer() {
             ['/news/', 'News'],
             ['/cv/', 'CV'],
             ['/contact/', 'Contact'],
-            ['/privacy/', 'Privacy'],
           ].map(([href, label]) => (
             <li key={href}>
               <Link

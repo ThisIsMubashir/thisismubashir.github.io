@@ -289,12 +289,14 @@ body {
 }
 
 /* Code rain (components/story/code-rain.tsx): the home page's first screen. */
-.rain {
-  --rain: 46 63 225;
-  @apply relative -mt-10 flex min-h-[calc(100svh-4.5rem)] items-center sm:-mt-16;
+:root {
+  --rain: 46 63 225; /* brand-600 as "r g b", read by components/story/rain.ts */
 }
-.dark .rain {
+.dark {
   --rain: 165 180 255;
+}
+.rain {
+  @apply relative -mt-10 flex min-h-[calc(100svh-4.5rem)] items-center sm:-mt-16;
 }
 .rain-canvas {
   @apply pointer-events-none absolute inset-y-0;
@@ -304,6 +306,15 @@ body {
   /* quiet behind the text, full strength where the words fall */
   mask-image: linear-gradient(to right, rgb(0 0 0 / 0.18) 0%, rgb(0 0 0 / 0.3) 40%, #000 70%);
   transition: opacity 400ms ease;
+}
+.rain-band {
+  @apply pointer-events-none absolute -z-10;
+  top: -7rem;
+  height: calc(100% + 7rem);
+  left: calc(50% - 50vw);
+  width: 100vw;
+  opacity: 0.55;
+  mask-image: linear-gradient(to bottom, #000 25%, transparent 90%);
 }
 .rain-words {
   @apply pointer-events-none absolute inset-0 hidden overflow-hidden md:block;
