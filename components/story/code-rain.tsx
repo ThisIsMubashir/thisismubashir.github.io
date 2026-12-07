@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 
 export interface RainWord {
@@ -15,7 +16,7 @@ export function CodeRain({ words, children }: { words: RainWord[]; children: Rea
       <div className="rain-copy">
         {children}
         <nav aria-label="Explore" className="mt-10">
-          <ul className="flex max-w-lg flex-wrap justify-center gap-x-5 gap-y-2 text-base">
+          <ul className="flex max-w-2xl flex-wrap justify-center gap-x-[clamp(1.25rem,1.6vw,2rem)] gap-y-2 text-[clamp(1rem,0.35vw+0.9rem,1.25rem)]">
             {words.map((w) => (
               <li key={w.href}>
                 <Link
@@ -29,6 +30,10 @@ export function CodeRain({ words, children }: { words: RainWord[]; children: Rea
           </ul>
         </nav>
       </div>
+      <a href="#roles" className="scroll-cue">
+        <ChevronDown aria-hidden className="h-5 w-5" />
+        <span className="sr-only">Scroll down to the four roles</span>
+      </a>
     </section>
   );
 }
