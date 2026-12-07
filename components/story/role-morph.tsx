@@ -1,37 +1,31 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { MOTION_OK, ScrollTrigger, gsap } from '@/components/motion/gsap';
+import { useEffect, useRef } from 'react';
+import { MOTION_OK, gsap } from '@/components/motion/gsap';
 import { book, chip, network, ring } from './role-shapes';
 
 /**
  * The thread through the home page: one particle cloud that changes shape as the
- * story moves through each role.
+ * stage (components/story/stage.tsx) moves through the roles:
  *
- *   hero → chip (engineer) · #today → open book (educator)
- *   #work → network (researcher) · #next → ring (let's connect)
+ *   0 open book (educator) → 1 network (researcher) → 2 chip (engineer) → 3 ring (let's talk)
  *
- * three.js is imported only after the page is interactive, and only when motion is
- * allowed, WebGL exists and Save-Data is off; otherwise nothing renders and the page
- * is unchanged. The canvas is decorative (aria-hidden); the role label repeats what
- * the headings already say.
+ * The stage writes `morph.stage` and `morph.fade`; this component only draws them.
+ * three.js is imported only after the page is idle, and only when motion is allowed,
+ * WebGL2 exists and Save-Data is off; otherwise nothing renders and the page is
+ * unchanged. The canvas is decorative (aria-hidden).
  */
-const STAGES = [
-  { label: 'Engineer', at: null },
-  { label: 'Educator', at: 'teaching' },
-  { label: 'Researcher', at: 'research' },
-  { label: 'Let’s connect', at: 'contact' },
-] as const;
+export const morph = { stage: 0, fade: 1 };
 
 const VERT = /* glsl */ `
-  attribute vec3 aChip; attribute vec3 aBook; attribute vec3 aNet; attribute vec3 aRing;
+  attribute vec3 aS0; attribute vec3 aS1; attribute vec3 aS2; attribute vec3 aS3;
   attribute float aSeed;
-  uniform float uStage; uniform float uTime; uniform float uSize;
+  uniform float uStage; uniform float uTime; uniform float uSize; uniform vec2 uPointer;
   varying float vAlpha;
   vec3 at(float s) {
-    if (s < 1.0) return mix(aChip, aBook, s);
-    if (s < 2.0) return mix(aBook, aNet, s - 1.0);
-    return mix(aNet, aRing, s - 2.0);
+    if (s < 1.0) return mix(aS0, aS1, s);
+    if (s < 2.0) return mix(aS1, aS2, s - 1.0);
+    return mix(aS2, aS3, s - 2.0);
   }
   void main() {
     // each point travels on its own schedule, so the morph flows instead of snapping
@@ -41,7 +35,11 @@ const VERT = /* glsl */ `
     p += normalize(p + 0.001) * sin(t * 3.14159) * 0.35 * aSeed; // bloom outwards mid-morph
     p += 0.015 * vec3(sin(uTime + aSeed * 40.0), cos(uTime * 0.8 + aSeed * 30.0), 0.0);
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    gl_Position = projectionMatrix * mv;
+    vec4 clip = projectionMatrix * mv;
+    // the cloud parts a little around the pointer, then closes again as it moves on
+    vec2 d = clip.xy / clip.w - uPointer;
+    clip.xy += normalize(d + 0.0001) * exp(-dot(d, d) * 60.0) * 0.06 * clip.w;
+    gl_Position = clip;
     gl_PointSize = uSize * (0.6 + aSeed) / -mv.z;
     vAlpha = 0.3 + 0.5 * aSeed;
   }
@@ -58,7 +56,6 @@ const FRAG = /* glsl */ `
 
 export function RoleMorph() {
   const host = useRef<HTMLDivElement>(null);
-  const [label, setLabel] = useState<number | null>(null);
 
   useEffect(() => {
     const el = host.current;
@@ -77,11 +74,12 @@ export function RoleMorph() {
       const small = window.innerWidth < 768;
       const n = small ? 3200 : 7000;
       const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(chip(n), 3));
-      geo.setAttribute('aChip', new THREE.BufferAttribute(chip(n), 3));
-      geo.setAttribute('aBook', new THREE.BufferAttribute(book(n), 3));
-      geo.setAttribute('aNet', new THREE.BufferAttribute(network(n), 3));
-      geo.setAttribute('aRing', new THREE.BufferAttribute(ring(n), 3));
+      const first = book(n);
+      geo.setAttribute('position', new THREE.BufferAttribute(first, 3));
+      geo.setAttribute('aS0', new THREE.BufferAttribute(first, 3));
+      geo.setAttribute('aS1', new THREE.BufferAttribute(network(n), 3));
+      geo.setAttribute('aS2', new THREE.BufferAttribute(chip(n), 3));
+      geo.setAttribute('aS3', new THREE.BufferAttribute(ring(n), 3));
       const seeds = new Float32Array(n).map(() => Math.random());
       geo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 1));
 
@@ -91,6 +89,7 @@ export function RoleMorph() {
         uSize: { value: (small ? 24 : 32) * Math.min(window.devicePixelRatio, 1.75) },
         uColor: { value: new THREE.Color() },
         uOpacity: { value: 0 },
+        uPointer: { value: new THREE.Vector2(9, 9) },
       };
       const mat = new THREE.ShaderMaterial({
         vertexShader: VERT,
@@ -114,18 +113,18 @@ export function RoleMorph() {
       el.appendChild(renderer.domElement);
 
       const paint = () => {
-        const dark =
-          document.documentElement.classList.contains('dark') ||
-          el.parentElement!.classList.contains('is-front');
+        const dark = document.documentElement.classList.contains('dark');
         uniforms.uColor.value.set(dark ? '#a5b4ff' : '#2e3fe1');
       };
       paint();
       const themeObs = new MutationObserver(paint);
       themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
+      let wide = window.innerWidth >= 1024;
       const resize = () => {
         const w = window.innerWidth,
           h = window.innerHeight;
+        wide = w >= 1024;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         // wide screens: the cloud sits in the right-hand margin, clear of the text column
@@ -135,90 +134,33 @@ export function RoleMorph() {
       resize();
       window.addEventListener('resize', resize);
 
-      // Scroll → shape. Each section's arrival scrubs the cloud into the next role.
-      const state = { stage: 0, fade: 1 };
-      const tweens: gsap.core.Tween[] = [];
-      STAGES.forEach((s, i) => {
-        const target = s.at && document.getElementById(s.at);
-        if (!target) return;
-        tweens.push(
-          gsap.fromTo(
-            state,
-            { stage: i - 1 },
-            {
-              stage: i,
-              ease: 'none',
-              immediateRender: false,
-              scrollTrigger: { trigger: target, start: 'top 85%', end: 'top 25%', scrub: 1 },
-            },
-          ),
-        );
-      });
-      // Quieter while long reading sections are on screen, full strength in the hero and the close.
-      // Phones have no side margin, so there the cloud steps out of reading sections entirely.
-      const quiet = (
-        small
-          ? ['about', 'teaching', 'research', 'impact', 'world']
-          : ['about', 'research', 'impact', 'world']
-      )
-        .map((id) => document.getElementById(id))
-        .filter(Boolean)
-        .map((sec) =>
-          ScrollTrigger.create({
-            trigger: sec,
-            start: 'top 40%',
-            end: 'bottom 60%',
-            onToggle: (self) =>
-              gsap.to(state, { fade: self.isActive ? (small ? 0 : 0.3) : 1, duration: 0.6 }),
-          }),
-        );
-      // The closing scene is a dark panel: bring the ring in front of it, in a light tint.
-      const closing = document.getElementById('contact');
-      const front = closing
-        ? ScrollTrigger.create({
-            trigger: closing,
-            start: 'top 60%',
-            end: 'bottom 40%',
-            onToggle: (self) => {
-              el.parentElement!.classList.toggle('is-front', self.isActive);
-              paint();
-            },
-          })
-        : null;
-      quiet.push(...(front ? [front] : []));
       gsap.to(uniforms.uOpacity, { value: 1, duration: 1.6, ease: 'power2.out', delay: 0.2 });
 
-      const pointer = { x: 0, y: 0 };
+      const pointer = { x: 0, y: 0, nx: 9, ny: 9 };
       const onMove = (e: PointerEvent) => {
         pointer.x = e.clientX / window.innerWidth - 0.5;
         pointer.y = e.clientY / window.innerHeight - 0.5;
+        pointer.nx = pointer.x * 2;
+        pointer.ny = -pointer.y * 2;
       };
       window.addEventListener('pointermove', onMove, { passive: true });
 
-      let last = -1;
       const tick = (time: number) => {
         const t = time / 1000;
         uniforms.uTime.value = t;
-        uniforms.uStage.value = state.stage;
+        uniforms.uStage.value = morph.stage;
+        const p = uniforms.uPointer.value;
+        p.x += (pointer.nx - p.x) * 0.12;
+        p.y += (pointer.ny - p.y) * 0.12;
         points.rotation.y = t * 0.08 + pointer.x * 0.5;
         points.rotation.x = pointer.y * 0.3;
-        renderer.domElement.style.opacity = String(state.fade * (small ? 0.45 : 1));
-        renderer.render(scene, camera);
-        const current = Math.round(state.stage);
-        if (current !== last) {
-          last = current;
-          setLabel(current);
-        }
+        renderer.domElement.style.opacity = String(morph.fade * (wide ? 1 : 0.4));
+        if (morph.fade > 0.01) renderer.render(scene, camera); // nothing to draw once the stage has passed
       };
       gsap.ticker.add(tick); // shares GSAP's rAF, which already pauses in hidden tabs
 
       cleanup = () => {
         gsap.ticker.remove(tick);
-        tweens.forEach((tw) => {
-          tw.scrollTrigger?.kill();
-          tw.kill();
-        });
-        quiet.forEach((q) => q.kill());
         window.removeEventListener('resize', resize);
         window.removeEventListener('pointermove', onMove);
         themeObs.disconnect();
@@ -245,14 +187,6 @@ export function RoleMorph() {
         ref={host}
         className="absolute inset-0 [&>canvas]:h-full [&>canvas]:w-full [&>canvas]:transition-opacity [&>canvas]:duration-700"
       />
-      {label !== null && (
-        <p className="role-morph-label">
-          <span className="font-mono text-ink-400">{String(label + 1).padStart(2, '0')} / 04</span>
-          <span key={label} className="role-morph-word">
-            {STAGES[label].label}
-          </span>
-        </p>
-      )}
     </div>
   );
 }

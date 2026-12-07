@@ -255,23 +255,10 @@
   }
 }
 
-/* ── Scroll story (home page, components/story) ─────────────────────────────
-   Default styles are the static layout (phones, reduced motion, no JS). The
-   pinned horizontal journey only applies once JS sets [data-pinned]. */
-html {
-  overflow-x: clip; /* full-bleed scenes span 100vw, which includes the scrollbar */
-}
-.full-bleed {
-  margin-inline: calc(50% - 50vw);
-}
-.chapter {
-  @apply scroll-mt-20 border-t border-ink-100 py-16 dark:border-ink-800 sm:py-24;
-}
-.chapter-title {
-  @apply mt-2 text-balance font-serif text-4xl font-bold tracking-tight text-ink-900 dark:text-ink-50 sm:text-6xl;
-}
-.chapter-lede {
-  @apply mt-4 max-w-prose text-pretty text-base text-ink-600 dark:text-ink-300 sm:text-lg;
+/* ── Story (home stage and the About timeline, components/story) ─────────── */
+html,
+body {
+  overflow-x: clip;
 }
 
 .journey {
@@ -300,51 +287,59 @@ html {
 .role-morph {
   @apply pointer-events-none fixed inset-0 -z-[5];
 }
-.role-morph.is-front {
-  z-index: 20;
-}
-.role-morph-label {
-  @apply fixed bottom-6 right-8 hidden items-baseline gap-3 rounded-full border border-ink-200/70 bg-white/85 px-4 py-1.5 text-sm font-semibold text-ink-800 backdrop-blur dark:border-ink-800 dark:bg-ink-900/85 dark:text-ink-100 lg:flex;
-}
-.role-morph-word {
-  @apply font-serif text-lg;
-  animation: role-word 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes role-word {
-  from {
-    opacity: 0;
-    transform: translateY(60%);
-    filter: blur(4px);
-  }
-}
 
-.closing {
-  @apply -mb-10 mt-8 bg-ink-950 py-28 text-white sm:-mb-16 sm:py-40;
-  background-image:
-    radial-gradient(ellipse 60% 70% at 20% 0%, rgb(66 89 245 / 0.3), transparent 60%);
+/* Home stage (components/story/stage.tsx). The base is the stacked layout that
+   phones, reduced motion and no-JS get; .is-pinned is set by JS at ≥1024px. */
+.stage {
+  @apply -mt-10 sm:-mt-16;
 }
-
-/* "Scroll" cue under the hero: a dot travelling down a short track. */
-.scroll-cue {
-  @apply relative mx-auto block h-10 w-px overflow-hidden bg-ink-200 dark:bg-ink-800;
+.stage-frame {
+  @apply flex flex-col pb-16 pt-12;
 }
-.scroll-cue::after {
+.stage-scenes {
+  @apply mt-14 flex flex-col gap-24;
+}
+.stage-title {
+  @apply text-balance font-serif text-5xl font-bold leading-[1.02] tracking-tight text-ink-900 dark:text-ink-50 sm:text-7xl;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.stage-switch {
+  @apply mt-16 text-sm text-ink-500 dark:text-ink-400;
+}
+.stage-switch ol {
+  @apply flex flex-wrap gap-x-6 gap-y-2;
+}
+.stage-switch a {
+  @apply relative inline-block py-2 text-ink-500 no-underline transition-colors hover:text-ink-900 dark:text-ink-400 dark:hover:text-ink-50;
+}
+.stage-switch a::after {
   content: '';
-  @apply absolute inset-x-0 top-0 h-3 bg-brand-600 dark:bg-brand-400;
-  animation: scroll-cue 2s cubic-bezier(0.65, 0, 0.35, 1) 1.4s 3 both; /* stops after 3 runs (WCAG 2.2.2) */
+  @apply absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-brand-600 transition-transform duration-500 dark:bg-brand-400;
 }
-@keyframes scroll-cue {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(340%);
-  }
+.stage-switch a[aria-current] {
+  @apply font-medium text-ink-900 dark:text-ink-50;
 }
-@media (prefers-reduced-motion: reduce) {
-  .scroll-cue::after {
-    animation: none;
-  }
+.stage-switch a[aria-current]::after {
+  @apply scale-x-100;
+}
+.stage.is-pinned .stage-frame {
+  @apply h-[100svh] justify-center pb-10 pt-24;
+}
+.stage.is-pinned .stage-scenes {
+  @apply mt-10 grid gap-0;
+}
+.stage.is-pinned .stage-scene {
+  grid-area: 1 / 1;
+}
+.stage.is-pinned .stage-scene:not([data-active]) {
+  pointer-events: none;
+}
+.stage.is-pinned .stage-switch {
+  @apply mt-12;
+}
+[data-fact] {
+  cursor: default;
 }
 
 /* Print stylesheet ─ optimised for the /cv page and publication detail pages.

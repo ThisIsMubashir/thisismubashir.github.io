@@ -4,12 +4,51 @@ import { ScrollReveal } from '@/components/scroll-reveal';
 import { buildMetadata } from '@/lib/seo';
 import { experienceLabel } from '@/lib/utils';
 import { SKILLS as arsenal } from '@/lib/content';
+import { JourneyTrack, type Era } from '@/components/story/journey-track';
 
 export const metadata = buildMetadata({
   title: 'About',
   description: `Computer engineer and academic with ${experienceLabel()} of teaching, research and leadership in Australia and internationally; Lecturer at Strathclyde Bahrain.`,
   path: '/about',
 });
+
+const L = {
+  bahria: { src: '/logos/journey/bahria.jpeg', name: 'Bahria University' },
+  uet: { src: '/logos/journey/uet.jpeg', name: 'UET Taxila' },
+  unsw: { src: '/logos/journey/unsw.jpeg', name: 'UNSW Sydney' },
+  sistc: { src: '/logos/SISTC.png', name: 'SISTC' },
+  cqu: { src: '/logos/CQU.png', name: 'CQUniversity' },
+  usc: { src: '/logos/journey/usc.jpeg', name: 'University of the Sunshine Coast' },
+  fed: { src: '/logos/journey/feduni.jpeg', name: 'Federation University' },
+  vit: { src: '/logos/journey/vit.jpeg', name: 'Victorian Institute of Technology' },
+  koi: { src: '/logos/journey/koi.jpeg', name: "King's Own Institute" },
+  strath: { src: '/logos/journey/strath.jpeg', name: 'University of Strathclyde Bahrain' },
+};
+
+// Bahria sits under "Studied" (confirmed by Mubashir, 2026-12-06).
+const ERAS: Era[] = [
+  {
+    label: 'Studied',
+    title: 'Computer engineering, all the way to a PhD',
+    detail:
+      'An MS at UET Taxila, then a PhD at UNSW Sydney on runtime hardware-Trojan detection for Network-on-Chip multiprocessors.',
+    stops: [L.bahria, L.uet, L.unsw],
+  },
+  {
+    label: 'Taught',
+    title: 'Teaching across Australia',
+    detail:
+      'From casual tutor at UNSW to Senior Lecturer and Head of Program (Postgraduate IT) at King’s Own Institute, leading curriculum, accreditation and capstones.',
+    stops: [L.sistc, L.cqu, L.usc, L.fed, L.vit, L.koi],
+  },
+  {
+    label: 'Today',
+    title: 'Lecturer at Strathclyde, Bahrain campus',
+    detail:
+      'Teaching computer and information sciences, supervising capstones and building research.',
+    stops: [L.strath],
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -52,6 +91,16 @@ export default function AboutPage() {
           <a href="/cpd/">professional development &amp; service</a> page.
         </p>
       </article>
+
+      <section id="path" aria-labelledby="path-heading" className="mt-16 scroll-mt-24">
+        <h2 id="path-heading" className="section-title">
+          The path
+        </h2>
+        <p className="mt-2 max-w-2xl text-ink-500 dark:text-ink-300">
+          From engineering student to programme leader, across Pakistan, Australia and Bahrain.
+        </p>
+        <JourneyTrack eras={ERAS} />
+      </section>
 
       <section id="technical-arsenal" className="mt-16 scroll-mt-24">
         <h2 className="section-title">Technical arsenal</h2>
