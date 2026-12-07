@@ -289,7 +289,7 @@ body {
   @apply pointer-events-none fixed inset-0 -z-[5] flex items-center justify-center text-ink-800 dark:text-ink-200;
 }
 .line-object svg {
-  width: min(72vw, 380px);
+  width: min(84vw, 440px);
   overflow: visible;
   translate: 0 -20vh;
   filter: opacity(0.35);
@@ -300,35 +300,23 @@ body {
     padding-right: max(2rem, calc(50vw - 40rem));
   }
   .line-object svg {
-    width: min(40vw, 560px);
+    width: min(48vw, 680px);
     translate: none;
     filter: none;
   }
 }
-.line-figure {
-  @apply relative hidden shrink-0 text-ink-800 dark:text-ink-200 sm:block;
-  width: clamp(11rem, 26vw, 19rem);
-  margin-block: -1.5rem -0.5rem;
-}
-.line-figure svg {
-  width: 100%;
-  overflow: visible;
-}
-.line-object path,
-.line-figure path {
+.line-object path {
   @apply fill-white dark:fill-ink-950;
   stroke: currentColor;
   stroke-width: 1.25;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
-.line-object path.lit,
-.line-figure path.lit {
+.line-object path.lit {
   @apply stroke-brand-600 dark:stroke-brand-300;
   stroke-width: 1.75;
 }
-.line-object path.guide,
-.line-figure path.guide {
+.line-object path.guide {
   fill: none;
   stroke-dasharray: 3 5;
   opacity: 0.5;

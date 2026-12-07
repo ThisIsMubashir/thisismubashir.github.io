@@ -121,7 +121,6 @@ export default async function CvPage() {
   return (
     <>
       <SectionHeading
-        figure="pages"
         title="Curriculum vitae"
         description={
           <>
@@ -129,9 +128,9 @@ export default async function CvPage() {
             and institutions; feel free to{' '}
             <Link
               href="/contact/"
-              className="font-medium text-brand-700 hover:underline dark:text-brand-300"
+              className="whitespace-nowrap font-medium text-brand-700 hover:underline dark:text-brand-300"
             >
-              get in touch &rarr;
+              get in touch&nbsp;&rarr;
             </Link>
           </>
         }

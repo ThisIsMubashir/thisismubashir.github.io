@@ -50,7 +50,7 @@ const standing = (x: number, y: number, z0: number): Plate[] => [
 ];
 
 export const FIGURES = {
-  /** Teaching: an open book, one page turning. */
+  /** Educator: an open book, one page turning. */
   book: {
     plates: fill([
       hinge(0.03, -1, 1.5, 2.1, 0.05, 9),
@@ -61,7 +61,7 @@ export const FIGURES = {
     ]),
     lit: 4,
   },
-  /** Research: a four-core multiprocessor; the network-on-chip router in the middle is lit. */
+  /** Researcher: a four-core multiprocessor; the network-on-chip router in the middle is lit. */
   cpu: {
     plates: fill([
       box(0, 0, 0.04, 2.8, 2.8, 0.08),
@@ -77,7 +77,7 @@ export const FIGURES = {
     ]),
     lit: 9,
   },
-  /** Projects: a person at a desk, back to us, the screen lit. */
+  /** Engineer: a person at a desk, back to us, the screen lit. */
   desk: {
     plates: [
       box(0, 0, 0.02, 3, 2.6, 0.03),
@@ -93,7 +93,7 @@ export const FIGURES = {
     ],
     lit: 3,
   },
-  /** Contact: two people talking, a message between them lit. */
+  /** Let's talk: two people talking, a message between them lit. */
   chat: {
     plates: fill([
       box(0, 0, 0.02, 3, 2.4, 0.03),
@@ -104,57 +104,8 @@ export const FIGURES = {
     ]),
     lit: 7,
   },
-  /** About: three steps (Pakistan, Australia, Bahrain) and a person on the top one. */
-  steps: {
-    plates: fill([
-      box(-0.8, 0.2, 0.15, 0.75, 1.1, 0.3),
-      box(0, 0.2, 0.3, 0.75, 1.1, 0.6),
-      box(0.8, 0.2, 0.45, 0.75, 1.1, 0.9),
-      ...standing(0.8, 0.2, 0.9),
-    ]),
-    lit: 2,
-  },
-  /** CPD: a talk: a lectern, the speaker, the slide behind lit. */
-  podium: {
-    plates: fill([
-      box(0, 0, 0.06, 2.6, 1.9, 0.12),
-      box(-0.35, -0.75, 1.35, 1.4, 0.05, 0.9),
-      ...standing(0.55, -0.15, 0.12),
-      box(0.55, 0.35, 0.56, 0.42, 0.34, 0.88),
-    ]),
-    lit: 1,
-  },
-  /** CV: a stack of pages, the top one lit, a pen beside it. */
-  pages: {
-    plates: fill([
-      box(0, 0, 0.02, 1.5, 2.0, 0.02),
-      box(0.1, -0.08, 0.07, 1.5, 2.0, 0.02),
-      box(0.2, -0.16, 0.12, 1.5, 2.0, 0.02),
-      box(0.3, -0.24, 0.17, 1.5, 2.0, 0.02),
-      box(1.25, 0.2, 0.06, 0.1, 1.3, 0.1),
-    ]),
-    lit: 3,
-  },
-  /** News: cards leaning in a tray, one standing up. */
-  cards: {
-    plates: fill([
-      box(0, 0, 0.04, 2.4, 1.4, 0.08),
-      [-0.8, 0, 0.6, 0.04, 1.1, 0.95, 0, 14],
-      [-0.4, 0, 0.6, 0.04, 1.1, 0.95, 0, 14],
-      [0.05, 0, 0.75, 0.04, 1.1, 0.95, 0, 0],
-      [0.5, 0, 0.6, 0.04, 1.1, 0.95, 0, -14],
-      [0.9, 0, 0.6, 0.04, 1.1, 0.95, 0, -14],
-    ]),
-    lit: 3,
-  },
 } satisfies Record<string, Figure>;
 export type FigureName = keyof typeof FIGURES;
-
-/** The same figure lying flat on the ground: where a page's figure builds up from. */
-export const flat = (f: Figure): Figure => ({
-  lit: f.lit,
-  plates: f.plates.map((p) => [p[0], p[1], 0.01, p[3], p[4], 0.01, 0, 0] as Plate),
-});
 
 const ease = (t: number) => t * t * (3 - 2 * t);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;

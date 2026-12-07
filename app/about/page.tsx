@@ -54,7 +54,6 @@ export default function AboutPage() {
   return (
     <>
       <SectionHeading
-        figure="steps"
         title="A computer engineer who fell in love with teaching."
         description="Researcher, academic leader, educator."
       />

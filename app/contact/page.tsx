@@ -16,7 +16,6 @@ export default function ContactPage() {
   return (
     <>
       <SectionHeading
-        figure="chat"
         title="Get in touch"
         description="I read everything. Reply times vary — fastest by email."
       />

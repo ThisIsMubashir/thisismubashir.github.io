@@ -16,7 +16,6 @@ export default async function NewsPage() {
   return (
     <>
       <SectionHeading
-        figure="cards"
         title="News & insights"
         description={
           <>
@@ -26,9 +25,9 @@ export default async function NewsPage() {
               href={siteConfig.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-brand-700 hover:underline dark:text-brand-300"
+              className="whitespace-nowrap font-medium text-brand-700 hover:underline dark:text-brand-300"
             >
-              LinkedIn &rarr;
+              LinkedIn&nbsp;&rarr;
             </a>
           </>
         }
