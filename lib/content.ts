@@ -317,6 +317,8 @@ export interface NewsItem {
   kind: 'Insight' | 'Event' | 'Teaching' | 'Industry' | 'Outreach';
   title: string;
   summary: string;
+  /** Original post, e.g. on LinkedIn */
+  link?: string;
   tags?: string[];
 }
 

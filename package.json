@@ -16,6 +16,7 @@
     "format": "prettier --write \"**/*.{ts,tsx,md,mdx,json,css}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,md,mdx,json,css}\"",
     "metrics": "node scripts/fetch-metrics.mjs",
+    "news": "node scripts/fetch-news.mjs",
     "data": "node scripts/publish-data.mjs && prettier --write data/projects.json data/cpd.json data/courses.json"
   },
   "dependencies": {
