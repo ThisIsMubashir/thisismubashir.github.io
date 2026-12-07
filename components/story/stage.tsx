@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { MOTION_OK, ScrollTrigger, gsap, useGSAP } from '@/components/motion/gsap';
-import { morph } from './role-morph';
+import { morph } from './morph';
 
 export interface Scene {
   id: string;
@@ -25,7 +25,7 @@ const noise = (text: string) =>
 
 /**
  * Below the code rain: one stage that stays in place while scrolling turns it
- * through four scenes, and the particle cloud (role-morph.tsx) changes shape with it.
+ * through four scenes, and the line object (line-object.tsx) changes shape with it.
  *
  * - ≥1024px with motion: the stage pins and scroll scrubs scene to scene, snapping
  *   to each. Tabbing into a scene, or picking it in the switcher, scrolls to it.
@@ -76,14 +76,13 @@ export function Stage({ scenes }: { scenes: Scene[] }) {
           gsap.delayedCall(0.5, () => active === i && ciphers(sceneEls[i]).forEach(decode));
       };
 
-      // The cloud belongs to the stage: it fades in as the stage arrives and away after it.
+      // The object belongs to the stage: it fades in as the stage arrives and away after it.
       const after = document.getElementById('explore'); // outside the scope, so not a selector string
-      const showCloud = (start: string) =>
+      const showCloud = (start: string, end?: () => number) =>
         ScrollTrigger.create({
           trigger: el,
           start,
-          endTrigger: after,
-          end: start,
+          ...(end ? { end } : { endTrigger: after, end: start }),
           onToggle: (self) => gsap.to(morph, { fade: self.isActive ? 1 : 0, duration: 0.6 }),
         });
 
@@ -164,7 +163,9 @@ export function Stage({ scenes }: { scenes: Scene[] }) {
             window.scrollTo({ top: at(i), behavior: 'smooth' });
           };
         });
-        const fade = showCloud('top 70%');
+        // Pinned, the end is read off the pin itself: #explore would be measured before
+        // the pin's spacing exists and the object would vanish after the first scene.
+        const fade = showCloud('top 70%', () => st.end + window.innerHeight * 0.3);
         return () => {
           off.forEach((f) => f());
           links.forEach((a) => (a.onclick = null));

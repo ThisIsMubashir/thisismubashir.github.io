@@ -5,7 +5,7 @@ import { experienceLabel, siteConfig } from '@/lib/utils';
 import { buttonClass } from '@/components/ui/button';
 import { getCourses, getCpdEntries, getProjects, getPublicationStats } from '@/lib/content';
 import { CvActions } from '@/components/cv-actions';
-import { RoleMorph } from '@/components/story/role-morph';
+import { LineObject } from '@/components/story/line-object';
 import { CodeRain } from '@/components/story/code-rain';
 import { Stage, type Scene } from '@/components/story/stage';
 
@@ -115,7 +115,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <RoleMorph />
+      <LineObject />
 
       <CodeRain
         words={[
