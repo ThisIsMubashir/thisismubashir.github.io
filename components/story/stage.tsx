@@ -148,7 +148,7 @@ export function Stage({ scenes }: { scenes: Scene[] }) {
   );
 
   return (
-    <section ref={root} aria-label="Four roles" className="stage">
+    <section ref={root} id="roles" aria-label="Four roles" className="stage">
       <div className="stage-frame">
         <div className="stage-scenes">
           {scenes.map((s) => (

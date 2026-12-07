@@ -94,9 +94,9 @@ export default async function HomePage() {
             href="/cv/"
             className={buttonClass({ variant: 'secondary', size: 'lg', className: 'rounded-full' })}
           >
-            Short CV
+            CV
           </Link>
-          <CvActions download={false} />
+          <CvActions />
         </>
       ),
     },
@@ -109,7 +109,7 @@ export default async function HomePage() {
     ['/projects/', 'Projects', 'Research prototypes, teaching tools and apps.'],
     ['/cpd/', 'Professional development', 'Talks, outreach, peer review and certifications.'],
     ['/news/', 'News', 'Events, talks and short notes on teaching and AI.'],
-    ['/cv/', 'CV', 'The one-page CV, ready to save as a PDF.'],
+    ['/cv/', 'CV', 'The one-page CV.'],
     ['/contact/', 'Contact', 'Email and profiles, and what I am available for.'],
   ] as const;
 
@@ -129,20 +129,20 @@ export default async function HomePage() {
       >
         <p
           style={delay(0)}
-          className="hero-fade text-sm font-medium text-brand-700 dark:text-brand-300"
+          className="hero-fade text-[clamp(0.875rem,0.3vw+0.8rem,1.125rem)] font-medium text-brand-700 dark:text-brand-300"
         >
           Lecturer at the University of Strathclyde, Bahrain
         </p>
         <h1
           id="home-title"
           style={delay(80)}
-          className="hero-fade mt-3 text-balance font-serif text-5xl font-bold leading-[1.02] tracking-tight text-ink-900 dark:text-ink-50 sm:text-7xl"
+          className="hero-fade mt-3 text-balance font-serif text-[clamp(3rem,4.6vw+1rem,6.25rem)] font-bold leading-[1.02] tracking-tight text-ink-900 dark:text-ink-50"
         >
           Dr. Mubashir Hussain
         </h1>
         <p
           style={delay(220)}
-          className="hero-fade mt-6 max-w-lg text-pretty text-base text-ink-600 dark:text-ink-300 sm:text-lg"
+          className="hero-fade mt-6 max-w-[clamp(32rem,42vw,44rem)] text-pretty text-[clamp(1rem,0.55vw+0.85rem,1.375rem)] text-ink-600 dark:text-ink-300"
         >
           Educator, researcher and engineer, working where security, artificial intelligence and
           education meet.

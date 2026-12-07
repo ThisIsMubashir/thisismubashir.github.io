@@ -322,7 +322,8 @@ body {
   opacity: 0.5;
 }
 
-/* Code rain (components/story/code-rain.tsx): the home page's first screen. */
+/* Code rain (components/background-rain.tsx): faint 0s and 1s behind every page, quiet
+   behind the centre column where the text is, a little stronger at the edges. */
 :root {
   --rain: 46 63 225; /* brand-600 as "r g b", read by components/story/rain.ts */
 }
@@ -330,84 +331,47 @@ body {
   --rain: 165 180 255;
 }
 .rain {
-  @apply relative -mt-10 flex min-h-[calc(100svh-4.5rem)] items-center sm:-mt-16;
+  @apply relative -mt-10 flex min-h-[calc(100svh-4.5rem)] items-center justify-center text-center sm:-mt-16;
 }
-.rain-canvas {
-  @apply pointer-events-none absolute inset-y-0;
-  left: calc(50% - 50vw);
-  width: 100vw;
-  height: 100%;
-  /* quiet behind the text, full strength where the words fall */
-  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.18) 0%, rgb(0 0 0 / 0.3) 40%, #000 70%);
-  transition: opacity 400ms ease;
-}
-.rain-band {
-  @apply pointer-events-none absolute -z-10;
-  top: -7rem;
-  height: calc(100% + 7rem);
-  min-height: 18rem;
-  left: calc(50% - 50vw);
-  width: 100vw;
-  opacity: 0.55;
-  mask-image: linear-gradient(to bottom, #000 25%, transparent 90%);
-}
-.rain-words {
-  @apply pointer-events-none absolute inset-0 hidden overflow-hidden md:block;
-}
-.rain-word {
-  @apply pointer-events-auto absolute top-0 px-2 py-3 font-mono text-lg font-semibold text-brand-700 no-underline dark:text-brand-300;
-  left: var(--x);
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  letter-spacing: 0.08em;
-  transform: translateY(-110%);
-  transition:
-    color 200ms ease,
-    text-shadow 200ms ease,
-    opacity 400ms ease;
-}
-.dark .rain-word {
-  text-shadow: 0 0 12px rgb(165 180 255 / 0.55);
-}
-.rain-word:hover,
-.rain-word[data-chosen] {
-  @apply text-brand-600 dark:text-white;
-  text-shadow: 0 0 18px rgb(var(--rain) / 0.6);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .rain-word {
-    animation: rain-fall var(--dur) linear var(--del) infinite;
-  }
-  .rain-word:hover,
-  .rain[data-paused] .rain-word,
-  .rain-word[data-chosen] {
-    animation-play-state: paused;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rain-word {
-    transform: translateY(calc(8svh + var(--i) * 7svh));
-  }
-}
-@keyframes rain-fall {
-  from {
-    transform: translateY(-45svh);
-  }
-  to {
-    transform: translateY(140svh);
-  }
-}
-.rain[data-leaving] .rain-canvas,
-.rain[data-leaving] .rain-word:not([data-chosen]),
-.rain[data-leaving] .rain-copy {
-  opacity: 0;
+.bg-rain {
+  @apply pointer-events-none fixed inset-0 -z-10 h-full w-full;
+  opacity: 0.45;
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    rgb(0 0 0 / 0.35) 22%,
+    rgb(0 0 0 / 0.15) 50%,
+    rgb(0 0 0 / 0.35) 78%,
+    #000 100%
+  );
 }
 .rain-copy {
-  @apply relative max-w-xl;
-  transition: opacity 400ms ease;
+  @apply relative mx-auto flex max-w-[min(100%,58rem)] flex-col items-center;
+}
+.scroll-cue {
+  @apply absolute bottom-6 left-1/2 grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full border border-ink-200 bg-white/80 text-ink-600 backdrop-blur transition-colors hover:border-brand-500 hover:text-brand-700 dark:border-ink-700 dark:bg-ink-900/70 dark:text-ink-300 dark:hover:text-brand-300;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue svg {
+    animation: scroll-nudge 1.8s ease-in-out infinite;
+  }
+}
+@keyframes scroll-nudge {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
 }
 .rain-pause {
-  @apply absolute bottom-6 right-0 grid h-9 w-9 place-items-center rounded-full border border-ink-200 bg-white/80 text-ink-600 backdrop-blur hover:text-ink-900 dark:border-ink-700 dark:bg-ink-900/80 dark:text-ink-300 dark:hover:text-ink-50;
+  @apply fixed bottom-4 left-4 z-40 grid h-9 w-9 place-items-center rounded-full border border-ink-200 bg-white/80 text-ink-600 backdrop-blur hover:text-ink-900 dark:border-ink-700 dark:bg-ink-900/80 dark:text-ink-300 dark:hover:text-ink-50;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rain-pause {
+    display: none;
+  }
 }
 
 /* Home stage (components/story/stage.tsx). The base is the stacked layout that
