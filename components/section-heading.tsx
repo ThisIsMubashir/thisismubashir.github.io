@@ -1,16 +1,14 @@
 import type { ReactNode } from 'react';
-import { RainBand } from '@/components/story/rain-band';
 
 interface Props {
   title: string;
   description?: ReactNode;
 }
 
-/** Every inner page's header: the home page's code rain behind it */
+/** Every inner page's header. */
 export function SectionHeading({ title, description }: Props) {
   return (
     <header className="relative isolate mb-10">
-      <RainBand />
       <h1 className="font-serif text-2xl font-bold tracking-tight text-ink-900 dark:text-ink-50 sm:text-4xl lg:text-5xl">
         {title}
       </h1>

@@ -4,8 +4,7 @@ const CELL = 18; // px between columns and between characters
 const FPS = 30;
 
 /**
- * Falling 0s and 1s on a 2D canvas, shared by the home hero (code-rain.tsx) and the
- * page headers (rain-band.tsx). The colour comes from the `--rain` CSS variable
+ * Falling 0s and 1s on a 2D canvas, drawn behind every page (background-rain.tsx). The colour comes from the `--rain` CSS variable
  * ("r g b"). Draws at 30 fps, sleeps when `el` is off screen, the tab is hidden or
  * `isPaused()` is true; reduced motion gets one still frame. Returns a cleanup.
  */
