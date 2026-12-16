@@ -77,42 +77,50 @@ export function CiteButton({
         {action && <div className="ml-auto">{action}</div>}
       </div>
 
-      {open && (
-        <div className="mt-4 rounded-xl border border-ink-100 bg-ink-50/60 p-4 dark:border-ink-800 dark:bg-ink-950/40">
-          <div className="flex items-center justify-between gap-3">
-            <div role="tablist" aria-label="Citation style" className="flex gap-1">
-              {STYLES.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  role="tab"
-                  aria-selected={style === s}
-                  onClick={() => setStyle(s)}
-                  className={cn(
-                    'rounded-full px-3 py-1 text-xs font-medium transition-colors',
-                    style === s
-                      ? 'bg-brand-600 text-white'
-                      : 'text-ink-600 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-ink-800',
-                  )}
-                >
-                  {s}
-                </button>
-              ))}
+      <div className="reveal-rows" data-open={open || undefined} inert={!open}>
+        <div>
+          <div className="mt-4 rounded-xl border border-ink-100 bg-ink-50/60 p-4 dark:border-ink-800 dark:bg-ink-950/40">
+            <div className="flex items-center justify-between gap-3">
+              <div role="tablist" aria-label="Citation style" className="flex gap-1">
+                {STYLES.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    role="tab"
+                    aria-selected={style === s}
+                    onClick={() => setStyle(s)}
+                    className={cn(
+                      'rounded-full px-3 py-1 text-xs font-medium transition-colors',
+                      style === s
+                        ? 'bg-brand-600 text-white'
+                        : 'text-ink-600 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-ink-800',
+                    )}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={copy}
+                className="inline-flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-300"
+              >
+                <span className="icon-swap" aria-hidden>
+                  <Copy className="h-3.5 w-3.5" data-hidden={copied || undefined} />
+                  <Check className="h-3.5 w-3.5" data-hidden={!copied || undefined} />
+                </span>
+                {copied ? 'Copied' : 'Copy'}
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={copy}
-              className="inline-flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-300"
+            <pre
+              key={style}
+              className="swap-in mt-3 whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-ink-800 dark:text-ink-100"
             >
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? 'Copied' : 'Copy'}
-            </button>
+              {text}
+            </pre>
           </div>
-          <pre className="mt-3 whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-ink-800 dark:text-ink-100">
-            {text}
-          </pre>
         </div>
-      )}
+      </div>
     </div>
   );
 }

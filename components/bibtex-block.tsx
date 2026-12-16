@@ -41,18 +41,23 @@ export function BibTexBlock({ bibtex }: Props) {
           BibTeX
         </button>
         <Button variant="ghost" size="sm" onClick={copy}>
-          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+          <span className="icon-swap" aria-hidden>
+            <Copy className="h-3.5 w-3.5" data-hidden={copied || undefined} />
+            <Check className="h-3.5 w-3.5" data-hidden={!copied || undefined} />
+          </span>
           {copied ? 'Copied' : 'Copy'}
         </Button>
       </div>
-      {open && (
-        <pre
-          id="bibtex-content"
-          className="overflow-x-auto p-3 text-xs font-mono leading-relaxed"
-        >
-          <code>{bibtex}</code>
-        </pre>
-      )}
+      <div className="reveal-rows" data-open={open || undefined} inert={!open}>
+        <div>
+          <pre
+            id="bibtex-content"
+            className="overflow-x-auto p-3 font-mono text-xs leading-relaxed"
+          >
+            <code>{bibtex}</code>
+          </pre>
+        </div>
+      </div>
     </div>
   );
 }

@@ -81,7 +81,7 @@ export function Stage({ scenes }: { scenes: Scene[] }) {
         tl.addLabel('s0', 0);
         for (let i = 1; i <= last; i++) {
           const t = i - 1 + 0.25; // a short hold either side of each change, so a scene can be read
-          tl.to(sceneEls[i - 1], { opacity: 0, y: -24, ease: 'power1.in' }, t)
+          tl.to(sceneEls[i - 1], { opacity: 0, y: -24, ease: 'power1.out' }, t)
             .fromTo(
               sceneEls[i],
               { opacity: 0, y: 24 },

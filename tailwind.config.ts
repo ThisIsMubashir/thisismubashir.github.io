@@ -105,7 +105,7 @@ const config: Config = {
       },
       transitionTimingFunction: {
         // Soft-out for UI; ease-in-out for movement.
-        DEFAULT: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        DEFAULT: 'var(--ease-out)',
       },
       keyframes: {
         marquee: {
