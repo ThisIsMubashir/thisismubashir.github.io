@@ -265,7 +265,7 @@ export default async function CvPage() {
                     items={rows.map((r) => (
                       <li key={r.slug} className={item}>
                         {r.title.replace(/^(Seminar|Workshop|Training|Industry talk): /, '')}{' '}
-                        <span className={muted}>· {r.year}</span>
+                        <span className={muted}>({r.year})</span>
                       </li>
                     ))}
                   />

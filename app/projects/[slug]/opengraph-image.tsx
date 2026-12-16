@@ -17,7 +17,7 @@ export default async function ProjectOgImage({ params }: { params: Promise<{ slu
   const project = await getProject(slug);
   const title = project?.title ?? 'Project';
   const summary = project?.summary ?? '';
-  const tags = project?.tags?.slice(0, 4).join(' · ') ?? '';
+  const tags = project?.tags?.slice(0, 4).join(', ') ?? '';
 
   return new ImageResponse(
     (
@@ -51,7 +51,7 @@ export default async function ProjectOgImage({ params }: { params: Promise<{ slu
           >
             MH
           </div>
-          <div style={{ fontSize: 18, color: '#94a4ff', textTransform: 'uppercase', letterSpacing: 4 }}>
+          <div style={{ fontSize: 18, color: '#94a4ff' }}>
             Project
           </div>
         </div>

@@ -9,7 +9,7 @@
     "dev": "next dev",
     "build": "next build --webpack && node scripts/og-images.mjs",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/check-design.mjs",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check-projects.mjs",
     "check:design": "node scripts/check-design.mjs",

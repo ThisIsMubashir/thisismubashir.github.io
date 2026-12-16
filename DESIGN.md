@@ -2,7 +2,7 @@
 
 Rules Mubashir has set for this site, each with its reason. Follow them on every page and component.
 A reason marked _inferred_ was not stated by Mubashir; treat it as a best guess.
-Machine-checkable rules are enforced by `pnpm check:design` (scripts/check-design.mjs).
+Machine-checkable rules are enforced by `pnpm check:design` (scripts/check-design.mjs), which also runs in `pnpm lint` and CI.
 
 ## Surfaces
 

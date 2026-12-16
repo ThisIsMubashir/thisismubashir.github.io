@@ -56,7 +56,7 @@ export function Example({ label, source, children }: ExampleProps) {
   return (
     <div className="mb-8 last:mb-0">
       {label && (
-        <p className="mb-2 text-xs font-mono uppercase tracking-wider text-ink-500 dark:text-ink-300">
+        <p className="mb-2 text-xs font-mono text-ink-500 dark:text-ink-300">
           {label}
         </p>
       )}

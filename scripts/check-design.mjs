@@ -8,6 +8,7 @@ const RULES = [
     name: 'tracked caps (uppercase + tracking)',
     re: /\buppercase\b[^"'`]*\btracking-wide|\btracking-wide\w*\b[^"'`]*\buppercase\b/,
   },
+  { name: 'tracked caps (inline style)', re: /textTransform:\s*'uppercase'/ },
   {
     name: 'purple/pink family colour',
     re: /\b(purple|violet|fuchsia|pink|lavender)\b|(purple|violet|fuchsia|pink)-\d/i,

@@ -62,9 +62,8 @@ function Highlights({ rows }: { rows: CpdEntry[] }) {
     <ScrollReveal as="ul" className="grid gap-4 sm:grid-cols-2">
       {rows.map((o) => (
         <Card as="li" key={o.slug} variant="elevated" className="p-5">
-          <div className="flex items-center gap-2 text-xs">
-            <span className="font-medium text-ink-500 dark:text-ink-400">{o.year}</span>
-            <span className="text-ink-400">·</span>
+          <div className="flex items-center gap-1 text-xs">
+            <span className="font-medium text-ink-500 dark:text-ink-400">{o.year},</span>
             <span className="text-ink-500 dark:text-ink-400">{o.provider}</span>
           </div>
           <p className="mt-2 font-medium text-ink-900 dark:text-ink-50">{o.title}</p>
@@ -91,7 +90,7 @@ function Reviews({ rows }: { rows: CpdEntry[] }) {
   );
 }
 
-const MICRO = 'Microskill · ';
+const MICRO = 'Microskill: ';
 
 function Certificates({ rows }: { rows: CpdEntry[] }) {
   return (
