@@ -28,7 +28,7 @@ export function ProjectsList({ projects }: Props) {
 
   return (
     <>
-      <div className="surface mb-6 space-y-3 p-4">
+      <div className="mb-6 space-y-3 surface p-4">
         <FilterChips label="Tag" options={tags} selected={tag} onChange={setTag} />
         <div className="flex items-center justify-between">
           <p className="text-xs text-ink-500 dark:text-ink-300">

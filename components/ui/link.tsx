@@ -20,14 +20,10 @@ const variants: Record<LinkVariant, string> = {
     'inline-flex items-center gap-2 rounded-md border border-ink-200 px-4 py-2 text-sm font-medium no-underline transition-colors hover:bg-ink-50 dark:border-ink-700 dark:hover:bg-ink-800',
 };
 
-export function Link({
-  variant = 'inline',
-  external,
-  className,
-  children,
-  ...props
-}: AppLinkProps) {
-  const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' as const } : {};
+export function Link({ variant = 'inline', external, className, children, ...props }: AppLinkProps) {
+  const externalProps = external
+    ? { target: '_blank', rel: 'noopener noreferrer' as const }
+    : {};
 
   return (
     <NextLink className={cn(variants[variant], className)} {...externalProps} {...props}>
