@@ -11,6 +11,8 @@ import typography from '@tailwindcss/typography';
  * Source of truth: DESIGN_SYSTEM.md.
  */
 const config: Config = {
+  // Hover styles only on devices that really hover, so taps don't leave them stuck on.
+  future: { hoverOnlyWhenSupported: true },
   darkMode: 'class',
   content: ['./app/**/*.{ts,tsx,mdx}', './components/**/*.{ts,tsx}', './content/**/*.{md,mdx}'],
   theme: {

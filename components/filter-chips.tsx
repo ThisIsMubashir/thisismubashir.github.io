@@ -76,8 +76,7 @@ export function ClearFilters({ visible, onClear }: ClearProps) {
   );
 }
 
-const chipBase =
-  'inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition-colors';
+const chipBase = 'inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium press';
 const chipIdle =
   'border-ink-200 bg-white text-ink-700 hover:bg-ink-50 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:hover:bg-ink-800';
 const chipActive =

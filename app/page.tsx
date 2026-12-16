@@ -133,20 +133,28 @@ export default async function HomePage() {
         ]}
       >
         <p
-          style={delay(0)}
-          className="hero-fade text-[clamp(0.875rem,0.3vw+0.8rem,1.125rem)] font-medium text-brand-700 dark:text-brand-300"
+          style={delay(120)}
+          className="hero-appear text-[clamp(0.875rem,0.3vw+0.8rem,1.125rem)] font-medium text-brand-700 dark:text-brand-300"
         >
           Lecturer at the University of Strathclyde, Bahrain
         </p>
         <h1
           id="home-title"
-          style={delay(80)}
-          className="hero-fade mt-3 text-balance font-serif text-[clamp(3rem,4.6vw+1rem,6.25rem)] font-bold leading-[1.02] tracking-tight text-ink-900 dark:text-ink-50"
+          className="mt-3 text-balance font-serif text-[clamp(3rem,4.6vw+1rem,6.25rem)] font-bold leading-[1.02] tracking-tight text-ink-900 dark:text-ink-50"
         >
-          Dr. Mubashir Hussain
+          {/* Lead: the name rises out of a line mask, word by word, with shrinking gaps. */}
+          {['Dr.', 'Mubashir', 'Hussain'].map((w, i) => (
+            <span key={w}>
+              <span className="hero-mask">
+                <span className="hero-word" style={delay([0, 90, 150][i])}>
+                  {w}
+                </span>
+              </span>{' '}
+            </span>
+          ))}
         </h1>
         <p
-          style={delay(220)}
+          style={delay(260)}
           className="hero-fade mt-6 max-w-[clamp(32rem,42vw,44rem)] text-pretty text-[clamp(1rem,0.55vw+0.85rem,1.375rem)] text-ink-600 dark:text-ink-300"
         >
           Educator, researcher and engineer, working where security, artificial intelligence and
