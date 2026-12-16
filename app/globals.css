@@ -21,6 +21,10 @@
     --font-serif:
       var(--font-crimson), 'Crimson Pro', ui-serif, 'Iowan Old Style', 'Palatino Linotype',
       Palatino, 'Times New Roman', Georgia, serif;
+    /* Motion tokens: one strong ease-out for entrances and UI, one ease-in-out for movement. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
     --font-mono:
       ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   }
@@ -63,7 +67,6 @@
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
   }
@@ -111,8 +114,8 @@
     @apply relative isolate hover:border-brand-300 dark:hover:border-brand-700;
     transition:
       border-color 200ms ease,
-      transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform 200ms var(--ease-out),
+      box-shadow 200ms var(--ease-out);
   }
   .surface-hover::before {
     content: '';
@@ -185,16 +188,16 @@
   }
   .hero-word {
     display: inline-block;
-    animation: hero-word 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: hero-word 0.9s var(--ease-out) both;
     animation-delay: var(--d, 0ms);
   }
   .hero-fade {
-    animation: hero-fade 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: hero-fade 0.9s var(--ease-out) both;
     animation-delay: var(--d, 0ms);
   }
   /* Decoration: fades in place, no movement. */
   .hero-appear {
-    animation: hero-appear 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: hero-appear 0.6s var(--ease-out) both;
     animation-delay: var(--d, 0ms);
   }
 }
@@ -232,10 +235,10 @@
 
 /* Page transitions (app/template.tsx). Old page lifts away, new one settles in. */
 ::view-transition-old(.page-out) {
-  animation: vt-out 150ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation: vt-out 150ms var(--ease-out) both;
 }
 ::view-transition-new(.page-in) {
-  animation: vt-in 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation: vt-in 320ms var(--ease-out) both;
 }
 @keyframes vt-out {
   to {
@@ -252,7 +255,7 @@
 /* The nav's active pill glides to the new page's link (components/nav.tsx). */
 ::view-transition-group(nav-pill) {
   animation-duration: 320ms;
-  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+  animation-timing-function: var(--ease-in-out);
 }
 /* Labels get their own layer above the pill, so the gliding pill never covers their text. */
 ::view-transition-group(.nav-label) {
@@ -262,13 +265,13 @@
 /* Publications: cards slide to their new place when a filter changes (publications-list.tsx). */
 ::view-transition-group(.pub-move) {
   animation-duration: 280ms;
-  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+  animation-timing-function: var(--ease-in-out);
 }
 ::view-transition-new(.pub-in) {
-  animation: pub-in 240ms cubic-bezier(0.23, 1, 0.32, 1) 60ms both;
+  animation: pub-in 240ms var(--ease-out) 60ms both;
 }
 ::view-transition-old(.pub-out) {
-  animation: vt-out 150ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation: vt-out 150ms var(--ease-out) both;
 }
 @keyframes pub-in {
   from {
@@ -280,7 +283,7 @@
 /* Hero links: a brand underline sweeps in from the left on hover. */
 .link-sweep {
   background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1.5px;
-  transition: background-size 250ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: background-size 250ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
   .link-sweep:hover {
@@ -288,19 +291,19 @@
   }
 }
 
-/* Teaching areas open and close smoothly where the browser can animate to height: auto. */
+/* Every <details> opens and closes smoothly where the browser can animate to height: auto. */
 @supports (interpolate-size: allow-keywords) {
   :root {
     interpolate-size: allow-keywords;
   }
-  details.area::details-content {
+  details::details-content {
     block-size: 0;
     overflow: clip;
     transition:
-      block-size 260ms cubic-bezier(0.23, 1, 0.32, 1),
+      block-size 260ms var(--ease-out),
       content-visibility 260ms allow-discrete;
   }
-  details.area[open]::details-content {
+  details[open]::details-content {
     block-size: auto;
   }
 }
@@ -309,7 +312,7 @@
 .press {
   transition-property: color, background-color, border-color, transform;
   transition-duration: 160ms;
-  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  transition-timing-function: var(--ease-out);
 }
 .press:active {
   transform: scale(0.97);
@@ -320,10 +323,11 @@
   ::view-transition-new(*) {
     animation: none !important;
   }
-  details.area::details-content {
+  details::details-content {
     transition: none !important;
   }
-  .press:active {
+  .press:active,
+  .surface-hover:hover {
     transform: none;
   }
 }
@@ -343,7 +347,7 @@ body {
 .journey-node {
   transition:
     background-color 300ms ease,
-    transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform 250ms var(--ease-out);
 }
 .journey-node.is-on {
   background-color: var(--node-on);
@@ -478,7 +482,7 @@ body {
 }
 .stage-switch a::after {
   content: '';
-  @apply absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-brand-600 transition-transform duration-500 dark:bg-brand-400;
+  @apply absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-brand-600 transition-transform duration-slow dark:bg-brand-400;
 }
 .stage-switch a[aria-current] {
   @apply font-medium text-ink-900 dark:text-ink-50;
@@ -561,4 +565,49 @@ body {
   .scroll-progress {
     display: none;
   }
+}
+
+/* Cite panel (components/cite-button.tsx): the panel unfolds, a new style crossfades in. */
+.reveal-rows {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 240ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+.reveal-rows[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.reveal-rows > * {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .swap-in {
+    animation: swap-in 180ms var(--ease-out);
+  }
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+/* Copy → Copied: both icons share one box and crossfade. */
+.icon-swap {
+  display: inline-grid;
+}
+.icon-swap > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out),
+    filter 160ms var(--ease-out);
+}
+.icon-swap > [data-hidden] {
+  opacity: 0;
+  transform: scale(0.8);
+  filter: blur(2px);
 }
