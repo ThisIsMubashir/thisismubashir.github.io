@@ -28,7 +28,7 @@ export default async function TeachingPage() {
         </blockquote>
       </section>
 
-      <section className="prose prose-neutral mt-10 max-w-none dark:prose-invert">
+      <section className="prose prose-neutral mt-10 dark:prose-invert">
         <h2>Philosophy</h2>
         <p>
           Learning is not something that is simply delivered in a classroom; it is something that

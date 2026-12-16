@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { startTransition, useMemo, useState } from 'react';
 import { Input } from '@/components/ui/form';
 import { ClearFilters, FilterChips } from '@/components/filter-chips';
 import { PublicationCards } from '@/components/publication-cards';
@@ -53,11 +53,14 @@ export function PublicationsList({ publications }: Props) {
   }, [publications, year, type, q, sort]);
 
   const anyActive = year !== null || type !== null || q.length > 0;
-  const clear = () => {
-    setYear(null);
-    setType(null);
-    setQ('');
-  };
+  // Filter and sort clicks run as transitions so the cards slide to their new places
+  // (publication-cards.tsx). Typing in search stays instant: it fires on every key.
+  const clear = () =>
+    startTransition(() => {
+      setYear(null);
+      setType(null);
+      setQ('');
+    });
 
   return (
     <>
@@ -69,13 +72,23 @@ export function PublicationsList({ publications }: Props) {
           onChange={(e) => setQ(e.target.value)}
         />
         <div className="grid gap-4 sm:grid-cols-[2fr_1.5fr_1fr]">
-          <FilterChips label="Year" options={years} selected={year} onChange={setYear} />
-          <FilterChips label="Type" options={types} selected={type} onChange={setType} />
+          <FilterChips
+            label="Year"
+            options={years}
+            selected={year}
+            onChange={(v) => startTransition(() => setYear(v))}
+          />
+          <FilterChips
+            label="Type"
+            options={types}
+            selected={type}
+            onChange={(v) => startTransition(() => setType(v))}
+          />
           <FilterChips
             label="Sort"
             options={SORTS}
             selected={sort}
-            onChange={(v) => setSort(v ?? 'Newest')}
+            onChange={(v) => startTransition(() => setSort(v ?? 'Newest'))}
             hideAll
           />
         </div>

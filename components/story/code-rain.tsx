@@ -15,13 +15,17 @@ export function CodeRain({ words, children }: { words: RainWord[]; children: Rea
     <section aria-labelledby="home-title" className="rain">
       <div className="rain-copy">
         {children}
-        <nav aria-label="Explore" className="mt-10">
+        <nav
+          aria-label="Explore"
+          className="hero-fade mt-10"
+          style={{ '--d': '380ms' } as React.CSSProperties}
+        >
           <ul className="flex max-w-2xl flex-wrap justify-center gap-x-[clamp(1.25rem,1.6vw,2rem)] gap-y-2 text-[clamp(1rem,0.35vw+0.9rem,1.25rem)]">
             {words.map((w) => (
               <li key={w.href}>
                 <Link
                   href={w.href}
-                  className="font-medium text-ink-700 underline decoration-ink-300 underline-offset-4 hover:text-brand-700 hover:decoration-brand-500 dark:text-ink-200 dark:decoration-ink-600 dark:hover:text-brand-300"
+                  className="link-sweep font-medium text-ink-700 underline decoration-ink-300 underline-offset-4 hover:text-brand-700 hover:decoration-brand-500 dark:text-ink-200 dark:decoration-ink-600 dark:hover:text-brand-300"
                 >
                   {w.word}
                 </Link>
@@ -30,7 +34,11 @@ export function CodeRain({ words, children }: { words: RainWord[]; children: Rea
           </ul>
         </nav>
       </div>
-      <a href="#roles" className="scroll-cue">
+      <a
+        href="#roles"
+        className="scroll-cue hero-appear"
+        style={{ '--d': '650ms' } as React.CSSProperties}
+      >
         <ChevronDown aria-hidden className="h-5 w-5" />
         <span className="sr-only">Scroll down to the four roles</span>
       </a>

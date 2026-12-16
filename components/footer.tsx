@@ -10,7 +10,7 @@ export function Footer() {
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {[
             ['/about/', 'About'],
-            ['/publications/', 'Research'],
+            ['/publications/', 'Publications'],
             ['/projects/', 'Projects'],
             ['/teaching/', 'Teaching'],
             ['/cpd/', 'CPD'],

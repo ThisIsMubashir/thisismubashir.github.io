@@ -78,7 +78,7 @@ export function PublicationEntry({
       {(venue || year) && (
         <p className="mt-1 text-sm italic text-ink-500 dark:text-ink-300">
           {venue}
-          {venue && year && ' · '}
+          {venue && year && ', '}
           {year}
         </p>
       )}

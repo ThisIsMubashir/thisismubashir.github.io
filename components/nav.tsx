@@ -14,7 +14,7 @@ import { ThemeToggle } from './theme-toggle';
 const links = [
   { href: '/about/', label: 'About' },
   { href: '/teaching/', label: 'Teaching' },
-  { href: '/publications/', label: 'Research' },
+  { href: '/publications/', label: 'Publications' },
   { href: '/projects/', label: 'Projects' },
 ];
 
@@ -60,13 +60,29 @@ export function Nav() {
                     href={l.href}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'rounded-full px-3.5 py-2 text-sm no-underline transition-colors',
+                      'relative isolate block rounded-full px-3.5 py-2 text-sm no-underline transition-colors',
                       active
-                        ? 'bg-ink-100 font-semibold text-ink-900 dark:bg-ink-800 dark:text-white'
+                        ? 'font-semibold text-ink-900 dark:text-white'
                         : 'font-medium text-ink-600 hover:text-ink-900 dark:text-ink-300 dark:hover:text-white',
                     )}
                   >
-                    {l.label}
+                    {active && (
+                      // One named pill, so a page change morphs it from the old link to the new one.
+                      <span
+                        aria-hidden
+                        className="absolute inset-0 -z-10 rounded-full bg-ink-100 dark:bg-ink-800"
+                        style={{ viewTransitionName: 'nav-pill' }}
+                      />
+                    )}
+                    <span
+                      className="inline-block"
+                      style={{
+                        viewTransitionName: `nav-label-${l.href.replaceAll('/', '')}`,
+                        viewTransitionClass: 'nav-label',
+                      }}
+                    >
+                      {l.label}
+                    </span>
                   </Link>
                 </li>
               );
@@ -84,7 +100,7 @@ export function Nav() {
           </Link>
           <Link
             href="/contact/"
-            className="hidden items-center gap-1 rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white no-underline transition-colors hover:bg-brand-600 dark:bg-white dark:text-ink-900 dark:hover:bg-brand-300 sm:inline-flex"
+            className="press hidden items-center gap-1 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400 sm:inline-flex"
           >
             Contact <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>

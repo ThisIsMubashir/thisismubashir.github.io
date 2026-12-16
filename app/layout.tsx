@@ -1,13 +1,24 @@
 import type { Metadata, Viewport } from 'next';
+import { Crimson_Pro, Inter } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Nav } from '@/components/nav';
 import { Footer } from '@/components/footer';
 import { Analytics } from '@/components/analytics';
-import { DotField } from '@/components/dot-field';
 import { BackgroundRain } from '@/components/background-rain';
 import { PointerSpotlight } from '@/components/pointer-spotlight';
 import { buildMetadata, jsonLd, personJsonLd } from '@/lib/seo';
 import './globals.css';
+
+// Self-hosted at build time: no request to Google, preloaded, and a size-matched fallback,
+// so a first visit never shows Times New Roman in the hero.
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const crimson = Crimson_Pro({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-crimson',
+  display: 'swap',
+});
 
 export const metadata: Metadata = buildMetadata();
 
@@ -21,25 +32,17 @@ export const viewport: Viewport = {
 };
 
 const CSP =
-  "default-src 'self'; script-src 'self' 'unsafe-inline' plausible.io; style-src 'self' 'unsafe-inline' fonts.googleapis.com cdn.jsdelivr.net; font-src 'self' fonts.gstatic.com cdn.jsdelivr.net; img-src 'self' data: ghchart.rshah.org; connect-src 'self' plausible.io; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests";
+  "default-src 'self'; script-src 'self' 'unsafe-inline' plausible.io; style-src 'self' 'unsafe-inline' cdn.jsdelivr.net; font-src 'self' cdn.jsdelivr.net; img-src 'self' data: ghchart.rshah.org; connect-src 'self' plausible.io; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${crimson.variable}`} suppressHydrationWarning>
       <head>
         {/* GitHub Pages can't send security headers, so the policy is delivered here.
             ('unsafe-inline' is required by Next's inline bootstrap scripts.) This is the only CSP that
             applies: Pages ignores _headers files, and next.config headers() don't run under static export. */}
         <meta httpEquiv="Content-Security-Policy" content={CSP} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* App Router root layout loads on every page, so this rule's _document advice doesn't apply. */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&display=optional"
-          rel="stylesheet"
-        />
         <link
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/devicon.min.css"
@@ -48,7 +51,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <DotField />
         <BackgroundRain />
         <PointerSpotlight />
         <ThemeProvider>

@@ -1,3 +1,4 @@
+import { ViewTransition } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -80,7 +81,7 @@ export function PublicationCard({ pub: p }: { pub: Publication }) {
           {p.sdgs?.map((g) => (
             <li key={`sdg-${g.id}`}>
               <Badge tone="success" title={`UN Sustainable Development Goal ${g.id}: ${g.name}`}>
-                SDG {g.id} · {g.name}
+                SDG {g.id}: {g.name}
               </Badge>
             </li>
           ))}
@@ -139,9 +140,12 @@ export function PublicationCards({ pubs }: { pubs: Publication[] }) {
   return (
     <ul className="space-y-4">
       {pubs.map((p) => (
-        <li key={p.slug}>
-          <PublicationCard pub={p} />
-        </li>
+        // Animates only inside a transition (the publications filters); a plain render is instant.
+        <ViewTransition key={p.slug} update="pub-move" enter="pub-in" exit="pub-out" default="none">
+          <li>
+            <PublicationCard pub={p} />
+          </li>
+        </ViewTransition>
       ))}
     </ul>
   );

@@ -16,6 +16,8 @@ export const metadata = buildMetadata({
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
 
+const LANGUAGES = ['Python', 'C', 'C++', 'JavaScript', 'PHP', 'Verilog', 'VHDL'];
+
 function Go({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
@@ -35,6 +37,9 @@ export default async function HomePage() {
     getCpdEntries(),
   ]);
   const talks = cpd.filter((e) => e.kind === 'talk').length;
+  const languages = new Set(
+    projects.flatMap((p) => p.tags ?? []).filter((t) => LANGUAGES.includes(t)),
+  ).size;
 
   // Order chosen by Mubashir: educator first. Every value is computed from the site's data.
   const scenes: Scene[] = [
@@ -72,11 +77,11 @@ export default async function HomePage() {
       name: 'Engineer',
       title: 'Engineer.',
       sentence:
-        'A PhD on catching hardware Trojans at runtime in Network-on-Chip multiprocessors, and software built alongside the research and teaching.',
+        'From Verilog and microcontroller boards to web apps and AI agents, built alongside the research and teaching.',
       facts: [
-        { value: 'PhD', label: 'UNSW Sydney' },
-        { value: 'MS', label: 'UET Taxila' },
         { value: String(projects.length), label: 'projects' },
+        { value: String(projects.filter((p) => p.demoUrl).length), label: 'live demos' },
+        { value: String(languages), label: 'languages, Verilog to Python' },
       ],
       actions: <Go href="/projects/">Projects</Go>,
     },
@@ -128,20 +133,28 @@ export default async function HomePage() {
         ]}
       >
         <p
-          style={delay(0)}
-          className="hero-fade text-[clamp(0.875rem,0.3vw+0.8rem,1.125rem)] font-medium text-brand-700 dark:text-brand-300"
+          style={delay(120)}
+          className="hero-appear text-[clamp(0.875rem,0.3vw+0.8rem,1.125rem)] font-medium text-brand-700 dark:text-brand-300"
         >
           Lecturer at the University of Strathclyde, Bahrain
         </p>
         <h1
           id="home-title"
-          style={delay(80)}
-          className="hero-fade mt-3 text-balance font-serif text-[clamp(3rem,4.6vw+1rem,6.25rem)] font-bold leading-[1.02] tracking-tight text-ink-900 dark:text-ink-50"
+          className="mt-3 text-balance font-serif text-[clamp(3rem,4.6vw+1rem,6.25rem)] font-bold leading-[1.02] tracking-tight text-ink-900 dark:text-ink-50"
         >
-          Dr. Mubashir Hussain
+          {/* Lead: the name rises out of a line mask, word by word, with shrinking gaps. */}
+          {['Dr.', 'Mubashir', 'Hussain'].map((w, i) => (
+            <span key={w}>
+              <span className="hero-mask">
+                <span className="hero-word" style={delay([0, 90, 150][i])}>
+                  {w}
+                </span>
+              </span>{' '}
+            </span>
+          ))}
         </h1>
         <p
-          style={delay(220)}
+          style={delay(260)}
           className="hero-fade mt-6 max-w-[clamp(32rem,42vw,44rem)] text-pretty text-[clamp(1rem,0.55vw+0.85rem,1.375rem)] text-ink-600 dark:text-ink-300"
         >
           Educator, researcher and engineer, working where security, artificial intelligence and

@@ -43,7 +43,7 @@ export function TeachingAreas({
       {areas.map(({ area, rows }) => (
         <li key={area} className="surface">
           {collapsible ? (
-            <details className="group/area">
+            <details className="area group/area">
               <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-4 [&::-webkit-details-marker]:hidden">
                 <h3 className={heading}>{area}</h3>
                 <ChevronDown
