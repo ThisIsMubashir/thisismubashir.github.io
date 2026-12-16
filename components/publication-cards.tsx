@@ -80,7 +80,7 @@ export function PublicationCard({ pub: p }: { pub: Publication }) {
           {p.sdgs?.map((g) => (
             <li key={`sdg-${g.id}`}>
               <Badge tone="success" title={`UN Sustainable Development Goal ${g.id}: ${g.name}`}>
-                SDG {g.id} · {g.name}
+                SDG {g.id}: {g.name}
               </Badge>
             </li>
           ))}

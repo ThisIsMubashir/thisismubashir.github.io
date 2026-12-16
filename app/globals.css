@@ -16,11 +16,11 @@
     --ring: theme('colors.brand.500');
 
     --font-sans:
-      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-      ui-sans-serif, system-ui, sans-serif;
+      var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
     --font-serif:
-      'Crimson Pro', ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Times New Roman',
-      Georgia, serif;
+      var(--font-crimson), 'Crimson Pro', ui-serif, 'Iowan Old Style', 'Palatino Linotype',
+      Palatino, 'Times New Roman', Georgia, serif;
     --font-mono:
       ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   }
@@ -45,18 +45,6 @@
   body {
     @apply bg-white text-ink-900 dark:bg-ink-950 dark:text-ink-50;
     font-family: var(--font-sans);
-    background-image:
-      radial-gradient(ellipse 70% 60% at 0% 0%, rgba(221, 214, 254, 0.38) 0%, transparent 60%),
-      radial-gradient(ellipse 55% 50% at 100% 0%, rgba(186, 230, 253, 0.32) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 45% at 85% 100%, rgba(251, 207, 232, 0.28) 0%, transparent 60%);
-    background-attachment: fixed;
-  }
-
-  .dark body {
-    background-image:
-      radial-gradient(ellipse 70% 60% at 0% 0%, rgba(109, 40, 217, 0.18) 0%, transparent 60%),
-      radial-gradient(ellipse 55% 50% at 100% 0%, rgba(37, 99, 235, 0.13) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 45% at 80% 100%, rgba(76, 29, 149, 0.12) 0%, transparent 55%);
   }
 
   /* Always-visible focus ring for keyboard users. */
@@ -369,6 +357,13 @@ body {
   @apply fixed bottom-4 left-4 z-40 grid h-9 w-9 place-items-center rounded-full border border-ink-200 bg-white/80 text-ink-600 backdrop-blur hover:text-ink-900 dark:border-ink-700 dark:bg-ink-900/80 dark:text-ink-300 dark:hover:text-ink-50;
 }
 @media (prefers-reduced-motion: reduce) {
+  .rain-pause {
+    display: none;
+  }
+}
+/* Phones: no rain, so no pause button over the content (see background-rain.tsx). */
+@media (max-width: 639px) {
+  .bg-rain,
   .rain-pause {
     display: none;
   }

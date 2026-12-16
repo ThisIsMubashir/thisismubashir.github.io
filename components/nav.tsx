@@ -14,7 +14,7 @@ import { ThemeToggle } from './theme-toggle';
 const links = [
   { href: '/about/', label: 'About' },
   { href: '/teaching/', label: 'Teaching' },
-  { href: '/publications/', label: 'Research' },
+  { href: '/publications/', label: 'Publications' },
   { href: '/projects/', label: 'Projects' },
 ];
 
@@ -84,7 +84,7 @@ export function Nav() {
           </Link>
           <Link
             href="/contact/"
-            className="hidden items-center gap-1 rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white no-underline transition-colors hover:bg-brand-600 dark:bg-white dark:text-ink-900 dark:hover:bg-brand-300 sm:inline-flex"
+            className="hidden items-center gap-1 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white no-underline transition-colors hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400 sm:inline-flex"
           >
             Contact <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>

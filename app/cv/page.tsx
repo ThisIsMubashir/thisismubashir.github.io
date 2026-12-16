@@ -226,7 +226,7 @@ export default async function CvPage() {
                       <span className="text-sm font-medium">{p.title}</span>
                     )}
                     <p className={`text-sm ${muted}`}>
-                      {p.type && <>{typeLabels[p.type] ?? p.type} · </>}
+                      {p.type && <>{typeLabels[p.type] ?? p.type}: </>}
                       <span className="italic">{p.venue}</span>
                     </p>
                   </div>

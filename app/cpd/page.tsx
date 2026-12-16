@@ -112,7 +112,7 @@ function Certificates({ rows }: { rows: CpdEntry[] }) {
             <div className="min-w-0">
               <p className="text-sm font-medium leading-snug text-ink-900 dark:text-ink-50">{c.title}</p>
               <p className="mt-1 text-xs text-ink-600 dark:text-ink-300">
-                {micro ? c.provider!.slice(MICRO.length) : c.provider} · {c.year}
+                {micro ? c.provider!.slice(MICRO.length) : c.provider}, {c.year}
               </p>
               {micro && (
                 <Badge tone="success" className="mt-2">

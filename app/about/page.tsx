@@ -58,7 +58,7 @@ export default function AboutPage() {
         description="Researcher, academic leader, educator."
       />
 
-      <article className="prose prose-neutral max-w-none dark:prose-invert">
+      <article className="prose prose-neutral dark:prose-invert">
         <p>
           I&apos;m a Lecturer in Computer and Information Sciences at the University of Strathclyde,
           Bahrain campus, with {experienceLabel()} of teaching and academic leadership across

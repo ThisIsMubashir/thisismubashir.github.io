@@ -20,9 +20,7 @@ export default async function PublicationsPage() {
     { label: 'Publications', value: stats.count },
     { label: 'Citations', value: stats.citations },
     { label: 'h-index', value: stats.hIndex },
-    { label: 'i10-index', value: stats.i10 },
     ...(stats.q1 > 0 ? [{ label: 'Q1 journal papers', value: stats.q1 }] : []),
-    { label: 'UN SDGs addressed', value: stats.sdgs.length },
   ];
 
   return (
@@ -30,11 +28,11 @@ export default async function PublicationsPage() {
       <SectionHeading title="Publications" />
 
       <section aria-label="Research metrics" className="mb-8">
-        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <dl className="grid grid-cols-2 gap-x-8 gap-y-4 sm:flex sm:flex-wrap sm:gap-x-12">
           {tiles.map((t) => (
-            <div key={t.label} className="surface p-4">
-              <dt className="text-xs text-ink-600 dark:text-ink-300">{t.label}</dt>
-              <dd className="mt-1 font-serif text-3xl font-bold text-ink-900 dark:text-ink-50">
+            <div key={t.label} className="flex flex-col-reverse">
+              <dt className="text-sm text-ink-600 dark:text-ink-300">{t.label}</dt>
+              <dd className="font-serif text-3xl font-bold tabular-nums text-ink-900 dark:text-ink-50">
                 {t.value}
               </dd>
             </div>
@@ -47,7 +45,7 @@ export default async function PublicationsPage() {
                 key={g.id}
                 className="rounded-full bg-success-50 px-2.5 py-0.5 text-xs font-medium text-success-900 dark:bg-success-900/40 dark:text-success-50"
               >
-                SDG {g.id} · {g.name}
+                SDG {g.id}: {g.name}
               </li>
             ))}
           </ul>

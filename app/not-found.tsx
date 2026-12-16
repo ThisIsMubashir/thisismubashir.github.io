@@ -5,7 +5,7 @@ import { buttonClass } from '@/components/ui/button';
 export default function NotFound() {
   return (
     <div className="py-16">
-      <p className="eyebrow font-mono">404 · Page not found</p>
+      <p className="eyebrow font-mono">404: page not found</p>
       <h1 className="mt-4 text-balance text-4xl tracking-tightish sm:text-5xl">
         That page doesn&apos;t exist (anymore).
       </h1>

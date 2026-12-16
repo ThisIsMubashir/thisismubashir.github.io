@@ -16,6 +16,8 @@ export const metadata = buildMetadata({
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
 
+const LANGUAGES = ['Python', 'C', 'C++', 'JavaScript', 'PHP', 'Verilog', 'VHDL'];
+
 function Go({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
@@ -35,6 +37,9 @@ export default async function HomePage() {
     getCpdEntries(),
   ]);
   const talks = cpd.filter((e) => e.kind === 'talk').length;
+  const languages = new Set(
+    projects.flatMap((p) => p.tags ?? []).filter((t) => LANGUAGES.includes(t)),
+  ).size;
 
   // Order chosen by Mubashir: educator first. Every value is computed from the site's data.
   const scenes: Scene[] = [
@@ -72,11 +77,11 @@ export default async function HomePage() {
       name: 'Engineer',
       title: 'Engineer.',
       sentence:
-        'A PhD on catching hardware Trojans at runtime in Network-on-Chip multiprocessors, and software built alongside the research and teaching.',
+        'From Verilog and microcontroller boards to web apps and AI agents, built alongside the research and teaching.',
       facts: [
-        { value: 'PhD', label: 'UNSW Sydney' },
-        { value: 'MS', label: 'UET Taxila' },
         { value: String(projects.length), label: 'projects' },
+        { value: String(projects.filter((p) => p.demoUrl).length), label: 'live demos' },
+        { value: String(languages), label: 'languages, Verilog to Python' },
       ],
       actions: <Go href="/projects/">Projects</Go>,
     },
