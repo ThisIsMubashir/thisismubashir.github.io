@@ -60,7 +60,7 @@ export function Nav() {
                     href={l.href}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'rounded-full px-3.5 py-2 text-sm no-underline transition-colors',
+                      'press rounded-full px-3.5 py-2 text-sm no-underline',
                       active
                         ? 'bg-ink-100 font-semibold text-ink-900 dark:bg-ink-800 dark:text-white'
                         : 'font-medium text-ink-600 hover:text-ink-900 dark:text-ink-300 dark:hover:text-white',
@@ -78,25 +78,29 @@ export function Nav() {
           <ThemeToggle />
           <Link
             href="/cv/"
-            className="hidden rounded-full px-3.5 py-2 text-sm font-medium text-ink-600 no-underline hover:text-ink-900 dark:text-ink-300 dark:hover:text-white sm:inline-flex"
+            className="press hidden rounded-full px-3.5 py-2 text-sm font-medium text-ink-600 no-underline hover:text-ink-900 dark:text-ink-300 dark:hover:text-white sm:inline-flex"
           >
             CV
           </Link>
           <Link
             href="/contact/"
-            className="hidden items-center gap-1 rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white no-underline transition-colors hover:bg-brand-600 dark:bg-white dark:text-ink-900 dark:hover:bg-brand-300 sm:inline-flex"
+            className="press hidden items-center gap-1 rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-brand-600 dark:bg-white dark:text-ink-900 dark:hover:bg-brand-300 sm:inline-flex"
           >
             Contact <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
           <button
             type="button"
-            className="rounded-full p-2 text-ink-700 hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-ink-800 md:hidden"
+            className="press rounded-full p-2 text-ink-700 hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-ink-800 md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {open ? (
+              <X key="x" className="icon-swap h-5 w-5" />
+            ) : (
+              <Menu key="menu" className="icon-swap h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
@@ -105,7 +109,7 @@ export function Nav() {
         <nav
           id="mobile-nav"
           aria-label="Main (mobile)"
-          className="surface mx-auto mt-2 max-w-5xl p-2 md:hidden"
+          className="surface pop-in mx-auto mt-2 max-w-5xl p-2 md:hidden"
         >
           <ul className="flex flex-col">
             {[...links, { href: '/cv/', label: 'CV' }, { href: '/contact/', label: 'Contact' }].map(
@@ -116,7 +120,7 @@ export function Nav() {
                     aria-current={isActive(l.href) ? 'page' : undefined}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      'block rounded-xl px-4 py-3 font-serif text-lg no-underline',
+                      'press block rounded-xl px-4 py-3 font-serif text-lg no-underline',
                       isActive(l.href)
                         ? 'bg-ink-100 font-semibold text-ink-900 dark:bg-ink-800 dark:text-white'
                         : 'text-ink-700 hover:bg-ink-50 dark:text-ink-200 dark:hover:bg-ink-800/60',

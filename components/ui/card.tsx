@@ -10,7 +10,7 @@ interface CardProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const variants: Record<CardVariant, string> = {
-  plain:    'bg-transparent',
+  plain: 'bg-transparent',
   // Both map to the site-wide .surface token (globals.css) so every card matches.
   outlined: 'surface',
   elevated: 'surface surface-hover',
@@ -28,10 +28,7 @@ export function Card({
   // exposed via this API.
   const Component = Tag as React.ElementType;
   return (
-    <Component
-      className={cn(variants[variant], className)}
-      {...props}
-    >
+    <Component className={cn(variants[variant], className)} {...props}>
       {children}
     </Component>
   );
@@ -48,16 +45,17 @@ export function CardBody({ className, ...props }: React.HTMLAttributes<HTMLDivEl
 export function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn(
-        'border-t border-ink-100 p-5 text-sm dark:border-ink-800',
-        className,
-      )}
+      className={cn('border-t border-ink-100 p-5 text-sm dark:border-ink-800', className)}
       {...props}
     />
   );
 }
 
-export function CardTitle({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
+export function CardTitle({
+  className,
+  children,
+  ...props
+}: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3 className={cn('card-title', className)} {...props}>
       {children}
@@ -65,11 +63,9 @@ export function CardTitle({ className, children, ...props }: React.HTMLAttribute
   );
 }
 
-export function CardDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
-  return (
-    <p
-      className={cn('mt-1 text-sm text-ink-500 dark:text-ink-300', className)}
-      {...props}
-    />
-  );
+export function CardDescription({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLParagraphElement>) {
+  return <p className={cn('mt-1 text-sm text-ink-500 dark:text-ink-300', className)} {...props} />;
 }

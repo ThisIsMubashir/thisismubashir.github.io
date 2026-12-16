@@ -32,7 +32,7 @@ export function SplitHeading({
           onSplit: (self) =>
             gsap.from(self.words, {
               yPercent: 110,
-              duration: 1.1,
+              duration: 0.8,
               ease: 'expo.out',
               stagger: 0.05,
               scrollTrigger: { trigger: el, start: 'top 88%', once: true },

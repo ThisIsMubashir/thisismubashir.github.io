@@ -12,11 +12,9 @@ import typography from '@tailwindcss/typography';
  */
 const config: Config = {
   darkMode: 'class',
-  content: [
-    './app/**/*.{ts,tsx,mdx}',
-    './components/**/*.{ts,tsx}',
-    './content/**/*.{md,mdx}',
-  ],
+  // hover: styles only on devices that really hover, so a tap never leaves one stuck on.
+  future: { hoverOnlyWhenSupported: true },
+  content: ['./app/**/*.{ts,tsx,mdx}', './components/**/*.{ts,tsx}', './content/**/*.{md,mdx}'],
   theme: {
     container: {
       center: true,
@@ -27,7 +25,7 @@ const config: Config = {
       colors: {
         // === Brand: Academic indigo ==========================================
         brand: {
-          50:  '#eef1ff',
+          50: '#eef1ff',
           100: '#dde3ff',
           200: '#bdc8ff',
           300: '#94a4ff',
@@ -41,7 +39,7 @@ const config: Config = {
         },
         // === Neutrals (ink) ===================================================
         ink: {
-          50:  '#f8f8f7',
+          50: '#f8f8f7',
           100: '#ececea',
           200: '#d6d6d2',
           300: '#b3b3ad',
@@ -56,8 +54,8 @@ const config: Config = {
         // === Semantic =========================================================
         success: { 50: '#ecfdf5', 500: '#10b981', 600: '#059669', 900: '#064e3b' },
         warning: { 50: '#fffbeb', 500: '#f59e0b', 600: '#d97706', 900: '#78350f' },
-        danger:  { 50: '#fef2f2', 500: '#ef4444', 600: '#dc2626', 900: '#7f1d1d' },
-        info:    { 50: '#eff6ff', 500: '#3b82f6', 600: '#2563eb', 900: '#1e3a8a' },
+        danger: { 50: '#fef2f2', 500: '#ef4444', 600: '#dc2626', 900: '#7f1d1d' },
+        info: { 50: '#eff6ff', 500: '#3b82f6', 600: '#2563eb', 900: '#1e3a8a' },
       },
       fontFamily: {
         // Geometric-leaning. `Inter` slots in via next/font when network is available.
@@ -68,15 +66,15 @@ const config: Config = {
       },
       fontSize: {
         // Type scale (~1.20 ratio, comfortable density).
-        'xs':   ['0.75rem',  { lineHeight: '1.5' }],    // 12 / 18
-        'sm':   ['0.875rem', { lineHeight: '1.55' }],   // 14 / 22
-        'base': ['1rem',     { lineHeight: '1.7' }],    // 16 / 27
-        'lg':   ['1.125rem', { lineHeight: '1.65' }],   // 18 / 30
-        'xl':   ['1.25rem',  { lineHeight: '1.55' }],   // 20 / 31
-        '2xl':  ['1.5rem',   { lineHeight: '1.4' }],    // 24 / 34
-        '3xl':  ['1.875rem', { lineHeight: '1.3' }],    // 30 / 39
-        '4xl':  ['2.25rem',  { lineHeight: '1.2' }],    // 36 / 43
-        '5xl':  ['3rem',     { lineHeight: '1.1' }],    // 48 / 53
+        xs: ['0.75rem', { lineHeight: '1.5' }], // 12 / 18
+        sm: ['0.875rem', { lineHeight: '1.55' }], // 14 / 22
+        base: ['1rem', { lineHeight: '1.7' }], // 16 / 27
+        lg: ['1.125rem', { lineHeight: '1.65' }], // 18 / 30
+        xl: ['1.25rem', { lineHeight: '1.55' }], // 20 / 31
+        '2xl': ['1.5rem', { lineHeight: '1.4' }], // 24 / 34
+        '3xl': ['1.875rem', { lineHeight: '1.3' }], // 30 / 39
+        '4xl': ['2.25rem', { lineHeight: '1.2' }], // 36 / 43
+        '5xl': ['3rem', { lineHeight: '1.1' }], // 48 / 53
       },
       letterSpacing: {
         tightish: '-0.015em',
@@ -106,12 +104,14 @@ const config: Config = {
         slow: '280ms',
       },
       transitionTimingFunction: {
-        // Soft-out for UI; ease-in-out for movement.
-        DEFAULT: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        // Emil Kowalski's curves: strong ease-out for UI, ease-in-out for on-screen movement.
+        DEFAULT: 'cubic-bezier(0.23, 1, 0.32, 1)',
+        out: 'cubic-bezier(0.23, 1, 0.32, 1)',
+        'in-out': 'cubic-bezier(0.77, 0, 0.175, 1)',
       },
       keyframes: {
         marquee: {
-          '0%':   { transform: 'translateX(0)' },
+          '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
         },
       },

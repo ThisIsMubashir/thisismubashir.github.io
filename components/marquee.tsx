@@ -38,7 +38,7 @@ export function Marquee({
         type="button"
         onClick={() => setPaused((p) => !p)}
         aria-label={paused ? `Play ${label}` : `Pause ${label}`}
-        className="motion-only shrink-0 rounded-full border border-ink-200 p-2 text-ink-600 hover:text-ink-900 dark:border-ink-700 dark:text-ink-300 dark:hover:text-ink-50"
+        className="press motion-only shrink-0 rounded-full border border-ink-200 p-2 text-ink-600 hover:text-ink-900 dark:border-ink-700 dark:text-ink-300 dark:hover:text-ink-50"
       >
         {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
       </button>

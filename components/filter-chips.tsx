@@ -69,15 +69,14 @@ export function ClearFilters({ visible, onClear }: ClearProps) {
     <button
       type="button"
       onClick={onClear}
-      className="inline-flex items-center gap-1 text-xs font-medium text-ink-500 hover:text-ink-900 dark:text-ink-300 dark:hover:text-ink-50"
+      className="press inline-flex items-center gap-1 text-xs font-medium text-ink-500 hover:text-ink-900 dark:text-ink-300 dark:hover:text-ink-50"
     >
       <X className="h-3 w-3" /> Clear all filters
     </button>
   );
 }
 
-const chipBase =
-  'inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition-colors';
+const chipBase = 'inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium press';
 const chipIdle =
   'border-ink-200 bg-white text-ink-700 hover:bg-ink-50 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:hover:bg-ink-800';
 const chipActive =

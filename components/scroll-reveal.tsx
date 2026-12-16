@@ -27,7 +27,7 @@ export function ScrollReveal({
       gsap.matchMedia().add(MOTION_OK, () => {
         const items = gsap.utils.toArray<HTMLElement>(ref.current!.children).filter(belowFold);
         if (!items.length) return;
-        gsap.set(items, { opacity: 0, y: 36 });
+        gsap.set(items, { opacity: 0, y: 12 });
         ScrollTrigger.batch(items, {
           start: 'top 92%',
           once: true,
@@ -35,9 +35,10 @@ export function ScrollReveal({
             gsap.to(batch, {
               opacity: 1,
               y: 0,
-              duration: 1,
+              duration: 0.6,
               ease: 'expo.out',
-              stagger: 0.09,
+              // Gaps shrink down the group and the whole wave stays under 250ms.
+              stagger: { amount: Math.min(0.24, (batch.length - 1) * 0.06), ease: 'power2.out' },
               clearProps: 'transform',
             }),
         });

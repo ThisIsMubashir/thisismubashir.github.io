@@ -69,7 +69,7 @@ export function CiteButton({
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className="inline-flex items-center gap-1.5 rounded-full border border-ink-200 px-3 py-1 text-sm font-medium text-ink-700 transition-colors hover:border-brand-300 hover:text-brand-700 dark:border-ink-700 dark:text-ink-200 dark:hover:border-brand-700 dark:hover:text-brand-300"
+          className="press inline-flex items-center gap-1.5 rounded-full border border-ink-200 px-3 py-1 text-sm font-medium text-ink-700 hover:border-brand-300 hover:text-brand-700 dark:border-ink-700 dark:text-ink-200 dark:hover:border-brand-700 dark:hover:text-brand-300"
         >
           <Quote className="h-3.5 w-3.5" /> Cite
         </button>
@@ -78,7 +78,7 @@ export function CiteButton({
       </div>
 
       {open && (
-        <div className="mt-4 rounded-xl border border-ink-100 bg-ink-50/60 p-4 dark:border-ink-800 dark:bg-ink-950/40">
+        <div className="pop-in mt-4 rounded-xl border border-ink-100 bg-ink-50/60 p-4 dark:border-ink-800 dark:bg-ink-950/40">
           <div className="flex items-center justify-between gap-3">
             <div role="tablist" aria-label="Citation style" className="flex gap-1">
               {STYLES.map((s) => (
@@ -89,7 +89,7 @@ export function CiteButton({
                   aria-selected={style === s}
                   onClick={() => setStyle(s)}
                   className={cn(
-                    'rounded-full px-3 py-1 text-xs font-medium transition-colors',
+                    'press rounded-full px-3 py-1 text-xs font-medium',
                     style === s
                       ? 'bg-brand-600 text-white'
                       : 'text-ink-600 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-ink-800',
@@ -102,9 +102,13 @@ export function CiteButton({
             <button
               type="button"
               onClick={copy}
-              className="inline-flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-300"
+              className="press inline-flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-300"
             >
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? (
+                <Check key="check" className="icon-swap h-3.5 w-3.5" />
+              ) : (
+                <Copy key="copy" className="icon-swap h-3.5 w-3.5" />
+              )}
               {copied ? 'Copied' : 'Copy'}
             </button>
           </div>

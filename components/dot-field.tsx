@@ -184,7 +184,10 @@ export function DotField() {
       isDark = document.documentElement.classList.contains('dark');
       draw();
     });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
 
     resize();
     wake();

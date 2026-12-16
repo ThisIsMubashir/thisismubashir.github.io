@@ -33,7 +33,7 @@ export function CountUp({ value, className }: { value: number; className?: strin
   return (
     <span className={className}>
       <span className="sr-only">{value.toLocaleString('en-GB')}</span>
-      <span ref={ref} aria-hidden>
+      <span ref={ref} aria-hidden className="tabular-nums">
         {value.toLocaleString('en-GB')}
       </span>
     </span>

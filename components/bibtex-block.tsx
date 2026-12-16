@@ -35,21 +35,24 @@ export function BibTexBlock({ bibtex }: Props) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="bibtex-content"
-          className="inline-flex items-center gap-2 text-sm font-medium"
+          className="press inline-flex items-center gap-2 text-sm font-medium"
         >
-          <ChevronDown className={cn('h-4 w-4 transition-transform', open && 'rotate-180')} />
+          <ChevronDown
+            className={cn('h-4 w-4 transition-transform duration-200', open && 'rotate-180')}
+          />
           BibTeX
         </button>
         <Button variant="ghost" size="sm" onClick={copy}>
-          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? (
+            <Check key="check" className="icon-swap h-3.5 w-3.5" />
+          ) : (
+            <Copy key="copy" className="icon-swap h-3.5 w-3.5" />
+          )}
           {copied ? 'Copied' : 'Copy'}
         </Button>
       </div>
       {open && (
-        <pre
-          id="bibtex-content"
-          className="overflow-x-auto p-3 text-xs font-mono leading-relaxed"
-        >
+        <pre id="bibtex-content" className="overflow-x-auto p-3 font-mono text-xs leading-relaxed">
           <code>{bibtex}</code>
         </pre>
       )}
