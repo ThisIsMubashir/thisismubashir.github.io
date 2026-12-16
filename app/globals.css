@@ -148,7 +148,7 @@
   .card-title {
     @apply text-balance font-serif text-xl font-bold leading-snug text-ink-900 dark:text-ink-50;
   }
-  /* Small uppercase label above a group. */
+  /* Small brand-blue label above a group. */
   .eyebrow {
     @apply font-sans text-sm font-medium text-brand-700 dark:text-brand-300;
   }

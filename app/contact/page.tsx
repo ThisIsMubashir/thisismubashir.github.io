@@ -49,7 +49,7 @@ export default function ContactPage() {
         </div>
 
         <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-[auto_1fr]">
-          <dt className="text-sm font-medium uppercase tracking-wider text-brand-700 dark:text-brand-300">
+          <dt className="eyebrow">
             Email
           </dt>
           <dd>
@@ -58,7 +58,7 @@ export default function ContactPage() {
             </a>
           </dd>
 
-          <dt className="text-sm font-medium uppercase tracking-wider text-brand-700 dark:text-brand-300">
+          <dt className="eyebrow">
             LinkedIn
           </dt>
           <dd>
@@ -72,7 +72,7 @@ export default function ContactPage() {
             </a>
           </dd>
 
-          <dt className="text-sm font-medium uppercase tracking-wider text-brand-700 dark:text-brand-300">
+          <dt className="eyebrow">
             Scholar
           </dt>
           <dd>
@@ -86,7 +86,7 @@ export default function ContactPage() {
             </a>
           </dd>
 
-          <dt className="text-sm font-medium uppercase tracking-wider text-brand-700 dark:text-brand-300">
+          <dt className="eyebrow">
             ORCID
           </dt>
           <dd>
@@ -110,8 +110,8 @@ export default function ContactPage() {
         <div className="surface p-5 text-sm text-ink-700 dark:text-ink-200">
           <p className="font-medium">A note on what I&apos;m available for</p>
           <p className="mt-2">
-            Research collaboration · supervision queries · talks &amp; workshops · industry projects
-            tied to teaching · interviews about academic leadership or curriculum design.
+            Research collaboration, supervision queries, talks and workshops, industry projects tied
+            to teaching, and interviews about academic leadership or curriculum design.
           </p>
           <p className="mt-2 text-ink-500 dark:text-ink-300">
             Currently not taking on freelance development work or paid consulting unsolicited.
@@ -123,12 +123,12 @@ export default function ContactPage() {
         Browse the rest of the site:{' '}
         <Link href="/publications/" className="text-brand-700 dark:text-brand-300">
           Publications
-        </Link>{' '}
-        ·{' '}
+        </Link>
+        ,{' '}
         <Link href="/projects/" className="text-brand-700 dark:text-brand-300">
           Projects
         </Link>{' '}
-        ·{' '}
+        and{' '}
         <Link href="/cv/" className="text-brand-700 dark:text-brand-300">
           CV
         </Link>

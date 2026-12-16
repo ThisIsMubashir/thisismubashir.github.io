@@ -16,7 +16,7 @@ export default async function PublicationOgImage({ params }: { params: Promise<{
   const { slug } = await params;
   const pub = await getPublication(slug);
   const title = pub?.title ?? 'Publication';
-  const subtitle = pub ? `${pub.venue ?? ''} · ${pub.year ?? ''}` : '';
+  const subtitle = pub ? `${pub.venue ?? ''}, ${pub.year ?? ''}` : '';
   const authors = pub?.authors?.join(', ') ?? '';
 
   return new ImageResponse(
@@ -51,7 +51,7 @@ export default async function PublicationOgImage({ params }: { params: Promise<{
           >
             MH
           </div>
-          <div style={{ fontSize: 18, color: '#5a5a55', textTransform: 'uppercase', letterSpacing: 4 }}>
+          <div style={{ fontSize: 18, color: '#5a5a55' }}>
             Publication
           </div>
         </div>

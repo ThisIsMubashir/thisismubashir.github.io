@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     absoluteTitle: true,
     description:
       (pub.abstract ?? pub.summary)?.slice(0, 157).replace(/\s+\S*$/, '…') ??
-      `${pub.venue ?? ''} · ${pub.year}`,
+      `${pub.venue ?? ''}, ${pub.year}`,
     path: `/publications/${slug}`,
     image: `/publications/${slug}/og.png`,
   });

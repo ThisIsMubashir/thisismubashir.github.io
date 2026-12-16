@@ -45,8 +45,8 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <div style={{ fontSize: 22, color: '#94a4ff', textTransform: 'uppercase', letterSpacing: 4 }}>
-            Lecturer · University of Strathclyde (Bahrain)
+          <div style={{ fontSize: 22, color: '#94a4ff' }}>
+            Lecturer, University of Strathclyde (Bahrain)
           </div>
           <div style={{ fontSize: 70, fontWeight: 500, lineHeight: 1.05, letterSpacing: -1.5 }}>
             Dr. Mubashir Hussain

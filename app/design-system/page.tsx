@@ -102,7 +102,7 @@ export default function DesignSystemPage() {
         title="Color"
         description="Brand: academic indigo. Neutrals: warm-ish ink. Semantic palette for state — never decorative."
       >
-        <h3 className="mb-3 text-sm font-medium uppercase tracking-wider text-ink-500">Brand · indigo</h3>
+        <h3 className="mb-3 text-sm font-medium text-ink-500">Brand: indigo</h3>
         <div className="mb-8 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-11">
           {brandShades.map((s) => (
             <Swatch
@@ -114,7 +114,7 @@ export default function DesignSystemPage() {
           ))}
         </div>
 
-        <h3 className="mb-3 text-sm font-medium uppercase tracking-wider text-ink-500">Ink · neutrals</h3>
+        <h3 className="mb-3 text-sm font-medium text-ink-500">Ink: neutrals</h3>
         <div className="mb-8 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-11">
           {inkShades.map((s) => (
             <Swatch
@@ -126,7 +126,7 @@ export default function DesignSystemPage() {
           ))}
         </div>
 
-        <h3 className="mb-3 text-sm font-medium uppercase tracking-wider text-ink-500">Semantic</h3>
+        <h3 className="mb-3 text-sm font-medium text-ink-500">Semantic</h3>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {semantic.map((s) => (
             <div key={s.name}>

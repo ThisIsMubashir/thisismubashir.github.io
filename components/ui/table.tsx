@@ -42,7 +42,7 @@ export function TableHead({ className, ...props }: React.HTMLAttributes<HTMLTabl
   return (
     <thead
       className={cn(
-        'bg-ink-50 text-xs font-medium uppercase tracking-wider text-ink-500 dark:bg-ink-900 dark:text-ink-300',
+        'bg-ink-50 text-xs font-medium text-ink-500 dark:bg-ink-900 dark:text-ink-300',
         className,
       )}
       {...props}
