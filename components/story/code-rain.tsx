@@ -40,7 +40,7 @@ export function CodeRain({ words, children }: { words: RainWord[]; children: Rea
         style={{ '--d': '650ms' } as React.CSSProperties}
       >
         <ChevronDown aria-hidden className="h-5 w-5" />
-        <span className="sr-only">Scroll down to the four roles</span>
+        <span className="sr-only">Scroll down to the showroom</span>
       </a>
     </section>
   );

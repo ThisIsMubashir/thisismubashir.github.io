@@ -332,7 +332,7 @@
   }
 }
 
-/* ── Story (home stage and the About timeline, components/story) ─────────── */
+/* ── Story (home showroom and thread, the wall, the About timeline: components/story) ── */
 html,
 body {
   overflow-x: clip;
@@ -358,45 +358,6 @@ body {
   .journey-node {
     background-color: var(--node-on);
   }
-}
-
-/* Line object (components/story/line-object.tsx): fixed behind the content, right half
-   on wide screens, faint behind the text on narrow ones. */
-.line-object {
-  @apply pointer-events-none fixed inset-0 -z-[5] flex items-center justify-center text-ink-800 dark:text-ink-200;
-}
-.line-object svg {
-  width: min(84vw, 440px);
-  overflow: visible;
-  translate: 0 -20vh;
-  filter: opacity(0.35);
-}
-@media (min-width: 1024px) {
-  .line-object {
-    @apply justify-end;
-    padding-right: max(2rem, calc(50vw - 40rem));
-  }
-  .line-object svg {
-    width: min(48vw, 680px);
-    translate: none;
-    filter: none;
-  }
-}
-.line-object path {
-  @apply fill-white dark:fill-ink-950;
-  stroke: currentColor;
-  stroke-width: 1.25;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-.line-object path.lit {
-  @apply stroke-brand-600 dark:stroke-brand-300;
-  stroke-width: 1.75;
-}
-.line-object path.guide {
-  fill: none;
-  stroke-dasharray: 3 5;
-  opacity: 0.5;
 }
 
 /* Code rain (components/background-rain.tsx): faint 0s and 1s behind every page, quiet
@@ -458,55 +419,230 @@ body {
   }
 }
 
-/* Home stage (components/story/stage.tsx). The base is the stacked layout that
-   phones, reduced motion and no-JS get; .is-pinned is set by JS at ≥1024px. */
-.stage-frame {
-  @apply flex flex-col pb-16 pt-12;
+/* Full-bleed band inside the centred main column. */
+.full-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
 }
-.stage-scenes {
-  @apply mt-14 flex flex-col gap-24;
+
+/* Showroom (components/story/showroom.tsx). The base is a swipeable row (phones,
+   reduced motion, no JS); .is-pinned is set by JS at ≥768px. */
+.showroom-track {
+  @apply flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-8 pt-10;
+  scrollbar-width: none;
 }
-.stage-title {
-  @apply text-balance font-serif text-5xl font-bold leading-[1.02] tracking-tight text-ink-900 dark:text-ink-50 sm:text-7xl;
-  overflow-wrap: break-word;
-  min-width: 0;
+.case {
+  @apply w-[min(78vw,17.5rem)] flex-none snap-center;
+  transform-style: preserve-3d;
 }
-.stage-switch {
-  @apply mt-16 text-sm text-ink-500 dark:text-ink-400;
+.case-button {
+  @apply block w-full text-left;
 }
-.stage-switch ol {
-  @apply flex flex-wrap gap-x-6 gap-y-2;
+.case-glass {
+  @apply relative block h-60 rounded-md;
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 450ms var(--ease-out);
 }
-.stage-switch a {
-  @apply relative inline-block py-2 text-ink-500 no-underline transition-colors hover:text-ink-900 dark:text-ink-400 dark:hover:text-ink-50;
+.case-exhibit {
+  @apply absolute inset-x-8 inset-y-10 grid place-items-center text-brand-600 dark:text-brand-400;
 }
-.stage-switch a::after {
+.case-exhibit svg {
+  @apply h-full w-full;
+}
+.case-pane {
+  @apply absolute inset-0 rounded-md border border-brand-600/20 dark:border-brand-400/25;
+  background: linear-gradient(
+    115deg,
+    rgb(255 255 255 / 0.7) 0%,
+    rgb(255 255 255 / 0.12) 30%,
+    rgb(238 241 255 / 0.3) 31%,
+    transparent 60%,
+    rgb(255 255 255 / 0.4) 100%
+  );
+  box-shadow: inset 0 0 0 6px rgb(255 255 255 / 0.3);
+}
+.dark .case-pane {
+  background: linear-gradient(115deg, rgb(255 255 255 / 0.1), transparent 40%);
+  box-shadow: inset 0 0 0 6px rgb(255 255 255 / 0.03);
+}
+.case-lid {
+  @apply absolute -inset-x-1.5 -top-2.5 h-3 rounded bg-ink-200 dark:bg-ink-700;
+}
+.case-plinth {
+  @apply block rounded-b-md border border-t-0 border-ink-100 bg-white p-4 dark:border-ink-800 dark:bg-ink-900;
+  min-height: 9.5rem;
+  box-shadow: 0 30px 40px -30px rgb(15 23 42 / 0.3);
+  transition: opacity 450ms var(--ease-out);
+}
+.case-tag {
+  @apply rounded-full bg-ink-50 px-2 py-0.5 text-xs text-ink-600 transition-colors dark:bg-ink-800 dark:text-ink-300;
+}
+.case-tag[data-on] {
+  @apply bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300;
+}
+.case[data-dim] .case-glass {
+  opacity: 0.25;
+  transform: translateY(1.5rem);
+}
+.case[data-dim] .case-plinth {
+  opacity: 0.4;
+}
+.case-button:focus-visible {
+  @apply rounded-md outline-none ring-2 ring-brand-500 ring-offset-4 dark:ring-offset-ink-950;
+}
+.showroom-count,
+.showroom-hint {
+  @apply hidden text-center text-sm text-ink-500 dark:text-ink-400;
+}
+.is-pinned .showroom-room {
+  @apply relative flex h-[100svh] flex-col justify-center overflow-hidden;
+  perspective: 1400px;
+  background: linear-gradient(var(--background) 0 66%, var(--background-muted) 66% 100%);
+}
+.is-pinned .showroom-track {
+  @apply gap-[5.5rem] overflow-visible pt-6;
+  padding-inline: calc(50vw - 8.75rem);
+  transform-style: preserve-3d;
+}
+.is-pinned .case {
+  @apply w-[17.5rem];
+}
+.is-pinned .case-glass {
+  @apply h-72;
+}
+.is-pinned .showroom-count,
+.is-pinned .showroom-hint {
+  @apply block;
+}
+.showroom-panel {
+  @apply m-0 ml-auto h-[100dvh] max-h-none w-[min(28rem,100%)] overflow-y-auto border-l border-ink-100 bg-white p-8 pt-14 text-ink-900 dark:border-ink-800 dark:bg-ink-950 dark:text-ink-50;
+  box-shadow: -30px 0 60px -40px rgb(15 23 42 / 0.4);
+}
+.showroom-panel::backdrop {
+  background: rgb(15 23 42 / 0.2);
+}
+.showroom-close {
+  @apply absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full text-ink-500 hover:bg-ink-50 hover:text-ink-900 dark:hover:bg-ink-900 dark:hover:text-ink-50;
+}
+
+/* One thread (components/story/thread.tsx). */
+.thread-lens {
+  @apply sticky top-20 z-30 -mx-3 mt-8 rounded-full bg-white/85 px-3 py-2 backdrop-blur dark:bg-ink-950/85;
+}
+.thread-lens > div {
+  @apply flex-nowrap overflow-x-auto;
+  scrollbar-width: none;
+}
+.thread-lens button {
+  @apply flex-none;
+}
+.thread-mark {
+  @apply sticky top-40 self-start;
+}
+.thread-chapters {
+  @apply relative pl-10;
+}
+.thread-rail,
+.thread-fill {
+  @apply absolute bottom-0 left-2 top-3 w-0.5 bg-ink-100 dark:bg-ink-800;
+}
+.thread-fill {
+  @apply origin-top bg-brand-600 dark:bg-brand-400;
+}
+.thread-ch {
+  @apply relative pb-24;
+}
+.thread-ch::before {
   content: '';
-  @apply absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-brand-600 transition-transform duration-slow dark:bg-brand-400;
+  @apply absolute -left-[2.45rem] top-1 h-3.5 w-3.5 rounded-full border-2 border-ink-200 bg-white transition-colors dark:border-ink-700 dark:bg-ink-950;
 }
-.stage-switch a[aria-current] {
-  @apply font-medium text-ink-900 dark:text-ink-50;
+.thread-ch[data-lit]::before {
+  @apply border-brand-600 bg-brand-600 dark:border-brand-400 dark:bg-brand-400;
 }
-.stage-switch a[aria-current]::after {
-  @apply scale-x-100;
+.thread-way {
+  @apply rounded-xl bg-ink-50 px-4 py-3 text-[0.95rem] leading-snug text-ink-800 dark:bg-ink-900 dark:text-ink-100;
+  transition:
+    opacity 350ms var(--ease-out),
+    background-color 350ms var(--ease-out),
+    transform 350ms var(--ease-out);
 }
-.stage.is-pinned .stage-frame {
-  @apply h-[100svh] justify-center pb-10 pt-24;
+.thread-way[data-state='off'] {
+  opacity: 0.35;
 }
-.stage.is-pinned .stage-scenes {
-  @apply mt-10 grid gap-0;
+.thread-way[data-state='on'] {
+  @apply -translate-y-0.5 bg-brand-50 dark:bg-brand-950;
 }
-.stage.is-pinned .stage-scene {
-  grid-area: 1 / 1;
+@media (prefers-reduced-motion: reduce) {
+  .thread-fill {
+    transform: none;
+  }
+  .thread-ch::before {
+    @apply border-brand-600 bg-brand-600;
+  }
 }
-.stage.is-pinned .stage-scene:not([data-active]) {
+
+/* The wall (components/story/wall.tsx). The base is a flat grid; .is-3d is set by
+   JS at ≥768px with motion. */
+.wall-ring {
+  @apply mx-auto grid max-w-6xl grid-cols-2 gap-3 px-5 py-10 sm:grid-cols-3 lg:grid-cols-4;
+}
+.wall-card {
+  @apply flex min-h-32 flex-col gap-1.5 rounded-xl border border-ink-100 bg-white p-3.5 text-ink-900 no-underline dark:border-ink-800 dark:bg-ink-900 dark:text-ink-50;
+  box-shadow: 0 10px 30px -18px rgb(15 23 42 / 0.35);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 500ms var(--ease-out),
+    border-color 300ms;
+}
+.wall-card:focus-visible {
+  @apply outline-none ring-2 ring-brand-500;
+}
+.wall-title {
+  @apply line-clamp-3 font-serif text-lg font-bold leading-tight;
+}
+.wall-tile[data-dim] .wall-card {
+  opacity: 0.16;
+}
+.wall-tile[data-on] .wall-card {
+  @apply border-brand-600 dark:border-brand-400;
+}
+.is-3d .wall-stage {
+  @apply relative h-[620px] cursor-grab touch-pan-y select-none;
+  perspective: 900px;
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.is-3d .wall-stage:active {
+  @apply cursor-grabbing;
+}
+.is-3d .wall-ring {
+  @apply absolute left-1/2 top-1/2 block max-w-none p-0;
+  transform-style: preserve-3d;
+}
+.is-3d .wall-tile {
+  @apply absolute -ml-[6.75rem] -mt-16 w-[13.5rem];
+  transform-style: preserve-3d;
+}
+.is-3d .wall-card {
+  @apply h-32;
+}
+.is-3d .wall-tile[data-on] .wall-card {
+  transform: translateZ(70px);
+}
+.is-3d .wall-tile[data-away] {
+  opacity: 0;
   pointer-events: none;
 }
-.stage.is-pinned .stage-switch {
-  @apply mt-12;
+.wall-controls {
+  @apply mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 text-center text-sm text-ink-500 dark:text-ink-400;
 }
-[data-fact] {
-  cursor: default;
+.wall-pause {
+  @apply inline-flex items-center gap-2 rounded-full border border-ink-200 px-3 py-1.5 text-ink-700 hover:border-brand-500 dark:border-ink-700 dark:text-ink-200;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall-pause {
+    display: none;
+  }
 }
 
 /* Print stylesheet ─ optimised for the /cv page and publication detail pages.
