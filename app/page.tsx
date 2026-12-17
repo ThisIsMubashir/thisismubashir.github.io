@@ -1,13 +1,11 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { buildMetadata } from '@/lib/seo';
-import { experienceLabel, siteConfig } from '@/lib/utils';
-import { buttonClass } from '@/components/ui/button';
-import { getCourses, getCpdEntries, getProjects, getPublicationStats } from '@/lib/content';
-import { CvActions } from '@/components/cv-actions';
-import { LineObject } from '@/components/story/line-object';
+import { siteConfig } from '@/lib/utils';
+import { getCourses } from '@/lib/content';
 import { CodeRain } from '@/components/story/code-rain';
-import { Stage, type Scene } from '@/components/story/stage';
+import { Showroom } from '@/components/story/showroom';
+import { Thread } from '@/components/story/thread';
 
 export const metadata = buildMetadata({
   description: siteConfig.description,
@@ -16,98 +14,11 @@ export const metadata = buildMetadata({
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
 
-const LANGUAGES = ['Python', 'C', 'C++', 'JavaScript', 'PHP', 'Verilog', 'VHDL'];
-
-function Go({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className={buttonClass({ variant: 'primary', size: 'lg', className: 'rounded-full' })}
-    >
-      {children} <ArrowRight className="h-4 w-4" />
-    </Link>
-  );
-}
-
 export default async function HomePage() {
-  const [stats, projects, courses, cpd] = await Promise.all([
-    getPublicationStats(),
-    getProjects(),
-    getCourses(),
-    getCpdEntries(),
-  ]);
-  const talks = cpd.filter((e) => e.kind === 'talk').length;
-  const languages = new Set(
-    projects.flatMap((p) => p.tags ?? []).filter((t) => LANGUAGES.includes(t)),
-  ).size;
-
-  // Order chosen by Mubashir: educator first. Every value is computed from the site's data.
-  const scenes: Scene[] = [
-    {
-      id: 'educator',
-      name: 'Educator',
-      title: 'Educator.',
-      sentence:
-        '“I see teaching as a shared process of thinking, exploring, and making sense of ideas together.”',
-      facts: [
-        { value: experienceLabel().replace(' years', ''), label: 'years teaching' },
-        { value: String(courses.length), label: 'courses taught' },
-        { value: String(talks), label: 'talks and workshops' },
-      ],
-      actions: <Go href="/teaching/">Teaching and courses</Go>,
-    },
-    {
-      id: 'researcher',
-      name: 'Researcher',
-      title: 'Researcher.',
-      sentence:
-        'Research where security, artificial intelligence and education meet, from hardware Trojans to quantum-safe smart grids.',
-      facts:
-        stats.count > 0
-          ? [
-              { value: String(stats.count), label: 'publications' },
-              { value: String(stats.citations), label: 'citations' },
-              { value: String(stats.hIndex), label: 'h-index' },
-            ]
-          : [],
-      actions: <Go href="/publications/">Publications</Go>,
-    },
-    {
-      id: 'engineer',
-      name: 'Engineer',
-      title: 'Engineer.',
-      sentence:
-        'From Verilog and microcontroller boards to web apps and AI agents, built alongside the research and teaching.',
-      facts: [
-        { value: String(projects.length), label: 'projects' },
-        { value: String(projects.filter((p) => p.demoUrl).length), label: 'live demos' },
-        { value: String(languages), label: 'languages, Verilog to Python' },
-      ],
-      actions: <Go href="/projects/">Projects</Go>,
-    },
-    {
-      id: 'connect',
-      name: 'Let’s talk',
-      title: 'Let’s talk.',
-      sentence:
-        'Research collaborations, supervision, guest talks or industry projects: I’m happy to hear about them.',
-      facts: [],
-      actions: (
-        <>
-          <Go href="/contact/">Get in touch</Go>
-          <Link
-            href="/cv/"
-            className={buttonClass({ variant: 'secondary', size: 'lg', className: 'rounded-full' })}
-          >
-            CV
-          </Link>
-          <CvActions />
-        </>
-      ),
-    },
-  ];
+  const courses = new Set((await getCourses()).map((c) => c.name)).size;
 
   const pages = [
+    ['/work/', 'All work', 'Every paper, project, course and talk on one wall you can turn.'],
     ['/about/', 'About', 'The path from Pakistan to Australia to Bahrain, and the tools I use.'],
     ['/teaching/', 'Teaching', 'How I teach, and every course by level and area.'],
     ['/publications/', 'Publications', 'Papers with search, filters, citations and DOIs.'],
@@ -120,8 +31,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <LineObject />
-
       <CodeRain
         words={[
           { href: '/publications/', word: 'Publications' },
@@ -162,7 +71,10 @@ export default async function HomePage() {
         </p>
       </CodeRain>
 
-      <Stage scenes={scenes} />
+      <div id="roles">
+        <Showroom />
+      </div>
+      <Thread courses={courses} />
 
       <section
         id="explore"
