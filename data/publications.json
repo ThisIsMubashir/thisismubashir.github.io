@@ -249,8 +249,7 @@
       "hardware Trojan",
       "Network-on-Chip",
       "MPSoC",
-      "packet leak",
-      "covert channel"
+      "packet leak"
     ],
     "bibtex": "@inproceedings{hussain2017packetleak,\n  title={Packet Leak Detection on Hardware-Trojan Infected NoCs for MPSoC Systems},\n  author={Hussain, Mubashir and Guo, Hui},\n  booktitle={International Conference on Cryptography, Security and Privacy},\n  year={2017},\n  pages={85--90},\n  doi={10.1145/3058060.3058061}\n}",
     "pages": "85–90",
