@@ -24,11 +24,13 @@ function joinNames(names: string[], last: string) {
 export function formatCitation(p: Publication, style: Style): string {
   const link = p.doi ? `https://doi.org/${p.doi}` : (p.url ?? '');
   const names = p.authors.map(surnameInitials);
+  const volume = p.volume ? `, ${p.volume}${p.issue ? `(${p.issue})` : ''}` : '';
+  const venue = `${p.venue ?? ''}${volume}${p.pages ? `, ${p.pages}` : ''}`;
   if (style === 'APA') {
-    return `${joinNames(names, names.length > 2 ? ', & ' : ' & ')} (${p.year}). ${p.title}. ${p.venue ?? ''}.${link ? ` ${link}` : ''}`;
+    return `${joinNames(names, names.length > 2 ? ', & ' : ' & ')} (${p.year}). ${p.title}. ${venue}.${link ? ` ${link}` : ''}`;
   }
   if (style === 'Harvard') {
-    return `${joinNames(names, ' and ')} (${p.year}) '${p.title}', ${p.venue ?? ''}.${link ? ` Available at: ${link}.` : ''}`;
+    return `${joinNames(names, ' and ')} (${p.year}) '${p.title}', ${venue}.${link ? ` Available at: ${link}.` : ''}`;
   }
   return (
     p.bibtex ??

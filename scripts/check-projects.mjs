@@ -1,5 +1,5 @@
 /**
- * Regression checks for the Projects section. Run: `npm run check`
+ * Regression checks for the data, search and small pure helpers. Run: `npm run check`
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -48,10 +48,23 @@ for (const name of ['projects', 'cpd', 'courses']) {
   }
 }
 
-// 2. Every CSP copy must allow the GitHub contribution graph host.
-for (const file of ['next.config.mjs', 'public/_headers']) {
-  const imgSrc = readFileSync(new URL(file, root), 'utf8').match(/img-src[^;"]*/)?.[0] ?? '';
-  assert.match(imgSrc, /ghchart\.rshah\.org/, `${file} CSP img-src blocks ghchart`);
+// 2. Publications: the BibTeX people copy must agree with the record shown on the page, and
+//    nothing may be labelled an abstract unless it is the publisher's (we only write summaries).
+const pubs = JSON.parse(readFileSync(new URL('data/publications.json', root), 'utf8'));
+const plain = (s) => s.replace(/[{}]/g, '').replace(/–|--/g, '-').toLowerCase();
+for (const p of pubs) {
+  const field = (k) => p.bibtex.match(new RegExp(`\\n\\s*${k}=\\{(.*)\\}`))?.[1] ?? '';
+  assert.ok(!('abstract' in p), `${p.slug}: use "summary"; it must match the published abstract`);
+  assert.equal(plain(field('title')), plain(p.title), `${p.slug}: BibTeX title differs`);
+  assert.equal(field('year'), String(p.year), `${p.slug}: BibTeX year differs`);
+  assert.equal(field('doi').toLowerCase(), (p.doi ?? '').toLowerCase(), `${p.slug}: BibTeX DOI`);
+  assert.deepEqual(
+    field('author').split(' and ').map((a) => a.split(', ').reverse().join(' ')),
+    p.authors,
+    `${p.slug}: BibTeX authors or their order differ`,
+  );
+  for (const [k, v] of [['volume', p.volume], ['number', p.issue], ['pages', p.pages]])
+    if (v) assert.equal(plain(field(k)), plain(v), `${p.slug}: BibTeX ${k} differs`);
 }
 
 // 3. The server can't know the visitor's theme, so ThemeToggle's SSR label must not
@@ -70,5 +83,23 @@ assert.equal(yearsSince(since, new Date(2026, 11, 1)), 13, 'Dec 2026 → 13 year
 // 5. JSON-LD output can never close its <script> tag.
 const { jsonLd } = await import('@/lib/seo');
 assert.ok(!jsonLd({ x: '</script><script>alert(1)</script>' }).includes('<'), 'jsonLd must escape <');
+
+// 6. Site search: titles beat hidden text, every word must match, accents are ignored.
+const { searchItems } = await import('@/lib/search');
+const found = (q) =>
+  searchItems(
+    [
+      { kind: 'Page', title: 'CV', href: '/cv/', text: 'résumé' },
+      { kind: 'Paper', title: 'Smart grids', href: '/a/', text: 'security' },
+      { kind: 'Paper', title: 'Network planning for grid security', href: '/c/', text: '' },
+      { kind: 'Course', title: 'Network Security', href: '/b/', text: 'cyber' },
+    ],
+    q,
+  ).map((i) => i.href);
+assert.deepEqual(found('security'), ['/c/', '/b/', '/a/']);
+assert.deepEqual(found('network security'), ['/b/', '/c/']);
+assert.deepEqual(found('security grids smart'), ['/a/']);
+assert.deepEqual(found('resume'), ['/cv/']);
+assert.deepEqual(found('zzz'), []);
 
 console.log('check-projects: all passed');

@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { buttonClass } from '@/components/ui/button';
 import { BibTexBlock } from '@/components/bibtex-block';
 import { getProjects, getPublication, getPublicationSlugs } from '@/lib/content';
-import { buildMetadata, jsonLd } from '@/lib/seo';
+import { PERSON_ID, buildMetadata, jsonLd } from '@/lib/seo';
 import { siteConfig } from '@/lib/utils';
 
 export const dynamicParams = false;
@@ -19,15 +19,40 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const pub = await getPublication(slug);
   if (!pub) return buildMetadata({ title: 'Publication not found', path: `/publications/${slug}` });
-  return buildMetadata({
+  const base = buildMetadata({
     title: pub.title,
     absoluteTitle: true,
     description:
-      (pub.abstract ?? pub.summary)?.slice(0, 157).replace(/\s+\S*$/, '…') ??
+      pub.summary?.slice(0, 157).replace(/\s+\S*$/, '…') ??
       `${pub.venue ?? ''}, ${pub.year}`,
     path: `/publications/${slug}`,
     image: `/publications/${slug}/og.png`,
   });
+  // Highwire tags: Zotero, Mendeley and Google Scholar read these to import the paper.
+  const isJournal = pub.type === 'journal';
+  const [firstPage, lastPage] = pub.pages?.split('–') ?? [];
+  const cite: Record<string, string | string[] | undefined> = {
+    citation_title: pub.title,
+    citation_author: pub.authors,
+    citation_publication_date: String(pub.year),
+    citation_doi: pub.doi,
+    citation_journal_title: isJournal ? pub.venue : undefined,
+    citation_conference_title: pub.type === 'conference' ? pub.venue : undefined,
+    citation_inbook_title: pub.type === 'chapter' ? pub.venue : undefined,
+    citation_dissertation_institution: pub.type === 'thesis' ? 'UNSW Sydney' : undefined,
+    citation_volume: pub.volume,
+    citation_issue: pub.issue,
+    citation_firstpage: firstPage,
+    citation_lastpage: lastPage,
+    citation_pdf_url: pub.oaUrl,
+  };
+  return {
+    ...base,
+    other: Object.fromEntries(Object.entries(cite).filter(([, v]) => v !== undefined)) as Record<
+      string,
+      string | string[]
+    >,
+  };
 }
 
 const typeLabels: Record<string, string> = {
@@ -35,6 +60,7 @@ const typeLabels: Record<string, string> = {
   conference: 'Conference',
   chapter: 'Chapter',
   preprint: 'Preprint',
+  thesis: 'PhD thesis',
 };
 
 export default async function PublicationDetail({ params }: { params: Promise<{ slug: string }> }) {
@@ -48,14 +74,21 @@ export default async function PublicationDetail({ params }: { params: Promise<{ 
 
   const scholarlyArticleJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'ScholarlyArticle',
+    '@type':
+      pub.type === 'thesis' ? 'Thesis' : pub.type === 'chapter' ? 'Chapter' : 'ScholarlyArticle',
     headline: pub.title,
-    author: pub.authors.map((name) => ({ '@type': 'Person', name })),
+    author: pub.authors.map((name) =>
+      name === 'Mubashir Hussain'
+        ? { '@type': 'Person', '@id': PERSON_ID, name }
+        : { '@type': 'Person', name },
+    ),
     datePublished: pub.year?.toString(),
-    publisher: pub.venue,
+    isPartOf: pub.venue ? { '@type': 'CreativeWork', name: pub.venue } : undefined,
+    pagination: pub.pages,
     identifier: pub.doi ? `https://doi.org/${pub.doi}` : undefined,
+    sameAs: pub.doi ? `https://doi.org/${pub.doi}` : pub.url,
     url: `${siteConfig.url}/publications/${slug}/`,
-    abstract: pub.abstract,
+    description: pub.summary,
     keywords: pub.keywords?.join(', '),
   };
 
@@ -77,7 +110,7 @@ export default async function PublicationDetail({ params }: { params: Promise<{ 
             {pub.year && <Badge tone="neutral">{pub.year}</Badge>}
           </div>
 
-          <h1 className="mt-4 text-balance text-3xl tracking-tightish sm:text-4xl">{pub.title}</h1>
+          <h1 className="mt-4 text-balance font-serif text-3xl font-bold tracking-tight sm:text-5xl">{pub.title}</h1>
 
           <p className="mt-3 text-ink-500 dark:text-ink-300">
             {pub.authors.map((a, i) => (
@@ -94,7 +127,14 @@ export default async function PublicationDetail({ params }: { params: Promise<{ 
             ))}
           </p>
 
-          {pub.venue && <p className="mt-1 italic text-ink-500 dark:text-ink-300">{pub.venue}</p>}
+          {pub.venue && (
+            <p className="mt-1 text-ink-500 dark:text-ink-300">
+              <span className="italic">{pub.venue}</span>
+              {pub.volume && `, vol. ${pub.volume}`}
+              {pub.issue && `, no. ${pub.issue}`}
+              {pub.pages && `, pp. ${pub.pages}`}
+            </p>
+          )}
 
           <div className="mt-5 flex flex-wrap gap-2">
             {pub.doi && (
@@ -114,21 +154,30 @@ export default async function PublicationDetail({ params }: { params: Promise<{ 
                 href={pub.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={buttonClass({ variant: 'secondary', size: 'sm' })}
+                className={buttonClass({ variant: 'primary', size: 'sm' })}
               >
                 {' '}
                 <ExternalLink className="h-3.5 w-3.5" /> Read online
               </a>
             )}
-            {/* PDF link: add a `pdf` field to the publication when available */}
+            {pub.oaUrl && (
+              <a
+                href={pub.oaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClass({ variant: 'secondary', size: 'sm' })}
+              >
+                <FileText className="h-3.5 w-3.5" /> Free PDF
+              </a>
+            )}
           </div>
         </header>
 
-        {(pub.abstract ?? pub.summary) && (
+        {pub.summary && (
           <section className="mt-10">
-            <h2 className="subsection-title">{pub.abstract ? 'Abstract' : 'Summary'}</h2>
-            <p className="mt-2 text-pretty leading-relaxed text-ink-700 dark:text-ink-200">
-              {pub.abstract ?? pub.summary}
+            <h2 className="subsection-title">Summary</h2>
+            <p className="mt-2 max-w-[68ch] text-pretty text-lg leading-relaxed text-ink-700 dark:text-ink-200">
+              {pub.summary}
             </p>
           </section>
         )}

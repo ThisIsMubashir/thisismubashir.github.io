@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { getProject, getProjectSlugs } from '@/lib/content';
+import { siteConfig } from '@/lib/utils';
 
 // Node runtime (default) + force-static so generateStaticParams pre-renders
 // these PNGs at build time for `output: 'export'`. Don't add runtime = 'edge'.
@@ -69,7 +70,7 @@ export default async function ProjectOgImage({ params }: { params: Promise<{ slu
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           {tags && <div style={{ fontSize: 18, color: '#94a4ff' }}>{tags}</div>}
-          <div style={{ fontSize: 18, color: '#94a4ff' }}>mubashirhussain.com / projects</div>
+          <div style={{ fontSize: 18, color: '#94a4ff' }}>{`${new URL(siteConfig.url).host}/projects`}</div>
         </div>
       </div>
     ),

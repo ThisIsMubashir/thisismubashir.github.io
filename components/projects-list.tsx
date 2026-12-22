@@ -38,6 +38,7 @@ export function ProjectsList({ projects }: Props) {
         </div>
       </div>
 
+      <h2 className="sr-only">Project list</h2>
       {filtered.length === 0 ? (
         <p className="rounded-lg border border-dashed border-ink-200 p-6 text-center text-sm text-ink-500 dark:border-ink-700 dark:text-ink-300">
           No projects match that tag.

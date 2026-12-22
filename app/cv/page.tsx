@@ -27,6 +27,7 @@ const typeLabels: Record<string, string> = {
   conference: 'Conference',
   chapter: 'Book chapter',
   preprint: 'Preprint',
+  thesis: 'PhD thesis',
 };
 
 const item = 'text-sm text-ink-700 dark:text-ink-200';
@@ -201,7 +202,7 @@ export default async function CvPage() {
         <Row
           title="Research contributions"
           href="/publications/"
-          linkLabel="Publications with abstracts & citations"
+          linkLabel="Publications with summaries & citations"
         >
           <Preview
             className="space-y-3"

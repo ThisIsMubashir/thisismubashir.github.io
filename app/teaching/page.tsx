@@ -1,7 +1,9 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { SectionHeading } from '@/components/section-heading';
 import { buildMetadata } from '@/lib/seo';
 import { experienceLabel } from '@/lib/utils';
-import { getCourses } from '@/lib/content';
+import { getCourses, getCpdEntries, getProject } from '@/lib/content';
 import { TeachingAreas } from '@/components/teaching-areas';
 
 export const metadata = buildMetadata({
@@ -11,8 +13,17 @@ export const metadata = buildMetadata({
   path: '/teaching',
 });
 
+/** Things students work with, all described in data/projects.json. */
+const TOOLS = [
+  'student-contribution-playground',
+  'pic-micro-dev-kit',
+  'single-cycle-pipelined-processor',
+];
+
 export default async function TeachingPage() {
-  const courses = await getCourses();
+  const [courses, cpd] = await Promise.all([getCourses(), getCpdEntries()]);
+  const tools = (await Promise.all(TOOLS.map(getProject))).filter((p) => p !== null);
+  const outreach = cpd.filter((e) => e.kind === 'outreach' && e.summary).slice(0, 4);
 
   return (
     <>
@@ -28,7 +39,68 @@ export default async function TeachingPage() {
         </blockquote>
       </section>
 
-      <section className="prose prose-neutral mt-10 dark:prose-invert">
+      <section id="courses" className="mt-14 scroll-mt-24">
+        <h2 className="section-title">Courses</h2>
+        <p className="mt-1 max-w-2xl text-ink-600 dark:text-ink-300">
+          {new Set(courses.map((c) => c.name)).size} subjects at undergraduate (UG) and postgraduate
+          (PG) level, grouped by area.
+        </p>
+
+        <div className="mt-6">
+          <TeachingAreas courses={courses} />
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <h2 className="section-title">What students work with</h2>
+        <p className="mt-1 max-w-2xl text-ink-600 dark:text-ink-300">
+          Tools I built so practice happens on real hardware and real codebases.
+        </p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+          {tools.map((p) => (
+            <li key={p.slug}>
+              <Link
+                href={`/projects/${p.slug}/`}
+                className="surface surface-hover group flex h-full flex-col p-5 no-underline"
+              >
+                <h3 className="card-title">{p.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
+                  {p.summary}
+                </p>
+                <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-brand-700 dark:text-brand-300">
+                  Open the project
+                  <ArrowRight
+                    aria-hidden
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-16">
+        <h2 className="section-title">Beyond the lecture</h2>
+        <ul className="mt-4 divide-y divide-ink-100 border-y border-ink-100 dark:divide-ink-800 dark:border-ink-800">
+          {outreach.map((e) => (
+            <li key={e.slug} className="grid gap-1 py-5 sm:grid-cols-[4rem_1fr] sm:gap-6">
+              <p className="tabular-nums text-ink-500 dark:text-ink-400">{e.year}</p>
+              <div>
+                <h3 className="card-title !text-lg">{e.title}</h3>
+                <p className="mt-1 max-w-[68ch] text-ink-600 dark:text-ink-300">{e.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4">
+          <Link href="/cpd/" className="font-medium text-brand-700 dark:text-brand-300">
+            All talks, outreach and professional development
+          </Link>
+        </p>
+      </section>
+
+      <section className="prose prose-neutral mt-16 dark:prose-invert">
         <h2>Philosophy</h2>
         <p>
           Learning is not something that is simply delivered in a classroom; it is something that
@@ -59,18 +131,6 @@ export default async function TeachingPage() {
           solutions. I see success in teaching not when students repeat what I have said, but when
           they no longer need me to guide every step of their thinking.
         </p>
-      </section>
-
-      <section className="mt-14">
-        <h2 className="section-title">Courses</h2>
-        <p className="mt-1 max-w-2xl text-sm text-ink-500 dark:text-ink-300">
-          Subjects taught at undergraduate (UG) and postgraduate (PG) level, grouped by area — open
-          an area to see its subjects.
-        </p>
-
-        <div className="mt-8">
-          <TeachingAreas courses={courses} collapsible />
-        </div>
       </section>
     </>
   );

@@ -9,6 +9,7 @@ export function Footer() {
       <nav aria-label="All pages" className="container-wide mb-8">
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {[
+            ['/work/', 'All work'],
             ['/about/', 'About'],
             ['/publications/', 'Publications'],
             ['/projects/', 'Projects'],

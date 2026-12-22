@@ -117,7 +117,15 @@ export default function AboutPage() {
                   <li key={item.name}>
                     <Badge tone={row.layer === 'Currently learning' ? 'brand' : 'neutral'}>
                       {item.icon && (
-                        <i className={`${item.icon} mr-1 text-sm`} aria-hidden="true" />
+                        // eslint-disable-next-line @next/next/no-img-element -- a 14px local SVG
+                        <img
+                          src={`/logos/tech/${item.icon}.svg`}
+                          alt=""
+                          width={14}
+                          height={14}
+                          loading="lazy"
+                          className="mr-1.5 inline-block h-3.5 w-3.5"
+                        />
                       )}
                       {item.name}
                     </Badge>

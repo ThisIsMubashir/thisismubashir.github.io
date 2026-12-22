@@ -16,20 +16,23 @@ import metricsData from '@/data/metrics.json';
 // Types
 // ---------------------------------------------------------------------------
 
-export type PublicationType = 'journal' | 'conference' | 'chapter' | 'preprint';
+export type PublicationType = 'journal' | 'conference' | 'chapter' | 'preprint' | 'thesis';
 
 export interface Publication {
   slug: string;
   title: string;
   authors: string[];
   venue?: string;
+  volume?: string;
+  issue?: string;
+  pages?: string; // "1217–1233"
   year: number;
   type?: PublicationType;
   status?: 'submitted' | 'in-press' | 'published';
   doi?: string;
   url?: string;
-  abstract?: string;
-  summary?: string; // our own plain-language summary, shown when there is no publisher abstract
+  /** Our own plain-language summary. Every claim and number must be in the published abstract. */
+  summary?: string;
   keywords?: string[];
   bibtex?: string;
   featured?: boolean;
@@ -62,7 +65,7 @@ export interface PublicationStats {
  */
 export interface Skill {
   name: string;
-  icon?: string; // devicon class
+  icon?: string; // file in public/logos/tech (devicon, MIT)
   key?: boolean;
 }
 export const SKILLS: { layer: string; items: Skill[] }[] = [
@@ -84,25 +87,25 @@ export const SKILLS: { layer: string; items: Skill[] }[] = [
       { name: 'Generative AI in education', key: true },
       { name: 'Meta-heuristic optimisation' },
       { name: 'AI-assisted development' },
-      { name: 'MySQL', icon: 'devicon-mysql-plain colored' },
-      { name: 'MongoDB', icon: 'devicon-mongodb-plain colored' },
+      { name: 'MySQL', icon: 'mysql' },
+      { name: 'MongoDB', icon: 'mongodb' },
       { name: 'Relational + non-relational design' },
     ],
   },
   {
     layer: 'Software',
     items: [
-      { name: 'Python', icon: 'devicon-python-plain colored', key: true },
-      { name: 'C', icon: 'devicon-c-plain colored' },
-      { name: 'C++', icon: 'devicon-cplusplus-plain colored' },
-      { name: 'Java', icon: 'devicon-java-plain colored' },
-      { name: 'JavaScript', icon: 'devicon-javascript-plain colored' },
-      { name: 'PHP', icon: 'devicon-php-plain colored' },
-      { name: 'React / Next.js', icon: 'devicon-react-original colored' },
-      { name: 'Git & GitHub', icon: 'devicon-git-plain colored' },
+      { name: 'Python', icon: 'python', key: true },
+      { name: 'C', icon: 'c' },
+      { name: 'C++', icon: 'cplusplus' },
+      { name: 'Java', icon: 'java' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'PHP', icon: 'php' },
+      { name: 'React / Next.js', icon: 'react' },
+      { name: 'Git & GitHub', icon: 'git' },
       { name: 'CI/CD' },
       { name: 'Software testing & QA' },
-      { name: 'Cloud (AWS)', icon: 'devicon-amazonwebservices-plain colored' },
+      { name: 'Cloud (AWS)', icon: 'amazonwebservices' },
     ],
   },
   {
@@ -253,11 +256,12 @@ export async function getPublications(): Promise<Publication[]> {
 
 /** Headline numbers for the publications page. h-index / i10 are over the listed works. */
 export async function getPublicationStats(): Promise<PublicationStats> {
-  const cites = publications.map((p) => p.citations ?? 0).sort((a, b) => b - a);
+  const papers = publications.filter((p) => p.type !== 'thesis');
+  const cites = papers.map((p) => p.citations ?? 0).sort((a, b) => b - a);
   const sdgs = new Map<number, string>();
   for (const p of publications) for (const g of p.sdgs ?? []) sdgs.set(g.id, g.name);
   return {
-    count: publications.length,
+    count: papers.length,
     citations: cites.reduce((a, b) => a + b, 0),
     hIndex: cites.filter((c, i) => c >= i + 1).length,
     i10: cites.filter((c) => c >= 10).length,

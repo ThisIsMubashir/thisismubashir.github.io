@@ -34,9 +34,9 @@ export default async function WorkPage() {
   ]);
 
   const papers: WallItem[] = pubs.map((p) => ({
-    kind: 'Paper',
+    kind: p.type === 'thesis' ? 'Thesis' : 'Paper',
     title: p.title,
-    meta: `${p.year}, ${p.type}`,
+    meta: p.type === 'thesis' ? `${p.year}, UNSW Sydney` : `${p.year}, ${p.type}`,
     href: `/publications/${p.slug}/`,
     for: /learning|education/i.test(p.title)
       ? ['researcher', 'student', 'employer']
@@ -82,7 +82,7 @@ export default async function WorkPage() {
           Everything, on one wall.
         </h1>
         <p className="mx-auto mt-4 max-w-[60ch] text-lg text-ink-600 dark:text-ink-300">
-          {papers.length} papers, {built.length} projects, {taught.length} courses and {done.length}{' '}
+          {pubs.filter((p) => p.type !== 'thesis').length} papers, a PhD thesis, {built.length} projects, {taught.length} courses and {done.length}{' '}
           talks, reviews and certifications.
         </p>
         <LensChips label="Show me what matters to a" className="mt-6 justify-center" />

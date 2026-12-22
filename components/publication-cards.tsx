@@ -10,6 +10,7 @@ const typeLabels: Record<string, string> = {
   conference: 'Conference',
   chapter: 'Book chapter',
   preprint: 'Preprint',
+  thesis: 'PhD thesis',
 };
 
 /**
@@ -17,7 +18,6 @@ const typeLabels: Record<string, string> = {
  * "Cite" opens APA / Harvard / BibTeX.
  */
 export function PublicationCard({ pub: p }: { pub: Publication }) {
-  const text = p.abstract ?? p.summary;
   const href = p.doi ? `https://doi.org/${p.doi}` : p.url;
   return (
     <article className="surface surface-hover p-6 sm:p-8">
@@ -67,9 +67,9 @@ export function PublicationCard({ pub: p }: { pub: Publication }) {
         )}
       </h3>
       {p.venue && <p className="mt-2 text-sm italic text-ink-500 dark:text-ink-400">{p.venue}</p>}
-      {text && (
+      {p.summary && (
         <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-          {text}
+          {p.summary}
         </p>
       )}
 
@@ -124,7 +124,7 @@ export function PublicationCard({ pub: p }: { pub: Publication }) {
                 rel="noopener noreferrer"
                 className="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-brand-700 no-underline dark:text-brand-300"
               >
-                {p.doi ? 'Read paper (DOI)' : 'Read paper'}
+                {p.type === 'thesis' ? 'Read thesis' : p.doi ? 'Read paper (DOI)' : 'Read paper'}
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             )

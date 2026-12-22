@@ -47,12 +47,12 @@ const EXHIBITS: Exhibit[] = [
   {
     icon: Gamepad2,
     label: 'Book chapter, 2024',
-    title: 'Do games teach programming better?',
-    text: 'A study of game-based learning in programming courses, and what it changed for students.',
+    title: 'Can games help teach programming?',
+    text: 'A chapter on game-based learning and gamification: how they can lift engagement and practice where lectures alone fall short.',
     ways: {
       student: 'Why some of my classes feel like a game.',
-      researcher: 'Evidence on game-based learning in computing.',
-      employer: 'Teaching that is measured, not assumed.',
+      researcher: 'An overview of game-based learning in computing education.',
+      employer: 'Teaching that draws on published practice.',
     },
     href: '/publications/game-based-learning-programming-2024/',
     cta: 'Read the chapter',

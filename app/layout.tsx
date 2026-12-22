@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Crimson_Pro, Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Nav } from '@/components/nav';
 import { Footer } from '@/components/footer';
@@ -9,15 +9,20 @@ import { PointerSpotlight } from '@/components/pointer-spotlight';
 import { buildMetadata, jsonLd, personJsonLd } from '@/lib/seo';
 import './globals.css';
 
-// Self-hosted at build time: no request to Google, preloaded, and a size-matched fallback,
-// so a first visit never shows Times New Roman in the hero.
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const crimson = Crimson_Pro({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+// The font files are in the repo, so a build never depends on Google (see app/fonts/README.md).
+// Preloaded with a size-matched fallback: a first visit never shows Times New Roman in the hero.
+const inter = localFont({
+  src: './fonts/inter-latin-wght-normal.woff2',
+  weight: '100 900',
+  variable: '--font-inter',
+  display: 'swap',
+});
+const crimson = localFont({
+  src: './fonts/crimson-pro-latin-wght-normal.woff2',
+  weight: '200 900',
   variable: '--font-crimson',
   display: 'swap',
+  adjustFontFallback: 'Times New Roman',
 });
 
 export const metadata: Metadata = buildMetadata();
@@ -32,7 +37,7 @@ export const viewport: Viewport = {
 };
 
 const CSP =
-  "default-src 'self'; script-src 'self' 'unsafe-inline' plausible.io; style-src 'self' 'unsafe-inline' cdn.jsdelivr.net; font-src 'self' cdn.jsdelivr.net; img-src 'self' data: ghchart.rshah.org; connect-src 'self' plausible.io; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests";
+  "default-src 'self'; script-src 'self' 'unsafe-inline' plausible.io; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: ghchart.rshah.org; connect-src 'self' plausible.io; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -43,12 +48,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             applies: Pages ignores _headers files, and next.config headers() don't run under static export. */}
         <meta httpEquiv="Content-Security-Policy" content={CSP} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/devicon.min.css"
-          integrity="sha384-IFjxIKlvgyAc/5tXXd/XhJ3PLi4dLuAR1AfVgwcTAQzexIouhxg2ebx3Nh1Zi/59"
-          crossOrigin="anonymous"
-        />
       </head>
       <body>
         <BackgroundRain />

@@ -28,7 +28,7 @@ export function TeachingAreas({
         <li key={c.code} className="flex items-start justify-between gap-3">
           <span className="text-sm text-ink-700 dark:text-ink-200">{c.name}</span>
           <span
-            className="shrink-0 pt-0.5 font-mono text-[10px] font-medium tracking-wider text-ink-400 dark:text-ink-500"
+            className="shrink-0 pt-0.5 text-xs font-medium text-ink-600 dark:text-ink-300"
             title={c.level === 'PG' ? 'Postgraduate' : 'Undergraduate'}
           >
             {c.level}

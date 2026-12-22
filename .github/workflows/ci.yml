@@ -31,6 +31,9 @@ jobs:
       - name: Type-check
         run: pnpm typecheck
 
+      - name: Data and helper checks
+        run: pnpm check
+
       - name: Build (smoke)
         run: pnpm build
         env:

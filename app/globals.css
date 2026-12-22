@@ -218,16 +218,7 @@
   }
 }
 
-/* Marquee: pauses on hover, keyboard focus or the pause button; static for reduced motion. */
-.marquee-track:hover,
-.marquee-track:focus-within,
-.marquee-track[data-paused] {
-  animation-play-state: paused;
-}
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none !important;
-  }
   .motion-only {
     display: none;
   }
@@ -369,7 +360,7 @@ body {
   --rain: 165 180 255;
 }
 .rain {
-  @apply relative -mt-10 flex min-h-[calc(100svh-4.5rem)] items-center justify-center text-center sm:-mt-16;
+  @apply relative -mt-10 flex min-h-[calc(100svh-4.5rem)] flex-col items-center text-center sm:-mt-16;
 }
 .bg-rain {
   @apply pointer-events-none fixed inset-0 -z-10 h-full w-full;
@@ -384,10 +375,20 @@ body {
   );
 }
 .rain-copy {
-  @apply relative mx-auto flex max-w-[min(100%,58rem)] flex-col items-center;
+  @apply relative m-auto flex max-w-[min(100%,58rem)] flex-col items-center pt-10;
+}
+/* Key facts under the menu: a quiet row, two by two on phones. */
+.hero-facts {
+  @apply mt-12 grid w-full max-w-3xl grid-cols-2 gap-x-6 gap-y-6 border-t border-ink-200 pt-7 dark:border-ink-800 sm:grid-cols-4;
 }
 .scroll-cue {
-  @apply absolute bottom-6 left-1/2 grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full border border-ink-200 bg-white/80 text-ink-600 backdrop-blur transition-colors hover:border-brand-500 hover:text-brand-700 dark:border-ink-700 dark:bg-ink-900/70 dark:text-ink-300 dark:hover:text-brand-300;
+  @apply my-6 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink-200 bg-white/80 text-ink-600 backdrop-blur transition-colors hover:border-brand-500 hover:text-brand-700 dark:border-ink-700 dark:bg-ink-900/70 dark:text-ink-300 dark:hover:text-brand-300;
+}
+/* Short windows: tighten the facts so the scroll cue stays on the first screen. */
+@media (max-height: 819px) {
+  .hero-facts {
+    @apply mt-8 pt-5;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .scroll-cue svg {
@@ -746,4 +747,29 @@ body {
   opacity: 0;
   transform: scale(0.8);
   filter: blur(2px);
+}
+
+/* Site search (components/site-search.tsx). Opens instantly: it is used from the keyboard. */
+.search-panel {
+  @apply mx-auto mb-auto mt-[12svh] w-[min(40rem,92vw)] overflow-hidden rounded-2xl border border-ink-200 bg-white p-0 text-ink-900 shadow-[0_30px_80px_-20px_rgb(15_23_42/0.45)] dark:border-ink-700 dark:bg-ink-900 dark:text-ink-50;
+  max-height: 76svh;
+}
+.search-panel[open] {
+  @apply flex flex-col;
+}
+.search-panel::backdrop {
+  background: rgb(15 23 42 / 0.4);
+}
+/* 16px text or larger, so iOS does not zoom the page when the field takes focus. */
+.search-field {
+  @apply h-14 w-full min-w-0 bg-transparent text-lg outline-none ring-0 placeholder:text-ink-500 focus-visible:ring-0 focus-visible:ring-offset-0 dark:placeholder:text-ink-400;
+}
+.search-results {
+  @apply min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-3 pt-1;
+}
+.search-option {
+  @apply flex cursor-pointer items-baseline gap-4 rounded-lg px-3 py-2.5 leading-snug;
+}
+.search-option[aria-selected='true'] {
+  @apply bg-brand-50 text-brand-900 dark:bg-ink-800 dark:text-white;
 }

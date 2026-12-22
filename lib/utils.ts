@@ -24,7 +24,6 @@ export const experienceLabel = () => `${yearsSince(TEACHING_SINCE)}+ years`;
 export const siteConfig = {
   name: 'Dr. Mubashir Hussain',
   shortName: 'Mubashir Hussain',
-  tagline: 'Computer Engineer · Academic · Educator',
   title: 'Dr Mubashir Hussain — Lecturer in Security, AI & Teaching',
   description:
     `Lecturer at the University of Strathclyde (Bahrain) with ${experienceLabel()} of teaching and ` +
