@@ -13,7 +13,13 @@ interface Props {
 type SortOrder = 'Newest' | 'Most cited';
 const SORTS: readonly SortOrder[] = ['Newest', 'Most cited'];
 
-const typeOrder: readonly PublicationType[] = ['journal', 'conference', 'chapter', 'preprint'];
+const typeOrder: readonly PublicationType[] = [
+  'journal',
+  'conference',
+  'chapter',
+  'thesis',
+  'preprint',
+];
 
 export function PublicationsList({ publications }: Props) {
   const [year, setYear] = useState<string | null>(null);

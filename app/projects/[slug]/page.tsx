@@ -50,7 +50,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             {project.aiAssisted && <Badge tone="info">Built with AI assistance</Badge>}
           </div>
 
-          <h1 className="mt-4 text-balance text-3xl tracking-tightish sm:text-4xl">
+          <h1 className="mt-4 text-balance font-serif text-3xl font-bold tracking-tight sm:text-5xl">
             {project.title}
           </h1>
 

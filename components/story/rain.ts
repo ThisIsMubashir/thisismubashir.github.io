@@ -1,4 +1,4 @@
-import { MOTION_OK } from '@/components/motion/gsap';
+import { MOTION_OK } from '@/components/motion/media';
 
 const CELL = 18; // px between columns and between characters
 const FPS = 30;

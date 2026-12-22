@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { GraduationCap, Linkedin, Mail } from 'lucide-react';
 import { SectionHeading } from '@/components/section-heading';
 import { buttonClass } from '@/components/ui/button';
@@ -12,6 +11,58 @@ export const metadata = buildMetadata({
   path: '/contact',
 });
 
+interface Route {
+  title: string;
+  text: string;
+  include: string[];
+  action: string;
+  subject: string;
+}
+
+const ROUTES: Route[] = [
+  {
+    title: 'I’m a student',
+    text: 'Supervision, a project idea, or a question about something I teach.',
+    include: [
+      'Your degree and year',
+      'The topic, in two or three sentences',
+      'When you need to start',
+    ],
+    action: 'Ask about supervision',
+    subject: 'Student enquiry',
+  },
+  {
+    title: 'I’m a researcher',
+    text: 'Joint papers and projects in security, AI, or teaching and learning.',
+    include: [
+      'The question you want to answer',
+      'What each of us would bring',
+      'Any deadline or call',
+    ],
+    action: 'Propose a collaboration',
+    subject: 'Research collaboration',
+  },
+  {
+    title: 'I’m organising an event',
+    text: 'Talks and workshops for universities, schools and professional groups.',
+    include: ['The audience and its size', 'Date, place and format', 'The topic you have in mind'],
+    action: 'Invite me to speak',
+    subject: 'Invitation to speak',
+  },
+  {
+    title: 'I’m from industry or hiring',
+    text: 'Industry projects tied to teaching, and academic leadership or curriculum roles.',
+    include: ['Your organisation', 'The role or the problem', 'Your timeline'],
+    action: 'Start a conversation',
+    subject: 'Industry or role enquiry',
+  },
+];
+
+const mailto = (r: Route) =>
+  `mailto:${siteConfig.authorEmail}?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(
+    `Hello Dr Hussain,\r\n\r\n${r.include.map((x) => `${x}:\r\n`).join('\r\n')}`,
+  )}`;
+
 export default function ContactPage() {
   return (
     <>
@@ -21,46 +72,64 @@ export default function ContactPage() {
       />
 
       <div className="mt-2 space-y-10">
-        <p className="text-pretty text-lg text-ink-700 dark:text-ink-200">
-          Best for collaborations, talks, supervision queries, industry partnerships, or saying
-          hello.{' '}
-          {siteConfig.calendarUrl ? (
-            <>
-              For a short intro chat,{' '}
-              <a href={siteConfig.calendarUrl} target="_blank" rel="noopener noreferrer">
-                book a slot
-              </a>
-              ; otherwise email is perfect.
-            </>
-          ) : (
-            'Email is the best way to reach me.'
-          )}
-        </p>
-
-        <div className="flex flex-wrap gap-3">
-          <a
-            href={`mailto:${siteConfig.authorEmail}`}
-            className={buttonClass({ variant: 'primary', size: 'lg' })}
-          >
-            {' '}
-            <Mail className="h-4 w-4" />
-            Email me
-          </a>
-        </div>
-
-        <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-[auto_1fr]">
-          <dt className="eyebrow">
-            Email
-          </dt>
-          <dd>
-            <a href={`mailto:${siteConfig.authorEmail}`} className="text-ink-900 dark:text-ink-50">
+        <section aria-labelledby="routes-heading">
+          <h2 id="routes-heading" className="section-title">
+            What brings you here?
+          </h2>
+          <p className="mt-1 max-w-[60ch] text-ink-600 dark:text-ink-300">
+            Pick one and your email opens with the questions I would ask first.
+          </p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {ROUTES.map((r) => (
+              <li key={r.title} className="surface flex flex-col p-6">
+                <h3 className="card-title">{r.title}</h3>
+                <p className="mt-2 text-ink-600 dark:text-ink-300">{r.text}</p>
+                <p className="mt-4 text-sm font-medium text-ink-900 dark:text-ink-50">
+                  Helpful to include
+                </p>
+                <ul className="mb-6 mt-1.5 list-disc space-y-1 pl-5 text-sm text-ink-600 dark:text-ink-300">
+                  {r.include.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <a
+                  href={mailto(r)}
+                  className={buttonClass({ variant: 'primary', className: 'mt-auto self-start' })}
+                >
+                  <Mail aria-hidden className="h-4 w-4" />
+                  {r.action}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-ink-700 dark:text-ink-200">
+            Something else? Write to{' '}
+            <a
+              href={`mailto:${siteConfig.authorEmail}`}
+              className="font-medium text-brand-700 underline dark:text-brand-300"
+            >
               {siteConfig.authorEmail}
             </a>
-          </dd>
+            {siteConfig.calendarUrl && (
+              <>
+                {' '}
+                or{' '}
+                <a
+                  href={siteConfig.calendarUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-brand-700 underline dark:text-brand-300"
+                >
+                  book a short intro chat
+                </a>
+              </>
+            )}
+            .
+          </p>
+        </section>
 
-          <dt className="eyebrow">
-            LinkedIn
-          </dt>
+        <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-[auto_1fr]">
+          <dt className="eyebrow">LinkedIn</dt>
           <dd>
             <a
               href={siteConfig.social.linkedin}
@@ -72,9 +141,7 @@ export default function ContactPage() {
             </a>
           </dd>
 
-          <dt className="eyebrow">
-            Scholar
-          </dt>
+          <dt className="eyebrow">Scholar</dt>
           <dd>
             <a
               href={siteConfig.social.scholar}
@@ -86,9 +153,7 @@ export default function ContactPage() {
             </a>
           </dd>
 
-          <dt className="eyebrow">
-            ORCID
-          </dt>
+          <dt className="eyebrow">ORCID</dt>
           <dd>
             <a
               href={siteConfig.social.orcid}
@@ -118,22 +183,6 @@ export default function ContactPage() {
           </p>
         </div>
       </div>
-
-      <p className="mt-12 text-sm text-ink-500 dark:text-ink-300">
-        Browse the rest of the site:{' '}
-        <Link href="/publications/" className="text-brand-700 dark:text-brand-300">
-          Publications
-        </Link>
-        ,{' '}
-        <Link href="/projects/" className="text-brand-700 dark:text-brand-300">
-          Projects
-        </Link>{' '}
-        and{' '}
-        <Link href="/cv/" className="text-brand-700 dark:text-brand-300">
-          CV
-        </Link>
-        .
-      </p>
     </>
   );
 }

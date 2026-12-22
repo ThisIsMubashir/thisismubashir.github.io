@@ -10,7 +10,16 @@ export interface RainWord {
  * The home page's first screen: the name and a plain menu of the inner pages, over the
  * site-wide code rain (components/background-rain.tsx).
  */
-export function CodeRain({ words, children }: { words: RainWord[]; children: React.ReactNode }) {
+export function CodeRain({
+  words,
+  facts,
+  children,
+}: {
+  words: RainWord[];
+  /** Key facts under the menu. */
+  facts?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
     <section aria-labelledby="home-title" className="rain">
       <div className="rain-copy">
@@ -33,6 +42,7 @@ export function CodeRain({ words, children }: { words: RainWord[]; children: Rea
             ))}
           </ul>
         </nav>
+        {facts}
       </div>
       <a
         href="#roles"

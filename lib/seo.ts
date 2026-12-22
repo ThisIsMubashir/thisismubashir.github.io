@@ -57,6 +57,9 @@ export function buildMetadata({
   };
 }
 
+/** One id for the person, so papers and pages all point at the same entity. */
+export const PERSON_ID = `${siteConfig.url}/#person`;
+
 /**
  * JSON-LD `Person` schema for the homepage / about page.
  * Drop into a `<script type="application/ld+json">` block.
@@ -64,6 +67,7 @@ export function buildMetadata({
 export const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': PERSON_ID,
   name: 'Mubashir Hussain',
   givenName: 'Mubashir',
   familyName: 'Hussain',

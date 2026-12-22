@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { getPublication, getPublicationSlugs } from '@/lib/content';
+import { siteConfig } from '@/lib/utils';
 
 // Node runtime (default) + force-static so generateStaticParams pre-renders
 // these PNGs at build time for `output: 'export'`. Don't add runtime = 'edge'.
@@ -68,7 +69,7 @@ export default async function PublicationOgImage({ params }: { params: Promise<{
           )}
         </div>
 
-        <div style={{ fontSize: 18, color: '#5a5a55' }}>mubashirhussain.com / publications</div>
+        <div style={{ fontSize: 18, color: '#5a5a55' }}>{`${new URL(siteConfig.url).host}/publications`}</div>
       </div>
     ),
     { ...size },

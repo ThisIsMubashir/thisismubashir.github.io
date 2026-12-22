@@ -100,11 +100,12 @@
     "role": "PhD thesis project",
     "summary": "Runtime detection of hardware Trojans hidden in third-party Network-on-Chip IP.",
     "body": [
-      "Simulated in an extended BookSim and implemented in Verilog; published in several IEEE papers."
+      "Simulated in an extended BookSim and implemented in Verilog; published in four papers and a PhD thesis."
     ],
     "tags": ["Hardware security", "Network-on-Chip", "PhD", "C++", "Verilog"],
     "featured": true,
     "relatedPublications": [
+      "hardware-trojan-noc-phd-thesis-2018",
       "eetd-trojan-detection-2018",
       "bandwidth-aware-authentication-noc-2018",
       "customized-authentication-noc-2017",

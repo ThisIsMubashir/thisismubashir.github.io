@@ -22,7 +22,8 @@ const chapters = (courses: number): Chapter[] => [
     text: 'Modern processors pass messages over a tiny on-chip network. My PhD asked what happens when a hidden hardware Trojan sits on that network, leaking or hijacking packets.',
     links: [
       ['/publications/packet-leak-detection-noc-2017/', 'Packet leak detection (2017)'],
-      ['/publications/customized-authentication-noc-2017/', 'Traffic hijacking detection (2017)'],
+      ['/publications/customized-authentication-noc-2017/', 'Traffic hijacking detection (2018)'],
+      ['/publications/hardware-trojan-noc-phd-thesis-2018/', 'PhD thesis (2018)'],
     ],
     ways: {
       student: 'A real example of why computer architecture matters for security.',
@@ -68,17 +69,17 @@ const chapters = (courses: number): Chapter[] => [
   },
   {
     mark: '2024',
-    name: 'The evidence',
-    title: 'And I measured whether it works.',
-    text: 'A study of game-based learning in programming courses, plus talks on student engagement and on supporting students at risk.',
+    name: 'The method',
+    title: 'And I asked what helps it stick.',
+    text: 'A book chapter on game-based learning in programming courses, plus talks on student engagement and on supporting students at risk.',
     links: [
       ['/publications/game-based-learning-programming-2024/', 'Game-based learning (2024)'],
       ['/cpd/', 'Talks and workshops'],
     ],
     ways: {
       student: 'Why some classes feel like a game, and why that helps.',
-      researcher: 'Evidence on game-based learning in computing.',
-      employer: 'Teaching that is measured, not assumed.',
+      researcher: 'An overview of game-based learning in computing education.',
+      employer: 'Teaching that draws on published practice.',
     },
   },
   {

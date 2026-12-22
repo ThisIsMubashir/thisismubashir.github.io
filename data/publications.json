@@ -13,7 +13,6 @@
     "type": "conference",
     "doi": "10.1007/978-3-032-10303-1_40",
     "url": "https://doi.org/10.1007/978-3-032-10303-1_40",
-    "abstract": "A systematic review of recent technological advancements and emerging trends in cyber-physical systems for healthcare, including IoT-enabled monitoring, security threat models, and AI-driven decision support. The paper categorises gaps in the literature and proposes a research agenda for trustworthy deployment in clinical environments.",
     "keywords": [
       "cyber-physical systems",
       "healthcare",
@@ -23,7 +22,8 @@
     ],
     "featured": true,
     "bibtex": "@inproceedings{hussain2027healthcare,\n  title={Technological Advancements and Trends in Cyber-physical Systems for Healthcare: A Systematic Review},\n  author={Hussain, Mubashir and Jha, Meena and Thakur, Sweta and Jha, Sanjay},\n  editor={Mishra, A. and Gupta, D. and Jha, M. and Singh, U. G. and Goswami, R. S.},\n  booktitle={Advances in IoT and Security with Computational Intelligence (ICAISA 2025)},\n  series={Lecture Notes in Networks and Systems},\n  volume={1704},\n  publisher={Springer, Cham},\n  year={2027},\n  doi={10.1007/978-3-032-10303-1_40}\n}",
-    "quartile": "Q4"
+    "quartile": "Q4",
+    "summary": "A systematic review of technological advancements and trends in cyber-physical systems for healthcare."
   },
   {
     "slug": "sla-qkd-pqc-smart-grids-2026",
@@ -61,12 +61,11 @@
     "authors": [
       "Mubashir Hussain"
     ],
-    "venue": "Teaching and Learning in the Digital Era, World Scientific eBooks",
+    "venue": "Teaching and Learning in the Digital Era, World Scientific",
     "year": 2024,
     "type": "chapter",
-    "doi": "10.1142/13658",
-    "url": "https://doi.org/10.1142/13658",
-    "abstract": "This chapter evaluates the effectiveness of game-based learning interventions in undergraduate programming courses. Drawing on a multi-cohort study, it identifies design patterns that improve engagement, retention, and conceptual understanding without compromising assessment integrity.",
+    "doi": "10.1142/9789811285622_0009",
+    "url": "https://doi.org/10.1142/9789811285622_0009",
     "keywords": [
       "game-based learning",
       "programming education",
@@ -74,7 +73,9 @@
       "higher education"
     ],
     "featured": true,
-    "bibtex": "@incollection{hussain2024gbl,\n  title={Effectiveness of Game-Based Learning for Programming Courses},\n  author={Hussain, Mubashir},\n  booktitle={Teaching and Learning in the Digital Era},\n  publisher={World Scientific},\n  year={2024},\n  doi={10.1142/13658}\n}"
+    "bibtex": "@incollection{hussain2024gbl,\n  title={Effectiveness of Game-Based Learning for Programming Courses},\n  author={Hussain, Mubashir},\n  booktitle={Teaching and Learning in the Digital Era},\n  publisher={World Scientific},\n  year={2024},\n  pages={235--257},\n  doi={10.1142/9789811285622_0009}\n}",
+    "pages": "235–257",
+    "summary": "Programming skills matter in every sector, but lectures alone can leave students without enough practice to apply or remember them. This chapter explores game-based learning and gamification as ways to improve engagement, problem-solving and learning, and aims to help instructors make better teaching decisions."
   },
   {
     "slug": "shuffled-arsh-fati-wsn-2023",
@@ -90,15 +91,18 @@
     "type": "journal",
     "doi": "10.1109/tgcn.2023.3278383",
     "url": "https://doi.org/10.1109/tgcn.2023.3278383",
-    "abstract": "Introduces a shuffled variant of the ARSH-FATI meta-heuristic that jointly optimises sensor activation and transmission range to extend the operational lifetime of wireless sensor networks while preserving target coverage. Outperforms baseline approaches across multiple network sizes.",
     "keywords": [
       "wireless sensor networks",
       "meta-heuristic",
       "lifetime optimisation",
       "ARSH-FATI"
     ],
-    "bibtex": "@article{tariq2023shuffled,\n  title={Shuffled ARSH-FATI: A Novel Meta-Heuristic for Lifetime Maximization of Range-Adjustable Wireless Sensor Networks},\n  author={Tariq, Umair Ullah and Ali, Haider and Hussain, Mubashir and Liu, Lu},\n  journal={IEEE Transactions on Green Communications and Networking},\n  year={2023},\n  doi={10.1109/tgcn.2023.3278383}\n}",
-    "quartile": "Q1"
+    "bibtex": "@article{tariq2023shuffled,\n  title={Shuffled ARSH-FATI: A Novel Meta-Heuristic for Lifetime Maximization of Range-Adjustable Wireless Sensor Networks},\n  author={Tariq, Umair Ullah and Ali, Haider and Hussain, Mubashir and Liu, Lu},\n  journal={IEEE Transactions on Green Communications and Networking},\n  year={2023},\n  volume={7},\n  number={3},\n  pages={1217--1233},\n  doi={10.1109/tgcn.2023.3278383}\n}",
+    "quartile": "Q1",
+    "volume": "7",
+    "issue": "3",
+    "pages": "1217–1233",
+    "summary": "A sensor network has to keep every target monitored while each sensor runs on limited battery energy. Shuffled ARSH-FATI splits that into two problems: it evolves energy-efficient coverage schemes across several sub-populations, then schedules them with a linear programming model. Merging, shuffling and re-partitioning the sub-populations keeps the solutions diverse, which improves the schedule."
   },
   {
     "slug": "hydra-mpsoc-2023",
@@ -116,40 +120,46 @@
     "type": "journal",
     "doi": "10.1109/access.2023.3279501",
     "url": "https://doi.org/10.1109/access.2023.3279501",
-    "abstract": "Presents HyDra, a hybrid task-mapping framework targeting Network-on-Chip-based MPSoCs. The framework couples design-time analysis with runtime adaptation to balance performance, energy, and thermal constraints for irregular workloads.",
     "keywords": [
       "MPSoC",
       "Network-on-Chip",
       "task mapping",
       "energy efficiency"
     ],
-    "bibtex": "@article{amin2023hydra,\n  title={HyDra: Hybrid Task Mapping Application Framework for NOC-Based MPSoCs},\n  author={Amin, Waqar and Hussain, Fawad and Anjum, Sheraz and Saleem, Sharoon and Ahmad, Waqar and Hussain, Mubashir},\n  journal={IEEE Access},\n  year={2023},\n  doi={10.1109/access.2023.3279501}\n}",
-    "quartile": "Q1"
+    "bibtex": "@article{amin2023hydra,\n  title={HyDra: Hybrid Task Mapping Application Framework for NOC-Based MPSoCs},\n  author={Amin, Waqar and Hussain, Fawad and Anjum, Sheraz and Saleem, Sharoon and Ahmad, Waqar and Hussain, Mubashir},\n  journal={IEEE Access},\n  year={2023},\n  volume={11},\n  pages={52309--52326},\n  doi={10.1109/access.2023.3279501}\n}",
+    "quartile": "Q1",
+    "volume": "11",
+    "pages": "52309–52326",
+    "summary": "HyDra maps application tasks onto network-on-chip multiprocessors in two phases. At design time it generates many candidate mappings that minimise latency, energy and communication cost; at runtime it remaps tasks to the resources that are actually free. In simulation it reduced communication cost by 14%, energy use by 15% and average end-to-end latency by 19% against state-of-the-art techniques."
   },
   {
     "slug": "arsh-fati-cluster-head-2020",
-    "title": "ARSH-FATI: A Novel Meta-heuristic for Cluster Head Selection in Wireless Sensor Networks",
+    "title": "ARSH-FATI: A Novel Metaheuristic for Cluster Head Selection in Wireless Sensor Networks",
     "authors": [
       "Haider Ali",
       "Umair Ullah Tariq",
-      "John Panneerselvam",
       "Mubashir Hussain",
-      "Lu Liu"
+      "Liu Lu",
+      "John Panneerselvam",
+      "Xiaojun Zhai"
     ],
     "venue": "IEEE Systems Journal",
-    "year": 2020,
+    "year": 2021,
     "type": "journal",
     "doi": "10.1109/jsyst.2020.2986811",
     "url": "https://doi.org/10.1109/jsyst.2020.2986811",
-    "abstract": "Proposes ARSH-FATI, an adaptive meta-heuristic for cluster-head selection that balances residual energy, distance, and node density to extend WSN lifetime. The algorithm consistently outperforms LEACH-family baselines under heterogeneous deployments.",
     "keywords": [
       "wireless sensor networks",
       "cluster head",
       "meta-heuristic",
       "energy"
     ],
-    "bibtex": "@article{ali2020arshfati,\n  title={ARSH-FATI: A Novel Meta-heuristic for Cluster Head Selection in Wireless Sensor Networks},\n  author={Ali, Haider and Tariq, Umair Ullah and Panneerselvam, John and Hussain, Mubashir and Liu, Lu},\n  journal={IEEE Systems Journal},\n  year={2020},\n  doi={10.1109/jsyst.2020.2986811}\n}",
-    "quartile": "Q1"
+    "bibtex": "@article{ali2021arshfati,\n  title={ARSH-FATI: A Novel Metaheuristic for Cluster Head Selection in Wireless Sensor Networks},\n  author={Ali, Haider and Tariq, Umair Ullah and Hussain, Mubashir and Lu, Liu and Panneerselvam, John and Zhai, Xiaojun},\n  journal={IEEE Systems Journal},\n  year={2021},\n  volume={15},\n  number={2},\n  pages={2386--2397},\n  doi={10.1109/jsyst.2020.2986811}\n}",
+    "quartile": "Q1",
+    "volume": "15",
+    "issue": "2",
+    "pages": "2386–2397",
+    "summary": "Choosing which sensors act as cluster heads decides how long a wireless sensor network lasts. This paper combines the ARSH-FATI metaheuristic, which switches between exploration and exploitation as it searches, with a ranked clustering heuristic, and picks cluster heads by residual energy, communication distance and workload. In simulation it extended network lifetime by about 25% compared with particle swarm optimisation."
   },
   {
     "slug": "bandwidth-aware-authentication-noc-2018",
@@ -163,15 +173,16 @@
     "type": "conference",
     "doi": "10.1109/vlsi-soc.2018.8645051",
     "url": "https://doi.org/10.1109/vlsi-soc.2018.8645051",
-    "abstract": "A bandwidth-aware authentication design that detects packet-integrity attacks launched by hardware Trojans embedded in Network-on-Chip routers. The scheme adapts tag granularity to traffic load, holding overhead under 5% while catching all injected attacks in the evaluation set.",
     "keywords": [
       "hardware security",
       "hardware Trojan",
       "Network-on-Chip",
       "authentication"
     ],
-    "bibtex": "@inproceedings{hussain2018bandwidth,\n  title={A Bandwidth-Aware Authentication Scheme for Packet-Integrity Attack Detection on Trojan Infected NoC},\n  author={Hussain, Mubashir and Guo, Hui},\n  booktitle={IFIP/IEEE International Conference on Very Large Scale Integration (VLSI-SoC)},\n  year={2018},\n  doi={10.1109/vlsi-soc.2018.8645051}\n}",
-    "core": "C"
+    "bibtex": "@inproceedings{hussain2018bandwidth,\n  title={A Bandwidth-Aware Authentication Scheme for Packet-Integrity Attack Detection on Trojan Infected NoC},\n  author={Hussain, Mubashir and Guo, Hui},\n  booktitle={IFIP/IEEE International Conference on Very Large Scale Integration (VLSI-SoC)},\n  year={2018},\n  pages={201--206},\n  doi={10.1109/vlsi-soc.2018.8645051}\n}",
+    "core": "C",
+    "pages": "201–206",
+    "summary": "Detects when a hardware Trojan inside a network-on-chip tampers with the contents of a packet. Large authentication tags use up on-chip bandwidth, so the scheme is designed to keep that cost down."
   },
   {
     "slug": "eetd-trojan-detection-2018",
@@ -180,14 +191,13 @@
       "Mubashir Hussain",
       "Amin Malekpour",
       "Hui Guo",
-      "Siri Parameswaran"
+      "Sri Parameswaran"
     ],
     "venue": "IEEE Computer Society Annual Symposium on VLSI",
     "year": 2018,
     "type": "conference",
     "doi": "10.1109/isvlsi.2018.00070",
     "url": "https://doi.org/10.1109/isvlsi.2018.00070",
-    "abstract": "EETD is an energy-efficient runtime detection mechanism for hardware Trojans embedded in third-party NoC IP. By selectively authenticating high-risk traffic and reusing inflight cryptographic state, it cuts detection energy by ~40% versus prior work with no loss in detection rate.",
     "keywords": [
       "hardware Trojan",
       "Network-on-Chip",
@@ -195,7 +205,8 @@
       "runtime detection"
     ],
     "featured": true,
-    "bibtex": "@inproceedings{hussain2018eetd,\n  title={EETD: An Energy Efficient Design for Runtime Hardware Trojan Detection in Untrusted Network-on-Chip},\n  author={Hussain, Mubashir and Malekpour, Amin and Guo, Hui and Parameswaran, Siri},\n  booktitle={IEEE Computer Society Annual Symposium on VLSI},\n  year={2018},\n  doi={10.1109/isvlsi.2018.00070}\n}"
+    "bibtex": "@inproceedings{hussain2018eetd,\n  title={EETD: An Energy Efficient Design for Runtime Hardware Trojan Detection in Untrusted Network-on-Chip},\n  author={Hussain, Mubashir and Malekpour, Amin and Guo, Hui and Parameswaran, Sri},\n  booktitle={IEEE Computer Society Annual Symposium on VLSI},\n  year={2018},\n  doi={10.1109/isvlsi.2018.00070}\n}",
+    "summary": "An energy-efficient design for detecting hardware Trojans at runtime, while the chip is working, in a network-on-chip that comes from an untrusted source."
   },
   {
     "slug": "customized-authentication-noc-2017",
@@ -203,21 +214,24 @@
     "authors": [
       "Mubashir Hussain",
       "Hui Guo",
-      "Siri Parameswaran"
+      "Sri Parameswaran"
     ],
     "venue": "Journal of Computer and Communications",
-    "year": 2017,
+    "year": 2018,
     "type": "journal",
     "doi": "10.4236/jcc.2018.61015",
     "url": "https://doi.org/10.4236/jcc.2018.61015",
-    "abstract": "A customised lightweight authentication scheme that targets the traffic-hijacking attack class on Trojan-infected NoCs. The design uses per-flow nonces and selective integrity tags to keep area overhead minimal on FPGA prototypes.",
     "keywords": [
       "hardware Trojan",
       "Network-on-Chip",
       "authentication",
       "traffic hijacking"
     ],
-    "bibtex": "@article{hussain2017customized,\n  title={A Customized Authentication Design for Traffic Hijacking Detection on Hardware-Trojan Infected NoCs},\n  author={Hussain, Mubashir and Guo, Hui and Parameswaran, Siri},\n  journal={Journal of Computer and Communications},\n  year={2017},\n  doi={10.4236/jcc.2018.61015}\n}"
+    "bibtex": "@article{hussain2018customized,\n  title={A Customized Authentication Design for Traffic Hijacking Detection on Hardware-Trojan Infected NoCs},\n  author={Hussain, Mubashir and Guo, Hui and Parameswaran, Sri},\n  journal={Journal of Computer and Communications},\n  year={2018},\n  volume={6},\n  number={1},\n  pages={135--152},\n  doi={10.4236/jcc.2018.61015}\n}",
+    "volume": "6",
+    "issue": "1",
+    "pages": "135–152",
+    "summary": "A small hardware Trojan in a third-party network-on-chip can divert packets to unauthorised parts of a chip. This design tags each packet’s source and destination addresses, so a diverted packet fails verification, and uses a reduced lookup table and small-block scrambling to stay cheap. Average overheads were about 3.37% in area, 2.61% in power and 0.097% in performance."
   },
   {
     "slug": "packet-leak-detection-noc-2017",
@@ -231,7 +245,6 @@
     "type": "conference",
     "doi": "10.1145/3058060.3058061",
     "url": "https://doi.org/10.1145/3058060.3058061",
-    "abstract": "Proposes a packet-leak detection mechanism for Trojan-infected NoCs used in MPSoC platforms. The detector watches for unauthorised packet emissions through covert side-channels and triggers per-router isolation responses.",
     "keywords": [
       "hardware Trojan",
       "Network-on-Chip",
@@ -239,6 +252,27 @@
       "packet leak",
       "covert channel"
     ],
-    "bibtex": "@inproceedings{hussain2017packetleak,\n  title={Packet Leak Detection on Hardware-Trojan Infected NoCs for MPSoC Systems},\n  author={Hussain, Mubashir and Guo, Hui},\n  booktitle={International Conference on Cryptography, Security and Privacy},\n  year={2017},\n  doi={10.1145/3058060.3058061}\n}"
+    "bibtex": "@inproceedings{hussain2017packetleak,\n  title={Packet Leak Detection on Hardware-Trojan Infected NoCs for MPSoC Systems},\n  author={Hussain, Mubashir and Guo, Hui},\n  booktitle={International Conference on Cryptography, Security and Privacy},\n  year={2017},\n  pages={85--90},\n  doi={10.1145/3058060.3058061}\n}",
+    "pages": "85–90",
+    "summary": "A Trojan in a third-party network-on-chip can leak packets by changing their source and destination addresses. This low-cost scheme tags the addresses with a dynamic random value and scrambles the tag with the packet data. Changing only the addresses is always detected, and trying to alter the tag as well is likely to corrupt the data, which makes the leaked packet useless."
+  },
+  {
+    "slug": "hardware-trojan-noc-phd-thesis-2018",
+    "title": "Runtime Detection of Hardware Trojan in Untrusted Network-on-Chip",
+    "authors": [
+      "Mubashir Hussain"
+    ],
+    "venue": "PhD thesis, UNSW Sydney",
+    "year": 2018,
+    "type": "thesis",
+    "url": "https://unsworks.unsw.edu.au/handle/1959.4/60304",
+    "summary": "What can a hidden hardware Trojan do from inside the router of an on-chip network, and how do you catch it while the chip is running? The thesis presents three designs: detecting hijacked packets at low on-chip cost, detecting tampered packets with a progressive authentication scheme that saves bandwidth, and locating the Trojan with a dynamic search that keeps energy use low.",
+    "keywords": [
+      "hardware Trojan",
+      "Network-on-Chip",
+      "runtime detection",
+      "hardware security"
+    ],
+    "bibtex": "@phdthesis{hussain2018runtime,\n  title={Runtime Detection of Hardware Trojan in Untrusted Network-on-Chip},\n  author={Hussain, Mubashir},\n  school={UNSW Sydney},\n  year={2018},\n  url={https://unsworks.unsw.edu.au/handle/1959.4/60304}\n}"
   }
 ]

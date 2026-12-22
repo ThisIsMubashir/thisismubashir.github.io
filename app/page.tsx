@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { buildMetadata } from '@/lib/seo';
-import { siteConfig } from '@/lib/utils';
-import { getCourses } from '@/lib/content';
+import { experienceLabel, siteConfig } from '@/lib/utils';
+import { getCourses, getPublicationStats } from '@/lib/content';
 import { CodeRain } from '@/components/story/code-rain';
 import { Showroom } from '@/components/story/showroom';
 import { Thread } from '@/components/story/thread';
@@ -16,6 +16,19 @@ const delay = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
 
 export default async function HomePage() {
   const courses = new Set((await getCourses()).map((c) => c.name)).size;
+  const stats = await getPublicationStats();
+
+  // What a hiring panel or a collaborator checks first. Every number comes from data/.
+  const facts = [
+    [
+      'PhD',
+      'Computer engineering, UNSW Sydney',
+      '/publications/hardware-trojan-noc-phd-thesis-2018/',
+    ],
+    [String(stats.citations), `citations across ${stats.count} papers`, '/publications/'],
+    [String(courses), 'courses taught, UG and PG', '/teaching/#courses'],
+    [experienceLabel().replace(' years', ''), 'years in university teaching', '/cv/'],
+  ];
 
   const pages = [
     ['/work/', 'All work', 'Every paper, project, course and talk on one wall you can turn.'],
@@ -40,6 +53,22 @@ export default async function HomePage() {
           { href: '/cv/', word: 'CV' },
           { href: '/contact/', word: 'Contact' },
         ]}
+        facts={
+          <ul className="hero-fade hero-facts" style={delay(480)}>
+            {facts.map(([value, label, href]) => (
+              <li key={label}>
+                <Link href={href} className="group block no-underline">
+                  <span className="block font-serif text-2xl font-bold leading-none text-ink-900 group-hover:text-brand-700 dark:text-ink-50 dark:group-hover:text-brand-300 sm:text-3xl">
+                    {value}
+                  </span>
+                  <span className="mt-1.5 block text-pretty text-sm leading-snug text-ink-600 dark:text-ink-300">
+                    {label}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        }
       >
         <p
           style={delay(120)}

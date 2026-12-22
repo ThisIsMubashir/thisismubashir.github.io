@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { cn, siteConfig } from '@/lib/utils';
+import { SiteSearch } from './site-search';
 import { ThemeToggle } from './theme-toggle';
 
 /**
@@ -91,6 +92,7 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-1.5">
+          <SiteSearch />
           <ThemeToggle />
           <Link
             href="/cv/"
